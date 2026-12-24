@@ -5,11 +5,12 @@
 This is the single source of truth for finished work. **Do not edit this part.** It updates itself after each push, from the files in `kb/walkthrough/` and `kb/tests/`.
 
 <!-- walkthrough:start -->
-**0 of 0 recorded features are tested. 0 bugs are not closed.**
+**0 of 0 recorded features are tested. Bugs that are not closed: 0.**
 
-| Feature | State | Built by | Tested by | Demo step | Bugs not closed |
-|---|---|---|---|---|---|
-| _No feature is recorded yet_ | | | | | |
+| Feature | Priority | State | Built by | Tested by | Tests passed | Bugs | Blocked by |
+|---|---|---|---|---|---|---|---|
+| _No feature is recorded yet_ | | | | | | | |
+
 <!-- walkthrough:end -->
 
 ## How to add your work
