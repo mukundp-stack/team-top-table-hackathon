@@ -1,0 +1,27 @@
+name: Update the walkthrough in the README
+on:
+  push:
+    branches: [main]
+    paths: ["kb/walkthrough/**", "kb/tests/**", "tools/build-readme.mjs"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: walkthrough
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the README and push it
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            node tools/build-readme.mjs
+            git diff --quiet README.md && exit 0
+            git commit -qm "Update the walkthrough in the README" README.md
+            git push -q origin HEAD:main && exit 0
+            sleep 3
+          done
+          exit 1
