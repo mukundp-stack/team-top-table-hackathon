@@ -1,0 +1,51 @@
+# Team Top Table: hackathon
+
+## Walkthrough: what is finished
+
+This is the single source of truth for finished work. **Do not edit this part.** It updates itself after each push, from the files in `kb/walkthrough/` and `kb/tests/`.
+
+<!-- walkthrough:start -->
+**0 of 0 recorded features are tested. 0 bugs are not closed.**
+
+| Feature | State | Built by | Tested by | Demo step | Bugs not closed |
+|---|---|---|---|---|---|
+| _No feature is recorded yet_ | | | | | |
+<!-- walkthrough:end -->
+
+## How to add your work
+
+| What | Where | Who writes |
+|---|---|---|
+| How a feature works | `kb/walkthrough/F1.md`, one file for each feature | The pair that built it, with `/hk-finish F1` |
+| Test cases and bugs | `kb/tests/F1.md`, one file for each feature | The pair that tested it, with `/hk-test F1`. The builders set "Fixed", the testers set "Closed" |
+| Hosting and setup | `kb/05-tech-stack.md` | Abhishek and Mangesh |
+
+**Use the format in [UPDATE-FORMAT.md](kb/UPDATE-FORMAT.md).** It lists each detail that the tracker, the tests and the presentation need.
+
+Each pair changes only the files of its own feature. Then nobody has to wait, and nobody overwrites the work of another pair.
+
+**Status for everyone:** [tracking sheet](https://docs.google.com/spreadsheets/d/1r7teqCUeDLoa0mK6OsdK5qge9fMp5LzsA0YrK16Qrfc/edit) (view only, for people at Zignuts).
+
+## Start
+
+1. Send your GitHub user name to Mukund. You can push only after you accept the invitation.
+2. Clone this repo and open Claude Code in the folder. Use the same main version of Node as the team (`node -v`).
+3. Copy `.env.example` to `.env` and add the keys that Mangesh gives you.
+4. Run `git config pull.rebase false` one time. Then `git pull` also works when two people changed something.
+5. Type `/hk` to see the team commands.
+
+> **This repo is public.** Never commit a key, a password, client data or a private document.
+
+| Command | Who | Use |
+|---|---|---|
+| `/hk-next` | All | Not sure what to do, or something changed: get the next step |
+| `/hk-stack` | Abhishek, Mangesh | Choose the tech stack and create one shared app. Run it before a pair starts |
+| `/hk-split` | Abhishek, Mukund | Suggest the owners, the build order and the API contract |
+| `/hk-integrations` | Abhishek, developers | Get one free and one paid option for each outside service |
+| `/hk-start F1` | Developers | Plan and build a feature |
+| `/hk-test F1` | Another pair | Test a feature against its card, and record the bugs |
+| `/hk-finish F1` | Developers | Record how the feature works |
+| `/hk-check` | All | See what is done and what is at risk |
+| `/hk-track` | Mukund | Update the tracking sheet from this repo |
+
+Pull before you start a feature. `main` must always work.
