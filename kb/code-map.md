@@ -72,8 +72,9 @@ _Code that more than one feature uses. Ask before you change it._
 ## Traps
 _Things that look right and are wrong._
 
-- Two migrations with the same number stop `npm run db:migrate`, and then the API of the server does not start. Take the next number of `develop` just before you merge. The last one in `develop` is `0008` (accounts, Jaydev), so the next is `0009`.
+- Two migrations with the same number stop `npm run db:migrate`, and then the API of the server does not start. Take the next number of `develop` just before you merge. The last one in `develop` is `0008` (accounts, Jaydev). `0009` is taken for the fix below, so the next is `0010`.
 - A database that already has a different migration with the same number skips the new one **without an error**. This is open now for `0007`: see question 4 in `kb/tasks/architect-panel/open-questions.md`. Do not run a migration on the hosted database before it is in `develop`.
+- A branch with its own migrations has a second "last" migration after the merge with `develop`, and then the API of the server does not start. Merge `develop` into your branch, run `uv run alembic merge heads -m "join <feature>"` in `apps/api`, and commit the new file. Do not change the numbers by hand when a database already ran your files: that database then skips the files of the others without an error. Tested with `payments-het`, whose first migration starts after `0006`.
 - The API packages do not install on Python 3.14, because the version of `onnxruntime` in our lock file has no build for it. Run `uv sync --python 3.12` one time in `apps/api`. The server uses 3.12 too. Then `npm run dev` works as before.
 - A new endpoint with no role check fails `tests/test_every_endpoint_has_a_check.py`. The top of that file says how to correct it.
 
