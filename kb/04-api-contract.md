@@ -57,10 +57,11 @@ All endpoints need a sign-in. Owner, admin, architect, executive and individual 
 
 | Endpoint | Request | What it does |
 |---|---|---|
-| `POST /plans` | Form: `name`, `file` (50 MB or less) | Saves the file and answers 202 at once. The reading continues in the background |
-| `GET /plans` | | `{ "plans": [...] }` with id, name, status, message, canEdit, createdAt, updatedAt |
+| `POST /plans` | Form: `name`, `file` (50 MB or less), optional `projectId` and `scope` | Saves the file and answers 202 at once. With a `scope`, the reading starts in the background. Without it, the plan waits in the state `check` until you send a scope |
+| `GET /plans` | | `{ "plans": [...] }` with id, name, status, message, projectId, scope, canEdit, createdAt, updatedAt |
 | `GET /plans/{id}` | | One plan. Ask again each 2 seconds while the status is `reading` |
-| `POST /plans/{id}/read` | `{ "choice": 1 }` or `{ "choice": null }` | Reads the selected plan of the page. `null`: try again after a failure |
+| `POST /plans/{id}/read` | `{ "scope": "floor" }` | Unit, floor or building: finds only these plans in the file, and reads the plan if there is one only. Also changes the scope later. The corrections of the plan then go away |
+| `POST /plans/{id}/read` | `{ "choice": 1 }` or `{ "choice": null }` | Reads the selected plan of the file. `null`: try again after a failure |
 | `GET /plans/{id}/pages/{n}` | | Page n as a JPG, to show beside the values |
 | `GET /plans/{id}/original` | | The file of the user. Nothing changes it |
 | `PUT /plans/{id}/home` | The full home | Saves names, doors, windows, wall height, unit, north, address, floors |
@@ -70,9 +71,10 @@ All endpoints need a sign-in. Owner, admin, architect, executive and individual 
 
 The answer for one plan is the summary with `pages`, `pagesInFile`, `isPhoto`, `choices`, `choice`, `home`, `walls` and `needs`.
 
-- `choices`: the plans that we found, each with `page`, `label` and `box` (left, top, right, bottom, from 0 to 1). With two or more, `choice` and `home` are `null` until the user selects one.
+- `scope`: what the user wants to see: `unit` (one flat, house, shop or office), `floor` (all units of one floor) or `building` (one floor plan that repeats on each floor). `null`: not selected yet. Ask the user. Plans from before this change have a home and no scope.
+- `choices`: the plans of the selected scope, each with `page`, `label`, `kind` (`unit`, `floor` or `null` when the plan does not tell it) and `box` (left, top, right, bottom, from 0 to 1). When the file has no plan of this scope, all plans come, and the screen says so. With two or more, `choice` and `home` are `null` until the user selects one.
 - We read all pages of a PDF, up to 100. A longer PDF fails with a message. `pages` and `pagesInFile` are the same number.
-- `needs`: what the user must give, with `code` (closedRoom, sizes, north, address, floors, unitFloor), `message` and `blocks`. While one has `blocks: true`, `confirm` gives 409.
+- `needs`: what the user must give, with `code` (closedRoom, sizes, north, address, floors, unitFloor), `message` and `blocks`. While one has `blocks: true`, `confirm` gives 409. For a floor or a building, `sizes` does not block, so the sizes stay a guess: say this on the screen. For a building, `floors` blocks and `unitFloor` does not come.
 - Each correction sets the status back to `check`, so the user confirms again.
 - For the address search, use `GET /conditions/address`.
 - **Errors:** 400 wrong input or file, 401 not signed in, 403 role, 404 no access, 409 wrong state, 429 too many, 503 file store. Body: `{ "message": "text for the user" }`
