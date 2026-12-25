@@ -15,4 +15,5 @@
 _Nothing yet._
 
 ## Change log
+- 2026-12-25, hardikd-zignuts: added a "View as" switcher to the top bar, because there is no sign-in yet.
 - 2026-12-25, hardikd-zignuts: built the three screens. Check and build pass.
