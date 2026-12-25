@@ -29,8 +29,8 @@ The commands are in `kb/05-tech-stack.md`.
 | Feature | Screen or page | Endpoint and server file | Data |
 |---|---|---|---|
 | F19 roles and link access (commit 9984be5) | `/projects`, `/projects/<id>/people`, `/team`, `/s/<key>` in `src/features/F19/`. "Invite people" opens `/invitations` in `src/features/invitations/` | `/projects`, `/projects/<id>/people`, `/executives`, `/agents`, `/access`, `/share-links`, `/organizations/<id>/members`, `/shared/<key>` in `routers/access.py` and `routers/share.py` | `app/project_models.py`. Sample people: `npm run db:sample` |
-| F11 export and share (commit 9984be5) | `/s/<key>`, and "Share" on `/projects`, in `src/features/F11/` | `/share-links` and `/shared/<key>` in `routers/share.py`. The browser makes the pictures | The sample home in `src/features/plan-to-home/sample.ts`. No table for the rooms of a project yet |
-| F12 unit comparison (not pushed yet) | `/s/<key>`, "Compare two units", in `src/features/F12/` | None yet. The prices use `/conditions/rates` | `src/features/F12/sample-units.ts`, sample only. `buildingOf` there takes the units of a project later |
+| F11 export and share (commit 9984be5) | `/s/<key>`, and "Share" on `/projects`, in `src/features/F11/` | `/share-links` and `/shared/<key>` in `routers/share.py`. The browser makes the pictures | The sample home in `src/features/plan-to-home/sample.ts`. The `plans` table (F1) has the rooms, but no project |
+| F12 unit comparison (commit e2264b8) | `/s/<key>`, "Compare two units", in `src/features/F12/` | None yet. The prices use `/conditions/rates` | `src/features/F12/sample-units.ts`, sample only. `buildingOf` there takes the units of a project later |
 | F22 plan and payment (not committed yet) | `/billing` in `src/features/F22/`, opened from the account menu | `GET /billing`, `POST /billing/orders`, `POST /billing/verify` in `routers/billing.py`. For other features: `spend` and `refund` in `app/credits.py` | `app/payment_models.py`. Plans and rates: `app/prices.py`. Razorpay: `app/razorpay.py` |
 | 2D to 3D (front end) | `/upload`, `/check`, `/view`, `/walk`, `/outside`. With `?plan=<id>` they show a real plan (commit 95e31b7, on `feature/2d-to-3d-abhishek`) | `/plans`, see the next row | `src/features/plan-to-home/with-plan.tsx` selects the sample (`sample.ts`) or the plan. `/view?plan=` opens the F4-F8 viewer (`Explorer`) through `to-explorer.ts` and `plan-explorer.tsx` (not committed). `Explorer` takes `sample` and `pagePath`, and `home-panel.tsx` hides a price of 0. `plan-home.ts` converts it. `parts/three/geometry.ts` turns it into walls |
 | Plan reading (F1, API, commit 95e31b7 on `feature/2d-to-3d-abhishek`) | `/upload`, and `/check` in `plan-correct.tsx` | `/plans` in `apps/api/app/routers/plans.py`. The workflow is `app/plan_workflow.py`, the reader is `app/plan_rules.py` (no AI) with `app/plan_ocr.py` for photos, the sizes are `app/plan_geometry.py` | Table `plans`. Files in S3 through `app/plan_files.py`. Format in `app/home_format.py` |
@@ -64,14 +64,15 @@ _Code that more than one feature uses. Ask before you change it._
 | Role rules: what each role can do (F19, commit 0697620) | `apps/api/app/permissions.py` | `access.py`, invitations |
 | Access check for an endpoint: `Depends(ProjectFor(Action.X))` (F19, commit 0697620) | `apps/api/app/access.py` | Every endpoint with a project or a business |
 | Tables for projects, their people and links (F19, commit 0697620) | `apps/api/app/project_models.py` | F11, F17, F19 |
-| Modules of each role and their addresses. A new page of a module needs no change here. A page with a different address needs a line in `BELONGS_TO` (F19, commit 9984be5). `firstPage` is the page after sign-in, `settingsPage` the settings link of the account menu (not committed yet) | `apps/web/src/components/shell/role-menu.ts` | The menu of the signed-in person |
-| What each role may do, for hiding buttons: `can(role, action)`, `rolesToInvite(role)`. A copy of `permissions.py`; `permissions.test.ts` pins the table of `kb/15-roles-and-permissions.md`. Not committed yet | `apps/web/src/lib/permissions.ts` | Role menu, Projects, Team, Leads, invitations, `/roles` |
+| Modules of each role and their addresses. A new page of a module needs no change here. A page with a different address needs a line in `BELONGS_TO` (F19, commit 9984be5). `firstPage` is the page after sign-in, `settingsPage` the settings link of the account menu (commit 12abb91). `PLAN_PAGES`: only a role that can add a plan opens them (commit e2264b8) | `apps/web/src/components/shell/role-menu.ts` | The menu of the signed-in person |
+| What each role may do, for hiding buttons: `can(role, action)`, `rolesToInvite(role)`. A copy of `permissions.py`; `permissions.test.ts` pins the table of `kb/15-roles-and-permissions.md`. Commit 12abb91 | `apps/web/src/lib/permissions.ts` | Role menu, Projects, Team, Leads, invitations, `/roles` |
 | Root scripts (`dev`, `setup`, `check`) | `package.json` | Everybody |
 
 ## Traps
 _Things that look right and are wrong._
 
-- Two migrations with the same number stop `npm run db:migrate`. Take the next number of `develop` just before you merge. After F19 (`0005`) it is `0006`.
+- Two migrations with the same number stop `npm run db:migrate`. Take the next number of `develop` just before you merge. After F1 (`0006`, plans) it is `0007`.
+- The API packages do not install on Python 3.14, because the version of `onnxruntime` in our lock file has no build for it. Run `uv sync --python 3.12` one time in `apps/api`. The server uses 3.12 too. Then `npm run dev` works as before.
 - A new endpoint with no role check fails `tests/test_every_endpoint_has_a_check.py`. The top of that file says how to correct it.
 
 - npm workspaces hold only `apps/web`. The API is Python, so `npm install` does not touch it. Use `npm run setup:api` (uv).
