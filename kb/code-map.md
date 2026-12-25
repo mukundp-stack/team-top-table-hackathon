@@ -29,8 +29,8 @@ The commands are in `kb/05-tech-stack.md`.
 | Feature | Screen or page | Endpoint and server file | Data |
 |---|---|---|---|
 | F19 roles and link access (commit 0697620) | `/projects`, `/projects/<id>/people`, `/team`, `/team/invite`, `/s/<key>` in `src/features/F19/` | `/projects`, `/projects/<id>/people`, `/executives`, `/agents`, `/access`, `/share-links`, `/organizations/<id>/members`, `/shared/<key>` in `routers/access.py` and `routers/share.py` | `app/project_models.py`. Sample people: `npm run db:sample` |
-| 2D to 3D (front end) | `/upload`, `/check`, `/view`, `/walk`, `/outside` | None yet. Waiting for Abhishek's contract | `src/features/plan-to-home/sample.ts`, sample only. `parts/three/geometry.ts` turns it into walls |
-| Plan reading (F1, API, not committed yet) | `/upload` and `/check` do not use it yet | `/plans` in `apps/api/app/routers/plans.py`. The workflow is `app/plan_workflow.py`, the reader is `app/plan_rules.py` (no AI) with `app/plan_ocr.py` for photos, the sizes are `app/plan_geometry.py` | Table `plans`. Files in S3 through `app/plan_files.py`. Format in `app/home_format.py` |
+| 2D to 3D (front end) | `/upload`, `/check`, `/view`, `/walk`, `/outside`. With `?plan=<id>` they show a real plan (not committed yet) | `/plans`, see the next row | `src/features/plan-to-home/with-plan.tsx` selects the sample (`sample.ts`) or the plan. `plan-home.ts` converts it. `parts/three/geometry.ts` turns it into walls |
+| Plan reading (F1, API, not committed yet) | `/upload`, and `/check` in `plan-correct.tsx` | `/plans` in `apps/api/app/routers/plans.py`. The workflow is `app/plan_workflow.py`, the reader is `app/plan_rules.py` (no AI) with `app/plan_ocr.py` for photos, the sizes are `app/plan_geometry.py` | Table `plans`. Files in S3 through `app/plan_files.py`. Format in `app/home_format.py` |
 | Architect panel (front end, commit 8a5dd80) | `/architect`, `/architect/projects`, `/architect/add`, `/architect/check`, `/architect/finish`, `/architect/project`, `/architect/settings` | None yet | `src/features/architect-panel/store.ts`, sample, in memory |
 
 The example to copy is the health screen: `apps/web/src/app/health/page.tsx` reads `GET /health` and shows loading, success and error.
@@ -76,7 +76,7 @@ _Things that look right and are wrong._
 - `src/features/plan-to-home/room-kind.ts` is the one place that decides what a room is for.
   The plan colour and the 3D floor material both read it.
 - A `Button` that renders a `Link` needs `nativeButton={false}`, or Base UI drops the button semantics.
-- Nothing in `plan-to-home` calls the API yet. It draws `sample.ts`, and every screen says so on the page.
+- `plan-to-home` calls the API only for a real plan (F1, not committed yet). Without `?plan=` it draws `sample.ts`, and every screen says so on the page.
 - A 3D material cannot take a Tailwind class. Read colours with `useTokens()`, and convert
   them by painting a pixel: a browser gives `lab(...)`, which Three.js cannot parse, so a
   naive conversion silently falls back and looks identical in both themes.
