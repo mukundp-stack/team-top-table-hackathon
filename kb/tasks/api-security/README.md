@@ -2,16 +2,16 @@
 
 - **Goal:** Give the API the standard security rules, and give the team rules for new endpoints.
 - **Owner:** ABZig
-- **Status:** Doing. The code is written and tested, but not committed
+- **Status:** Doing. The code is tested and pushed on its branch, but not merged
 - **Updated:** 2026-12-25
 
 ## Where the code is
-Local branch `api-security` in the code repo, not pushed. Main file: `apps/api/app/security.py`.
+Branch `api-security` in the code repo, commit `31f79b3`. Main file: `apps/api/app/security.py`.
 Also changed: `main.py`, `config.py`, `Dockerfile`, `docker-compose.yml`, both `.env.example`
 files, `README.md`, and the new package `slowapi`.
 
 ## Next steps
-1. Commit, push and merge the branch.
+1. Merge the branch into `main`. Then remove "not merged yet" from `kb/code-map.md` and `SECURITY.md`.
 2. Tell the team: run `npm run setup` after the pull, because of the new package.
 3. When we choose a host, set the production values (see `open-questions.md`).
 

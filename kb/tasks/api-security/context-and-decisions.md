@@ -18,4 +18,5 @@
 - `SlowAPIMiddleware`: in a test, 5 of 5 requests passed a limit of 3. It does not see the routes of an included router. We use the limiter of slowapi in our own middleware.
 
 ## Change log
+- 2026-12-25, ABZig, pushed the branch `api-security`, commit `31f79b3`. Not merged.
 - 2026-12-25, ABZig, rules written and tested: all rules in a test client, `npm run dev`, and the API image in Docker. Docker Compose was not started.
