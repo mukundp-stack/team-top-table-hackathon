@@ -2,7 +2,8 @@
 
 ## Context
 - New settings: `FRONTEND_BASE_URL`, `DB_URL`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `S3_BUCKET_NAME`.
-- These are settings only. No code uses S3 or the database yet, and no database driver is installed.
+- These are settings only. No code uses S3 or PostgreSQL yet, and no PostgreSQL driver is installed.
+- In `develop`, the API saves its data in a SQLite file (`apps/api/app/store.py`), not in PostgreSQL. On the server the file is in the Docker volume `api-data`.
 - On the server, `docker-compose.prod.yml` builds `DB_URL` from the `POSTGRES_` values.
 - PostgreSQL uses its password only when it creates the database. A later change in `.env` has no effect.
 - A container on EC2 can use the IAM role only if the metadata hop limit of the machine is 2 or more.
@@ -19,5 +20,6 @@
 _Nothing yet._
 
 ## Change log
+- 2026-12-25, ABZig, pushed to `main` and `develop`. In `develop` all tests pass, both apps start, and the SQLite data stays after the API container is made again.
 - 2026-12-25, ABZig, settings and Compose files written. Tested in Docker on a laptop, not on EC2.
 - 2026-12-25, Het, S3 bucket checked with the project key from a laptop: upload, read, signed link and delete work, and a read with no key gets 403. The key cannot read the bucket settings (CORS, encryption, public access block), so these are not checked.
