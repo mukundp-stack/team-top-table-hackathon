@@ -16,6 +16,7 @@
 - Dynamic routes (`/architect/check/[job]`): `npm run build` fails, because the shell reads the address outside `<Suspense>`. The panel uses fixed routes.
 
 ## Change log
+- 2026-12-25, hardikd-zignuts: compared each Architect screen with the local prototype and matched them: page name and Add a plan in the top bar, queue, project cards and pages, settings, finish, and a full-window Check the plan with its own panel. Left out: drawing or moving walls, the map point, the 3D walk after Create 3D view, and Home record. Kept on purpose: the full-width top bar, View as, the step icons and the sample labels. To run the prototype without writing into Proto, set TWINNEST_DATA to a folder outside it.
 - 2026-12-25, hardikd-zignuts: added the project page, settings, the menu footer, one queue row per plan, a failed state for a file that is not a real PDF or image, and the chosen file on Check the plan. Decided: the data stays sample data, and the Architect view uses a bottom bar on a phone (other views keep the drawer). The prototype is also in `Proto/TwinNest-prototype-v3/prototype-v3/` on the machine of hardikd-zignuts.
 - 2026-12-25, hardikd-zignuts: merged develop. On a phone the menu drawer stays, and the bottom icon bar from commit 0bfe57e (devdZignuts) is removed, because both did the same job.
 - 2026-12-25, hardikd-zignuts: committed the panel and the mobile fixes, commit 8a5dd80.
