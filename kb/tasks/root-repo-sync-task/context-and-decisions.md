@@ -4,6 +4,7 @@
 | Date | What happened |
 |---|---|
 | 2026-12-25 | Task created, tested with Run now, then made path-independent. |
+| 2026-12-25 | Set up on a second machine. Not run there yet. Found that the permission mode is not always saved. |
 
 ## Decisions
 
@@ -41,6 +42,9 @@ keeps it away from the CodeCommit code repo in `core/`.
   each person's own machine. It is not in this repo and does not travel with a pull.
 - A task is saved in the permission mode of the session that created it. Created from
   an Auto-mode session, its runs are Auto too. Change it with Edit on the task's page.
+- The mode is not always saved. On the second machine the session was in Auto, but the
+  scheduler said it did not save the mode. Those runs start in the person's default mode
+  and can pause to ask. Set the mode with Edit, or press Run now once and allow the tools.
 - Runs happen only while the Claude desktop app is open and the computer is awake.
 - A test run on 2026-12-25 behaved correctly: it listed the changed files and committed
   nothing while the prompt still said to ask.
