@@ -32,8 +32,8 @@ The commands are in `kb/05-tech-stack.md`.
 | F11 export and share (commit 9984be5) | `/s/<key>`, and "Share" on `/projects`, in `src/features/F11/` | `/share-links` and `/shared/<key>` in `routers/share.py`. The browser makes the pictures | The sample home in `src/features/plan-to-home/sample.ts`. No table for the rooms of a project yet |
 | F12 unit comparison (not pushed yet) | `/s/<key>`, "Compare two units", in `src/features/F12/` | None yet. The prices use `/conditions/rates` | `src/features/F12/sample-units.ts`, sample only. `buildingOf` there takes the units of a project later |
 | F22 plan and payment (not committed yet) | `/billing` in `src/features/F22/`, opened from the account menu | `GET /billing`, `POST /billing/orders`, `POST /billing/verify` in `routers/billing.py`. For other features: `spend` and `refund` in `app/credits.py` | `app/payment_models.py`. Plans and rates: `app/prices.py`. Razorpay: `app/razorpay.py` |
-| 2D to 3D (front end) | `/upload`, `/check`, `/view`, `/walk`, `/outside` | None yet. Waiting for Abhishek's contract | `src/features/plan-to-home/sample.ts`, sample only. `parts/three/geometry.ts` turns it into walls |
-| Plan reading (F1, API, not committed yet) | `/upload` and `/check` do not use it yet | `/plans` in `apps/api/app/routers/plans.py`. The workflow is `app/plan_workflow.py`, the reader is `app/plan_rules.py` (no AI) with `app/plan_ocr.py` for photos, the sizes are `app/plan_geometry.py` | Table `plans`. Files in S3 through `app/plan_files.py`. Format in `app/home_format.py` |
+| 2D to 3D (front end) | `/upload`, `/check`, `/view`, `/walk`, `/outside`. With `?plan=<id>` they show a real plan (commit 95e31b7, on `feature/2d-to-3d-abhishek`) | `/plans`, see the next row | `src/features/plan-to-home/with-plan.tsx` selects the sample (`sample.ts`) or the plan. `plan-home.ts` converts it. `parts/three/geometry.ts` turns it into walls |
+| Plan reading (F1, API, commit 95e31b7 on `feature/2d-to-3d-abhishek`) | `/upload`, and `/check` in `plan-correct.tsx` | `/plans` in `apps/api/app/routers/plans.py`. The workflow is `app/plan_workflow.py`, the reader is `app/plan_rules.py` (no AI) with `app/plan_ocr.py` for photos, the sizes are `app/plan_geometry.py` | Table `plans`. Files in S3 through `app/plan_files.py`. Format in `app/home_format.py` |
 | Architect panel (front end, commit 8a5dd80) | `/architect`, `/architect/projects`, `/architect/add`, `/architect/check`, `/architect/finish`, `/architect/project`, `/architect/settings` | None yet | `src/features/architect-panel/store.ts`, sample, in memory |
 
 The example to copy is the health screen: `apps/web/src/app/health/page.tsx` reads `GET /health` and shows loading, success and error.
@@ -51,6 +51,8 @@ _Code that more than one feature uses. Ask before you change it._
 | Account menu on the avatar (settings, help, look, sign in or out) and the help dialog. Committed, not pushed | `apps/web/src/features/auth/account-menu.tsx`, `apps/web/src/components/shell/help-dialog.tsx` | Both top bars; `help-dialog.tsx` also the Architect settings page |
 | One frame for every view (DESIGN.md section 16). The side menu shows the links of the role, from `role-menu.ts` | `apps/web/src/components/shell/sidebar-nav.tsx`, `top-bar.tsx`, `app-shell.tsx` | Every screen |
 | The TwinNest logo, and the logo with the name (links home) | `apps/web/src/components/shell/logo.tsx`, `brand.tsx` | Top bar, phone drawer |
+| The full screen loading state, a word that fills with light. Not committed yet | `apps/web/src/components/fill-loader.tsx` | `Waiting` in `features/auth/parts.tsx` |
+| Layout of `/login`, `/signup` and `/invite`: the form, with a sample home beside it. Not committed yet | `apps/web/src/features/auth/parts.tsx` (`AuthScreen`), `showcase.tsx` | The three visitor screens |
 | `cn()`, the class name helper | `apps/web/src/lib/utils.ts` | Every shadcn component |
 | Root `.env` loading, Tailwind loader | `apps/web/next.config.ts` | The whole web app |
 | App and CORS setup, router list | `apps/api/app/main.py` | The whole API |
@@ -82,7 +84,7 @@ _Things that look right and are wrong._
 - `src/features/plan-to-home/room-kind.ts` is the one place that decides what a room is for.
   The plan colour and the 3D floor material both read it.
 - A `Button` that renders a `Link` needs `nativeButton={false}`, or Base UI drops the button semantics.
-- Nothing in `plan-to-home` calls the API yet. It draws `sample.ts`, and every screen says so on the page.
+- `plan-to-home` calls the API only for a real plan (F1, on `feature/2d-to-3d-abhishek`). Without `?plan=` it draws `sample.ts`, and every screen says so on the page.
 - A 3D material cannot take a Tailwind class. Read colours with `useTokens()`, and convert
   them by painting a pixel: a browser gives `lab(...)`, which Three.js cannot parse, so a
   naive conversion silently falls back and looks identical in both themes.
