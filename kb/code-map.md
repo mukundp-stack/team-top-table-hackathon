@@ -51,6 +51,7 @@ _Code that more than one feature uses. Ask before you change it._
 | One frame for every view (DESIGN.md section 16). The side menu shows the links of the role, from `role-menu.ts` | `apps/web/src/components/shell/sidebar-nav.tsx`, `top-bar.tsx`, `app-shell.tsx` | Every screen |
 | The TwinNest logo, and the logo with the name (links home) | `apps/web/src/components/shell/logo.tsx`, `brand.tsx` | Top bar, phone drawer |
 | The full screen loading state, a word that fills with light. Not committed yet | `apps/web/src/components/fill-loader.tsx` | `Waiting` in `features/auth/parts.tsx` |
+| Layout of `/login`, `/signup` and `/invite`: the form, with a sample home beside it. Not committed yet | `apps/web/src/features/auth/parts.tsx` (`AuthScreen`), `showcase.tsx` | The three visitor screens |
 | `cn()`, the class name helper | `apps/web/src/lib/utils.ts` | Every shadcn component |
 | Root `.env` loading, Tailwind loader | `apps/web/next.config.ts` | The whole web app |
 | App and CORS setup, router list | `apps/api/app/main.py` | The whole API |
