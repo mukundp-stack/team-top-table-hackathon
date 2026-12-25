@@ -6,14 +6,14 @@
 - **Updated:** 2026-12-25
 
 ## Where the code is
-Code repo, branch `feat/projects-hardik`. `commit 8a5dd80`, not pushed yet.
+Code repo, branch `feat/projects-hardik`. `commit 8a5dd80`, pushed. The top bar across the full width is not committed yet.
 - `apps/web/src/features/architect-panel/`
 - `apps/web/src/app/architect/` (`/architect`, `/architect/projects`, `/architect/add`, `/architect/check`, `/architect/finish`)
 - `apps/web/src/features/plan-to-home/plan-check.tsx` and `parts/screen.tsx` (optional props, so the check screen works inside the panel)
 - `apps/web/src/components/shell/sidebar-nav.tsx` and `top-bar.tsx` (menu per role)
 
 ## Next steps
-1. Push the code.
+1. Commit the top bar change.
 2. Replace the sample data with the API when the contract is agreed.
 
 ## How to run or check it
