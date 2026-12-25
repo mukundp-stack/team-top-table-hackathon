@@ -5,7 +5,7 @@ If a rule blocks you, say so and ask Abhishek. Do not quietly break it.
 
 ## What the API already does
 `apps/api/app/security.py` in the code repo applies these to every endpoint. Do not build them
-again in a router. If the file is not there, the branch `api-security` is not merged yet.
+again in a router. If the file is not there, pull `main` of the code repo.
 
 - CORS, allowed hosts and security headers.
 - A limit for the request size, and a rate limit for each IP address.

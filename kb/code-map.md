@@ -43,7 +43,7 @@ _Code that more than one feature uses. Ask before you change it._
 | `cn()`, the class name helper | `apps/web/src/lib/utils.ts` | Every shadcn component |
 | Root `.env` loading, Tailwind loader | `apps/web/next.config.ts` | The whole web app |
 | App and CORS setup, router list | `apps/api/app/main.py` | The whole API |
-| Security rules, error format, `costly_limit` | `apps/api/app/security.py` (branch `api-security`, not merged yet) | The whole API. Rules in `SECURITY.md` |
+| Security rules, error format, `costly_limit` | `apps/api/app/security.py` | The whole API. Rules in `SECURITY.md` |
 | Settings from `.env` | `apps/api/app/config.py` | The whole API |
 | Root scripts (`dev`, `setup`, `check`) | `package.json` | Everybody |
 
