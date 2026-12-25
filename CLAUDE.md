@@ -16,6 +16,14 @@ We build a working demo in a hackathon. Nine people share this repo, and each pe
 - `kb/`, cards, walkthrough files and test files are always in the root repo.
 - Run git for the code repo with `git -C core/hackathon-2026-team-top-table ...`. Check which repo you are in before you commit.
 
+## Prototype folder: read only
+`Proto/` in the root folder holds the UI prototype. It is for reading and UI reference only.
+
+- **Never change it.** Do not edit, add, move, rename, delete or format a file in `Proto/`. Do not write code there, and do not run a command that writes into it.
+- **You can read it and copy from it.** Take the layout, the text, the styles or the code that you need. Write the result in the code repo, never in `Proto/`.
+- **Adapt what you copy.** The prototype does not replace the rules. Copied code follows @DESIGN.md, @SECURITY.md and the code rules below. For example, replace raw colours with tokens and use the shadcn components.
+- A fix or a new idea goes into the app, not into the prototype.
+
 ## Code rules
 The stack and the commands are in `kb/05-tech-stack.md`. These rules apply in the code repo.
 
