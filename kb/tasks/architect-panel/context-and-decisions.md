@@ -63,3 +63,9 @@ Asked by hardikd-zignuts. **Changes the API contract: waits for the OK of Abhish
 - Decision: the background moves all the time, because Hardik asked for it. `DESIGN.md` section 9 says that nothing loops, so this is an exception that Abhishek must know about. It uses token colours, stops when nobody sees it, and is a still picture with reduced motion.
 - Trap: Next.js keeps a page alive after a change of page, so its state stays. The bar clears itself when the person leaves.
 - Checked in the browser as an architect: dark and light, 375px and 1440px, wrong file, Start. The upload answer was a fake one in that check, so no plan was made. Types, lint of the changed files and 140 web tests pass. `npm run check` passes. `npm run build` was not run.
+
+### App bar of a phone (2026-12-25, hardikd-zignuts, code not committed yet)
+- Decision: below `md` a bar at the bottom replaces the side drawer, for every role. Hardik chose it. This changes the "No bottom bar" rule of `DESIGN.md` section 16, so Abhishek must know about it.
+- Five places at most. Owner, admin, executive and a visitor get four pages and "More", which opens a sheet with the rest. The other roles see all their pages.
+- The bar is part of the frame, not fixed over it, so it does not cover a page. Toasts move above it.
+- Checked in the browser at 360px and 375px, and the sidebar at 768px and 1280px. The other roles were a fake answer of `/auth/me` in the browser. Not checked on a real phone.

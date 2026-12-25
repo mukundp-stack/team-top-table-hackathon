@@ -16,7 +16,7 @@ The commands are in `kb/05-tech-stack.md`.
 | `apps/web/` | Web app: Next.js (App Router) + Tailwind CSS + shadcn/ui + TypeScript. Runs on port 3000 |
 | `apps/web/src/app/` | Routes: `/` my homes (real plans from `GET /plans`, `features/plan-to-home/my-homes.tsx`), `/upload`, `/check`, `/view`, `/walk`, `/outside`, `/design` (reference only, no menu link), `/roles` (roles and permissions from the code, no menu link), `/health` |
 | `apps/web/src/components/ui/` | 63 shadcn components. Generated. Add with `npx shadcn@latest add <name>` |
-| `apps/web/src/components/shell/` | The app frame: sidebar, top bar, goal composer. Applied once in `layout.tsx`. No view switcher: the menu of the role picks the pages, and the brand opens the first tab of the role. A signed-in person gets no "Sample home" links in the menu (not committed yet) |
+| `apps/web/src/components/shell/` | The app frame: sidebar, top bar, app bar of a phone, goal composer. Applied once in `layout.tsx`. No view switcher: the menu of the role picks the pages, and the brand opens the first tab of the role. A signed-in person gets no "Sample home" links in the menu (not committed yet) |
 | `apps/web/src/components/` | Theme provider, theme toggle and the ripple on theme change (`theme-ripple.ts`) |
 | `apps/web/src/components/load-error/` | `LoadError`: the error state of a failed read, with a Lottie house (`lottie-react`). Used by the F19 screens and `Waiting`. Committed, not pushed |
 | `apps/web/src/features/plan-to-home/` | The 2D to 3D flow: upload, check, 3D view, walk, outside. Hardik's part |
@@ -56,10 +56,10 @@ _Code that more than one feature uses. Ask before you change it._
 | Every call to the API | `apps/web/src/api.ts` | The whole web app. Do not call `fetch` in a component |
 | The shell: header, nav, theme | `apps/web/src/app/layout.tsx` | Every screen |
 | Tailwind and the design tokens | `apps/web/src/app/globals.css` | The whole web app. Rules in `DESIGN.md` |
-| The app frame. Below `md` the side menu is a drawer | `apps/web/src/components/shell/app-shell.tsx` | Every screen |
+| The app frame. Below `md` an app bar at the bottom replaces the side menu, and "More" opens a sheet with the rest (not committed yet). `splitForAppBar` in `role-menu.ts` picks the tabs | `apps/web/src/components/shell/app-shell.tsx`, `app-bar.tsx` | Every screen |
 | Account menu on the avatar (settings, help, look, sign in or out) and the help dialog. Committed, not pushed | `apps/web/src/features/auth/account-menu.tsx`, `apps/web/src/components/shell/help-dialog.tsx` | Both top bars; `help-dialog.tsx` also the Architect settings page |
 | One frame for every view (DESIGN.md section 16). The side menu shows the links of the role, from `role-menu.ts` | `apps/web/src/components/shell/sidebar-nav.tsx` (the "Plans to check" count reads `GET /plans`, not committed), `top-bar.tsx`, `app-shell.tsx` | Every screen |
-| The TwinNest logo, and the logo with the name (links home) | `apps/web/src/components/shell/logo.tsx`, `brand.tsx` | Top bar, phone drawer |
+| The TwinNest logo, and the logo with the name (links home) | `apps/web/src/components/shell/logo.tsx`, `brand.tsx` | Top bar |
 | The page loading state, a word that fills with light. It fills its space, not the frame. Pages start with the last known user (`knownMe` in `api.ts`), so a page switch shows no loader. Not committed yet | `apps/web/src/components/fill-loader.tsx` | `Waiting` in `features/auth/parts.tsx` |
 | Layout of `/login`, `/signup` and `/invite`: the form, with a sample home beside it. Not committed yet | `apps/web/src/features/auth/parts.tsx` (`AuthScreen`), `showcase.tsx` | The three visitor screens |
 | Form field errors. Every form uses it. Not committed yet | `apps/web/src/hooks/use-form-errors.ts` | All forms |
