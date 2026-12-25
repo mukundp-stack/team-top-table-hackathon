@@ -5,10 +5,11 @@
 This is the single source of truth for finished work. **Do not edit this part.** It updates itself after each push, from the files in `kb/walkthrough/` and `kb/tests/`.
 
 <!-- walkthrough:start -->
-**0 of 1 recorded features are tested. Bugs that are not closed: 0.**
+**0 of 2 recorded features are tested. Bugs that are not closed: 0.**
 
 | Feature | Priority | State | Built by | Tested by | Tests passed | Bugs | Blocked by |
 |---|---|---|---|---|---|---|---|
+| [F1: 2D to 3D](kb/walkthrough/F1.md) | Must | Building | Abhishek (plan reading, API), Hardik (screens) | nobody yet | none | 0 | Claude API key and real plans to test the reading |
 | [F19: Roles and link access](kb/walkthrough/F19.md) | Must | Ready to test | Harsh Pathak | nobody yet | none | 0 | nothing. The code is on the branch `roles-permissions-harsh`, joined with `develop`. It is not in `develop` yet |
 
 <!-- walkthrough:end -->
