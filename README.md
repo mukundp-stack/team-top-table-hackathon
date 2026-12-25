@@ -5,11 +5,11 @@
 This is the single source of truth for finished work. **Do not edit this part.** It updates itself after each push, from the files in `kb/walkthrough/` and `kb/tests/`.
 
 <!-- walkthrough:start -->
-**0 of 0 recorded features are tested. Bugs that are not closed: 0.**
+**0 of 1 recorded features are tested. Bugs that are not closed: 0.**
 
 | Feature | Priority | State | Built by | Tested by | Tests passed | Bugs | Blocked by |
 |---|---|---|---|---|---|---|---|
-| _No feature is recorded yet_ | | | | | | | |
+| [F19: Roles and link access](kb/walkthrough/F19.md) | Must | Building | Harsh Pathak | nobody yet | none | 0 | the sign-in branch is not in `develop` yet. The role rules do not wait for it |
 
 <!-- walkthrough:end -->
 
