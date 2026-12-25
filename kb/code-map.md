@@ -29,6 +29,7 @@ The commands are in `kb/05-tech-stack.md`.
 | Feature | Screen or page | Endpoint and server file | Data |
 |---|---|---|---|
 | F19 roles and link access (commit 0697620) | `/projects`, `/projects/<id>/people`, `/team`, `/team/invite`, `/s/<key>` in `src/features/F19/` | `/projects`, `/projects/<id>/people`, `/executives`, `/agents`, `/access`, `/share-links`, `/organizations/<id>/members`, `/shared/<key>` in `routers/access.py` and `routers/share.py` | `app/project_models.py`. Sample people: `npm run db:sample` |
+| F22 plan and payment (not committed yet) | `/billing` in `src/features/F22/`, opened from the account menu | `GET /billing`, `POST /billing/orders`, `POST /billing/verify` in `routers/billing.py`. For other features: `spend` and `refund` in `app/credits.py` | `app/payment_models.py`. Plans and rates: `app/prices.py`. Razorpay: `app/razorpay.py` |
 | 2D to 3D (front end) | `/upload`, `/check`, `/view`, `/walk`, `/outside` | None yet. Waiting for Abhishek's contract | `src/features/plan-to-home/sample.ts`, sample only. `parts/three/geometry.ts` turns it into walls |
 | Architect panel (front end, commit 8a5dd80) | `/architect`, `/architect/projects`, `/architect/add`, `/architect/check`, `/architect/finish`, `/architect/project`, `/architect/settings` | None yet | `src/features/architect-panel/store.ts`, sample, in memory |
 
