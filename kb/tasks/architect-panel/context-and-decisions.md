@@ -61,7 +61,7 @@ Asked by hardikd-zignuts. **Changes the API contract: waits for the OK of Abhish
 - `/` for an architect is now a create page (`create-home.tsx`): a bar with a name and a plan file, a file drop on the full page, two start cards, and the plans as cards with their drawing. The other roles still get the list (`queue-screen.tsx`). `plans-home.tsx` selects one.
 - Decision: the bar sends the file at once with `POST /plans`, with no project and no questions, the same as `/upload`. The check screen asks for the rest. "Set up a full building" opens the steps of `/add`.
 - Decision: the background moves all the time, because Hardik asked for it. `DESIGN.md` section 9 says that nothing loops, so this is an exception that Abhishek must know about. It uses token colours, stops when nobody sees it, and is a still picture with reduced motion.
-- 2026-12-26, Abhishek: removed the start card "Set up a full building". One card stays: the projects ("My homes" for a person who works alone). `/add` still works, and the project pages link to it. Code not committed yet.
+- 2026-12-26, Abhishek: removed the start card "Set up a full building". One card stays: the projects ("My homes" for a person who works alone). `/add` still works, and the project pages link to it. Commit 3f36acf on `main`.
 - Trap: Next.js keeps a page alive after a change of page, so its state stays. The bar clears itself when the person leaves.
 - Checked in the browser as an architect: dark and light, 375px and 1440px, wrong file, Start. The upload answer was a fake one in that check, so no plan was made. Types, lint of the changed files and 140 web tests pass. `npm run check` passes. `npm run build` was not run.
 
