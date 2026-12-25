@@ -50,6 +50,7 @@ _Code that more than one feature uses. Ask before you change it._
 | App and CORS setup, router list | `apps/api/app/main.py` | The whole API |
 | Security rules, error format, `costly_limit` | `apps/api/app/security.py` | The whole API. Rules in `SECURITY.md` |
 | Settings from `.env` | `apps/api/app/config.py` | The whole API |
+| Role rules: `can`, `require`, `can_invite` (F19, not committed yet) | `apps/api/app/permissions.py` | Every endpoint that needs a role |
 | Root scripts (`dev`, `setup`, `check`) | `package.json` | Everybody |
 
 ## Traps
