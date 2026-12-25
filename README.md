@@ -9,7 +9,7 @@ This is the single source of truth for finished work. **Do not edit this part.**
 
 | Feature | Priority | State | Built by | Tested by | Tests passed | Bugs | Blocked by |
 |---|---|---|---|---|---|---|---|
-| [F1: 2D to 3D](kb/walkthrough/F1.md) | Must | Building | Abhishek (plan reading, API), Hardik (screens) | nobody yet | none | 0 | Hardik verifies the 3D screens on the branch. Then it goes into `develop` |
+| [F1: 2D to 3D](kb/walkthrough/F1.md) | Must | Building | Abhishek (plan reading, API), Hardik (screens) | nobody yet | none | 0 | Hardik verifies the 3D screens. The code is in `develop`. The window fix is not in `main` yet |
 | [F11: Export and share](kb/walkthrough/F11.md) | Must | Building | Harsh Pathak | nobody yet | none | 0 | nothing for the sample home. The real home of a project needs a table for its rooms |
 | [F12: Unit comparison](kb/walkthrough/F12.md) | Should | Building | Harsh Pathak | nobody yet | none | 0 | nothing for the sample units. The real units need a list of the units of a project, with their rooms (F1, F17) |
 | [F19: Roles and link access](kb/walkthrough/F19.md) | Must | Ready to test | Harsh Pathak | nobody yet | none | 0 | nothing |
