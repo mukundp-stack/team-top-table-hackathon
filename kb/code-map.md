@@ -14,7 +14,7 @@ The commands are in `kb/05-tech-stack.md`.
 | Folder | What is in it |
 |---|---|
 | `apps/web/` | Web app: Next.js (App Router) + Tailwind CSS + shadcn/ui + TypeScript. Runs on port 3000 |
-| `apps/web/src/app/` | Routes: `/` my homes, `/upload`, `/check`, `/view`, `/walk`, `/outside`, `/design` (reference only, no menu link), `/health` |
+| `apps/web/src/app/` | Routes: `/` my homes (real plans from `GET /plans`, `features/plan-to-home/my-homes.tsx`), `/upload`, `/check`, `/view`, `/walk`, `/outside`, `/design` (reference only, no menu link), `/health` |
 | `apps/web/src/components/ui/` | 63 shadcn components. Generated. Add with `npx shadcn@latest add <name>` |
 | `apps/web/src/components/shell/` | The app frame: sidebar, top bar, goal composer. Applied once in `layout.tsx` |
 | `apps/web/src/components/` | Theme provider, theme toggle and the ripple on theme change (`theme-ripple.ts`) |
@@ -34,7 +34,7 @@ The commands are in `kb/05-tech-stack.md`.
 | F22 plan and payment (not committed yet) | `/billing` in `src/features/F22/`, opened from the account menu | `GET /billing`, `POST /billing/orders`, `POST /billing/verify` in `routers/billing.py`. For other features: `spend` and `refund` in `app/credits.py` | `app/payment_models.py`. Plans and rates: `app/prices.py`. Razorpay: `app/razorpay.py` |
 | 2D to 3D (front end) | `/upload`, `/check`, `/view`, `/walk`, `/outside`. With `?plan=<id>` they show a real plan (commit 95e31b7, on `feature/2d-to-3d-abhishek`) | `/plans`, see the next row | `src/features/plan-to-home/with-plan.tsx` selects the sample (`sample.ts`) or the plan. `plan-home.ts` converts it. `parts/three/geometry.ts` turns it into walls |
 | Plan reading (F1, API, commit 95e31b7 on `feature/2d-to-3d-abhishek`) | `/upload`, and `/check` in `plan-correct.tsx` | `/plans` in `apps/api/app/routers/plans.py`. The workflow is `app/plan_workflow.py`, the reader is `app/plan_rules.py` (no AI) with `app/plan_ocr.py` for photos, the sizes are `app/plan_geometry.py` | Table `plans`. Files in S3 through `app/plan_files.py`. Format in `app/home_format.py` |
-| Architect panel (front end, commit 8a5dd80) | `/architect`, `/architect/projects`, `/architect/add`, `/architect/check`, `/architect/finish`, `/architect/project`, `/architect/settings` | None yet | `src/features/architect-panel/store.ts`, sample, in memory |
+| Architect panel (front end, commit 8a5dd80) | `/architect`, `/architect/projects`, `/architect/add`, `/architect/check`, `/architect/finish`, `/architect/project`, `/architect/settings` | `/architect/add` sends the file to `POST /plans` and opens `/check?plan=<id>` (not committed). The rest: none yet | `src/features/architect-panel/store.ts`, sample, in memory |
 
 The example to copy is the health screen: `apps/web/src/app/health/page.tsx` reads `GET /health` and shows loading, success and error.
 
@@ -99,4 +99,5 @@ _Things that look right and are wrong._
 - `npm run check` fails on a fresh clone with "Cannot find name 'LayoutProps'". Next.js makes that
   type. Run `npm run dev` once, then run the check again.
 - Next.js cuts a request to `/api` at 10 MB, and then an upload hangs with no error. `proxyClientMaxBodySize` in `apps/web/next.config.ts` raises it to 25 MB. Keep it equal to `MAX_BODY_MB`.
+- `apps/web/.env` wins over the root `.env` for the web app. Its `API_PROXY_TARGET` decides which API `/api` reaches. The hosted API has no `/plans` yet.
 - `DATABASE_URL` with the host `db` works only inside Docker. On a laptop the host is `localhost:55432`.

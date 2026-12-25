@@ -25,3 +25,11 @@
 - 2026-12-25, hardikd-zignuts: added a "View as" switcher to the top bar, because there is no sign-in yet.
 - 2026-12-25, hardikd-zignuts: built the three screens. Check and build pass.
 - 2026-12-25, hardikd-zignuts: the Architect view now uses the Home view frame (DESIGN.md section 16). This replaces the page name and Add a plan in the top bar, the phone bottom bar and the menu footer. Add a plan is now in the page header. Account things are in the menu on the avatar. These screens no longer match the prototype frame, on purpose.
+
+## 2026-12-25: real upload in "Add a plan"
+- "Start" in `/architect/add` sends each file to `POST /plans`. With two files (shops and homes) it sends two plans, named "<project>, floors with homes" and "<project>, commercial ground floor", and opens the check of the first.
+- The floors and the floor of the unit from the wizard are not sent yet. The API takes only `name` and `file`, and the home is empty until the reading ends. The person enters them again on the check screen.
+- "Use the sample plan" stays in the sample queue of `store.ts`.
+- `/` (My homes) now lists the real plans from `GET /plans` in `features/plan-to-home/my-homes.tsx`. The three sample cards are gone; a link opens the sample home.
+- Found: `apps/web/.env` has `API_PROXY_TARGET=https://api.twinnest.homes`, and that server has no `/plans` (404). For F1 work the proxy must point to the local API.
+
