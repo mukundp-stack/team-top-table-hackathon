@@ -48,6 +48,7 @@ _Code that more than one feature uses. Ask before you change it._
 | Account menu on the avatar (settings, help, look, sign in or out) and the help dialog. Committed, not pushed | `apps/web/src/features/auth/account-menu.tsx`, `apps/web/src/components/shell/help-dialog.tsx` | Both top bars; `help-dialog.tsx` also the Architect settings page |
 | One frame for every view (DESIGN.md section 16). The side menu lists differ per view. Committed, not pushed | `apps/web/src/components/shell/sidebar-nav.tsx`, `top-bar.tsx`, `app-shell.tsx` | Every screen |
 | The TwinNest logo, and the logo with the name (links home) | `apps/web/src/components/shell/logo.tsx`, `brand.tsx` | Top bar, phone drawer |
+| The full screen loading state, a word that fills with light. Not committed yet | `apps/web/src/components/fill-loader.tsx` | `Waiting` in `features/auth/parts.tsx` |
 | `cn()`, the class name helper | `apps/web/src/lib/utils.ts` | Every shadcn component |
 | Root `.env` loading, Tailwind loader | `apps/web/next.config.ts` | The whole web app |
 | App and CORS setup, router list | `apps/api/app/main.py` | The whole API |
