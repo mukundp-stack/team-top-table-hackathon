@@ -61,7 +61,7 @@ _Code that more than one feature uses. Ask before you change it._
 | One frame for every view (DESIGN.md section 16). The side menu shows the links of the role, from `role-menu.ts` | `apps/web/src/components/shell/sidebar-nav.tsx` (the "Plans to check" count reads `GET /plans`, not committed), `top-bar.tsx`, `app-shell.tsx` | Every screen |
 | The TwinNest logo, and the logo with the name (links home) | `apps/web/src/components/shell/logo.tsx`, `brand.tsx` | Top bar |
 | The page loading state, a word that fills with light. It fills its space, not the frame. Pages start with the last known user (`knownMe` in `api.ts`), so a page switch shows no loader. Not committed yet | `apps/web/src/components/fill-loader.tsx` | `Waiting` in `features/auth/parts.tsx` |
-| Layout of `/login`, `/signup` and `/invite`: the form, with a sample home beside it. Not committed yet | `apps/web/src/features/auth/parts.tsx` (`AuthScreen`), `showcase.tsx` | The three visitor screens |
+| Layout of `/login`, `/signup` and `/invite`: the form, with a sample home beside it. Not committed yet | `apps/web/src/features/auth/parts.tsx` (`AuthScreen`), `showcase.tsx`; `home-art.tsx` draws the plan that rises into the home | The three visitor screens |
 | Form field errors. Every form uses it. Not committed yet | `apps/web/src/hooks/use-form-errors.ts` | All forms |
 | The skeleton of each page layout. Each `app/**/loading.tsx` uses it. Not committed yet | `apps/web/src/components/page-skeleton.tsx` | Every route |
 | `cn()`, the class name helper | `apps/web/src/lib/utils.ts` | Every shadcn component |
