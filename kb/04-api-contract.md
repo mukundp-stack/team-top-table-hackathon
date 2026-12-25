@@ -1,7 +1,7 @@
 # 04. API contract
 
 - **Owner:** Abhishek. A change needs a message to the full team.
-- **Status:** not agreed
+- **Status:** F1 (plans) is built and waits for the OK of Hardik and Dev. The other endpoints are not in this file yet
 
 Copy this block for each endpoint:
 
@@ -10,3 +10,63 @@ Copy this block for each endpoint:
 - **Request:** `{ "name": "text" }`
 - **Response 200:** `{ "id": "text", "status": "ready" }`
 - **Errors:** 400 wrong input, 500 server error. Body: `{ "message": "text for the user" }`
+
+## The home format
+Every feature that shows a home reads this JSON. The code is `apps/api/app/home_format.py`, and the types for the web are in `apps/web/src/api.ts` (`PlanHome`).
+
+- **All lengths are in metres.** x goes right and y goes down, from the top left of the plan.
+- `unit` (`m`, `cm`, `mm`, `ft`, `in`) tells how the plan prints its sizes. A screen converts metres to it. It never changes the data.
+- A room is a list of corners, so an L shape is possible. Rooms that share a wall share its line. Walls have no thickness.
+- `x` and `y` of a door or a window are its centre. The server always puts it on a wall.
+- `walls` are calculated from the rooms. They come with the answer, and nobody saves them.
+
+```json
+{
+  "unit": "ft", "sizesKnown": true, "wallHeight": 2.7, "northDeg": 90,
+  "address": { "name": "Pune", "lat": 18.5, "lon": 73.8, "timezone": "Asia/Kolkata" },
+  "floors": 8, "unitFloor": 3,
+  "rooms": [{ "id": "room-1", "name": "Bedroom", "type": "bedroom", "corners": [[0, 0], [3.6, 0], [3.6, 4], [0, 4]],
+              "printedSize": "11'-10\" x 13'-1\"", "note": null }],
+  "openings": [{ "id": "door-1", "kind": "door", "x": 3.6, "y": 1.4, "width": 0.9, "main": false, "note": null }]
+}
+```
+
+- `northDeg`: compass direction of the top of the plan (0 is north, 90 is east). `null`: ask the user.
+- `sizesKnown: false`: the plan shows no sizes. The sizes are a guess until the user gives one wall.
+- `note`: why a person must look at this value. `null`: nothing looks wrong.
+- Room types: living, kitchen, dining, mainBedroom, bedroom, toilet, prayer, store, stairs, hall, balcony, other.
+
+| | Hardik's sample (`plan-to-home/sample.ts`) | Dev's homes (`F4-F8/home.ts`) |
+|---|---|---|
+| Unit | Centimetres: multiply by 100 | The same |
+| Room | Rectangle `x, y, width, depth` | Rectangle `x, y, w, d` |
+| Opening | Side of a room and `offset` | The same centre `x, y` |
+
+The converter to these two formats is not built yet.
+
+## Plans (F1)
+All endpoints need a sign-in. Owner, admin, architect, executive and individual can use them. Agent and buyer get 403. A person sees their own plans and the plans of their business. Only the person who added a plan can correct it.
+
+**States:** `reading` (Reading), `check` (Check the plan), `ready` (3D ready), `failed` (Failed, the reason is in `message`).
+
+| Endpoint | Request | What it does |
+|---|---|---|
+| `POST /plans` | Form: `name`, `file` (50 MB or less) | Saves the file and answers 202 at once. The reading continues in the background |
+| `GET /plans` | | `{ "plans": [...] }` with id, name, status, message, canEdit, createdAt, updatedAt |
+| `GET /plans/{id}` | | One plan. Ask again each 2 seconds while the status is `reading` |
+| `POST /plans/{id}/read` | `{ "choice": 1 }` or `{ "choice": null }` | Reads the selected plan of the page. `null`: try again after a failure |
+| `GET /plans/{id}/pages/{n}` | | Page n as a JPG, to show beside the values |
+| `GET /plans/{id}/original` | | The file of the user. Nothing changes it |
+| `PUT /plans/{id}/home` | The full home | Saves names, doors, windows, wall height, unit, north, address, floors |
+| `POST /plans/{id}/room-size` | `{ "roomId": "room-1", "width": 4.2, "depth": 4 }` | One of the two is enough. The rooms behind the wall move too |
+| `POST /plans/{id}/known-size` | `{ "roomId": "room-1", "wall": 0, "length": 4 }` | Calculates all sizes from one wall. Wall 0 starts at the first corner |
+| `POST /plans/{id}/confirm` | | "Create 3D view". The status becomes `ready` |
+
+The answer for one plan is the summary with `pages`, `pagesInFile`, `isPhoto`, `choices`, `choice`, `home`, `walls` and `needs`.
+
+- `choices`: the plans that we found, each with `page`, `label` and `box` (left, top, right, bottom, from 0 to 1). With two or more, `choice` and `home` are `null` until the user selects one.
+- We read all pages of a PDF, up to 100. A longer PDF fails with a message. `pages` and `pagesInFile` are the same number.
+- `needs`: what the user must give, with `code` (closedRoom, sizes, north, address, floors, unitFloor), `message` and `blocks`. While one has `blocks: true`, `confirm` gives 409.
+- Each correction sets the status back to `check`, so the user confirms again.
+- For the address search, use `GET /conditions/address`.
+- **Errors:** 400 wrong input or file, 401 not signed in, 403 role, 404 no access, 409 wrong state, 429 too many, 503 file store. Body: `{ "message": "text for the user" }`
