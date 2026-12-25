@@ -1,0 +1,21 @@
+/* The first screen: a scene that stays while the page scrolls. */
+.ride{position:relative;height:640svh;background:#2b3124;color:var(--deepink)}.rstage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(90% 80% at 68% 58%,#525b43 0,#343b2b 55%,#23291d 100%)}
+.rstage>.sky,.rstage>.scrim,#rveil{position:absolute;inset:0;opacity:0;pointer-events:none}#rdawn{background:linear-gradient(180deg,#34475a 0,#76798a 38%,#d99f78 74%,#e9bd90 100%)}#rday{background:linear-gradient(180deg,#5d8ba6 0,#93b4bd 55%,#cbd3c4 100%)}#rveil{background:#1d2118;z-index:2}
+.rstage>.scrim{opacity:1;z-index:1;background:linear-gradient(90deg,#191e14e8 0,#191e14a8 26%,#191e1400 56%),linear-gradient(180deg,#191e14a0 0,#191e1400 16%)}
+.rstage .hero-3d{position:absolute;inset:0!important}.rstage .nav{position:absolute;inset:0 0 auto;z-index:4}.rstage .nav .btn{margin:0}
+.chap{position:absolute;z-index:3;inset-inline-start:max(5vw,20px);top:50%;margin-top:-170px;width:min(500px,40vw);display:grid;gap:20px;opacity:0;will-change:opacity,transform}.chap.first{opacity:1;margin-top:-250px;width:min(520px,34vw)}
+.chap h1{font-size:clamp(46px,5.9vw,94px);line-height:.98;letter-spacing:-.045em}.chap h2{font-size:clamp(36px,4.4vw,66px);line-height:1.02;letter-spacing:-.035em}.chap p{font-size:19px;max-width:36ch;color:#f0eee2}.chap small{color:#dcdccb;font-size:15px}.chap .btn.line{background:#191e1455}.rclock{font-variant-numeric:tabular-nums;font-size:clamp(58px,8vw,124px)!important}
+.rail{position:absolute;z-index:4;inset-inline:0;margin:auto;width:max-content;bottom:22px;display:flex;gap:26px;padding:4px 22px;border-radius:14px;background:#1d2118d9}.rail button{min-height:44px;padding:0;border:0;background:none;color:#c6cab8;font-weight:600;font-size:15px;cursor:pointer;box-shadow:inset 0 0 0 transparent}.rail [aria-current=true]{color:#fff;box-shadow:inset 0 -3px 0 var(--clay)}.rail button:hover{color:#fff}
+.rhint{position:absolute;z-index:3;bottom:34px;inset-inline-start:max(5vw,20px);font-weight:600;pointer-events:none}
+@media(max-width:900px){.ride{height:540svh}.rstage>.scrim{background:linear-gradient(180deg,#191e14ea 0,#191e14b8 34%,#191e1400 58%)}.chap,.chap.first{inset-inline:20px;width:auto;top:84px;margin:0;gap:14px}.chap h1{font-size:clamp(42px,12.4vw,64px)}.chap h2{font-size:clamp(34px,9.6vw,52px)}.chap p{font-size:17px}.rail{gap:14px;padding:2px 14px;bottom:14px}.rail button{font-size:13px}.rstage .nav nav{display:none}.rstage .nav .btn{margin-inline-start:auto}.rhint{display:none}}
+
+/* Fixes from the customer review */
+.linkbox{display:flex;flex-wrap:wrap;gap:12px;align-items:end;max-width:640px}.linkbox .f{flex:1 1 300px;margin:0}.linkbox .err{flex:1 1 100%}.rolenav .who small{display:block;font-size:12px;line-height:1.2;text-decoration:underline;text-underline-offset:3px}
+[aria-invalid=true]{outline:2px solid var(--bad)}.picks{position:sticky;top:0;z-index:3;background:var(--card);padding-block:8px;margin-top:-8px}
+.draw.both{gap:20px}.draw.both>#orig,.draw.both>#plan{flex:1 1 0;width:0}.draw.both .tools2{inset-inline-start:calc(50% + 10px)}.draw.both .origseg{inset-inline-end:auto;inset-inline-start:16px}.origseg{width:310px!important}@media(max-width:1100px){.origseg [data-side=both]{display:none}.origseg{width:220px!important}}
+@media print{.noprint,.bar,.nav,#toast,#pgbody~*{display:none!important}body,.pg{background:#fff!important;color:#000!important}.sum{grid-template-columns:1fr 1fr!important}.sum .uplan{max-height:9cm}.sum svg{max-height:8.5cm}}
+/* A Latin name inside a right-to-left line keeps its own direction. */
+[translate=no]{unicode-bidi:isolate}
+/* On a phone the plan stays in view, but the list below it needs the larger part of the screen. */
+@media(max-width:900px){.check>.draw{height:38svh;min-height:240px;padding:10px 10px 58px}#edit,#rooms button{scroll-margin-top:calc(38svh + 16px)}}
+.rolenav a{white-space:nowrap}.act th small{display:block}
