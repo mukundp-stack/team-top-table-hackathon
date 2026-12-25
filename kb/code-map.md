@@ -28,6 +28,7 @@ The commands are in `kb/05-tech-stack.md`.
 ## Features
 | Feature | Screen or page | Endpoint and server file | Data |
 |---|---|---|---|
+| F19 roles and link access (commit 0697620) | `/projects`, `/projects/<id>/people`, `/team`, `/team/invite`, `/s/<key>` in `src/features/F19/` | `/projects`, `/projects/<id>/people`, `/executives`, `/agents`, `/access`, `/share-links`, `/organizations/<id>/members`, `/shared/<key>` in `routers/access.py` and `routers/share.py` | `app/project_models.py`. Sample people: `npm run db:sample` |
 | 2D to 3D (front end) | `/upload`, `/check`, `/view`, `/walk`, `/outside` | None yet. Waiting for Abhishek's contract | `src/features/plan-to-home/sample.ts`, sample only. `parts/three/geometry.ts` turns it into walls |
 | Architect panel (front end, commit 8a5dd80) | `/architect`, `/architect/projects`, `/architect/add`, `/architect/check`, `/architect/finish`, `/architect/project`, `/architect/settings` | None yet | `src/features/architect-panel/store.ts`, sample, in memory |
 
@@ -52,7 +53,10 @@ _Code that more than one feature uses. Ask before you change it._
 | Security rules, error format, `costly_limit` | `apps/api/app/security.py` | The whole API. Rules in `SECURITY.md` |
 | The server (EC2): API and PostgreSQL in Docker | `docker-compose.prod.yml` | The hosted API. Steps in `README.md` of the code repo |
 | Settings from `.env` | `apps/api/app/config.py` | The whole API |
-| Role rules: `can`, `require`, `can_invite` (F19, not committed yet) | `apps/api/app/permissions.py` | Every endpoint that needs a role |
+| Role rules: what each role can do (F19, commit 0697620) | `apps/api/app/permissions.py` | `access.py`, invitations |
+| Access check for an endpoint: `Depends(ProjectFor(Action.X))` (F19, commit 0697620) | `apps/api/app/access.py` | Every endpoint with a project or a business |
+| Tables for projects, their people and links (F19, commit 0697620) | `apps/api/app/project_models.py` | F11, F17, F19 |
+| Modules of each role and their addresses (F19, commit 0697620) | `apps/web/src/components/shell/role-menu.ts` | The menu of the signed-in person |
 | Root scripts (`dev`, `setup`, `check`) | `package.json` | Everybody |
 
 ## Traps
