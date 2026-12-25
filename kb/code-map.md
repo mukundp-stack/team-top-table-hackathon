@@ -61,6 +61,7 @@ _Code that more than one feature uses. Ask before you change it._
 | Security rules, error format, `costly_limit` | `apps/api/app/security.py` | The whole API. Rules in `SECURITY.md` |
 | The server (EC2): API and PostgreSQL in Docker | `docker-compose.prod.yml` | The hosted API. Steps in `README.md` of the code repo |
 | Settings from `.env` | `apps/api/app/config.py` | The whole API |
+| At startup, logs whether the database answers and is on the newest migration. Not committed | `apps/api/app/db_status.py`, called in `lifespan` of `app/main.py` | The whole API |
 | Role rules: what each role can do (F19, commit 0697620) | `apps/api/app/permissions.py` | `access.py`, invitations |
 | Access check for an endpoint: `Depends(ProjectFor(Action.X))` (F19, commit 0697620) | `apps/api/app/access.py` | Every endpoint with a project or a business |
 | Tables for projects, their people and links (F19, commit 0697620) | `apps/api/app/project_models.py` | F11, F17, F19 |
