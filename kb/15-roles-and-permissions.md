@@ -84,6 +84,30 @@ Not done yet:
 - The API still lets an agent set a lead to "Booked" (`routers/leads.py`). The F20 pair must add the check.
 - The price on "Finish the project" is still shown to the architect. See question 1 below.
 
-## 6. To decide
+## 6. Check against the prototype (25 December 2026)
+Each role compared three ways: the list in section 1, `PANELS` in `Proto/.../shell.js`, and `MENU` in `role-menu.ts`.
+
+| Role | Prototype | Web app | Result |
+|---|---|---|---|
+| Owner | Overview, Projects, Leads, Bookings, Team, Activity, Plan and payment, Settings | The same | Matches |
+| Admin | The same as the owner | The same as the owner | Matches |
+| Architect | Plans to check, Projects, Settings | The same | Matches |
+| Executive | Today, Leads, Projects, Bookings, My agents, Activity, Settings | The same | Matches |
+| Agent | Today, Projects to share, My leads, My results, Settings | The same | Matches |
+| Individual | My homes, Images and clips, Settings | The same | Matches |
+| TwinNest admin | Requests, Businesses, Payments, Settings | The same | Matches |
+| Buyer | My homes, Compare, My bookings, Settings | Saved homes, Compare, My bookings, Settings | The web uses the name of section 1 |
+
+No tab was missing. What was fixed:
+- After sign-in, each role now opens its first tab. Before, every role opened a general `/home` page.
+- "Settings" in the account menu opens the settings tab of the role. Before, it showed only on `/architect` pages and always opened the architect settings.
+- The "View as" switcher and the "Sample home" links are gone from the menu (section 5).
+
+Still different from the prototype:
+- The prototype puts group names over the tabs (Sales, People, Business, Your team). The web menu has no groups.
+- The prototype has one main button for each role in the top bar. The web puts it in the page header (DESIGN.md section 16).
+- `/` still shows "My homes" to every signed-in role. It is not in any menu.
+
+## 7. To decide
 1. **Price:** the architect cannot set a price, but the page "Finish the project" asks for one. Suggestion: hide the price there for the architect. The executive sets it later.
 2. **Leads from the link of an architect:** the architect can share a link but cannot see leads. Suggestion: these leads go to the executive of the project. If there is none, they go to the owner.

@@ -64,7 +64,7 @@ _Code that more than one feature uses. Ask before you change it._
 | Role rules: what each role can do (F19, commit 0697620) | `apps/api/app/permissions.py` | `access.py`, invitations |
 | Access check for an endpoint: `Depends(ProjectFor(Action.X))` (F19, commit 0697620) | `apps/api/app/access.py` | Every endpoint with a project or a business |
 | Tables for projects, their people and links (F19, commit 0697620) | `apps/api/app/project_models.py` | F11, F17, F19 |
-| Modules of each role and their addresses. A new page of a module needs no change here. A page with a different address needs a line in `BELONGS_TO` (F19, commit 9984be5) | `apps/web/src/components/shell/role-menu.ts` | The menu of the signed-in person |
+| Modules of each role and their addresses. A new page of a module needs no change here. A page with a different address needs a line in `BELONGS_TO` (F19, commit 9984be5). `firstPage` is the page after sign-in, `settingsPage` the settings link of the account menu (not committed yet) | `apps/web/src/components/shell/role-menu.ts` | The menu of the signed-in person |
 | What each role may do, for hiding buttons: `can(role, action)`, `rolesToInvite(role)`. A copy of `permissions.py`; `permissions.test.ts` pins the table of `kb/15-roles-and-permissions.md`. Not committed yet | `apps/web/src/lib/permissions.ts` | Role menu, Projects, Team, Leads, invitations, `/roles` |
 | Root scripts (`dev`, `setup`, `check`) | `package.json` | Everybody |
 
