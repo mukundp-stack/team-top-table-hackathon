@@ -30,12 +30,14 @@ The stack and the commands are in `kb/05-tech-stack.md`. These rules apply in th
 - **Environment:** one `.env` at the root of the code repo, for both apps. Add each new name to `.env.example`. The browser sees only names that start with `NEXT_PUBLIC_`, so never give a secret such a name.
 - **Web features:** put each feature in its own folder, `apps/web/src/features/<ID>/`, so that two pairs do not change the same file.
 - **API settings:** read them through `apps/api/app/config.py`.
+- **API security:** every endpoint follows @SECURITY.md. It is binding. Read it before you write API code.
 - **Packages:** web with `npm install <name> -w @toptable/web`, API with `uv add <name>` in `apps/api`. Commit the lock file. Tell the team.
 - **Before a merge into `main`:** `npm run check` passes and `npm run dev` starts both apps.
 - Read `README.md` of the code repo if a rule here is not clear.
 
 ## Read this first
 - **Design rules for all UI (binding): @DESIGN.md**
+- **Security rules for all API code (binding): @SECURITY.md**
 - Scope and demo story: @kb/01-scope.md
 - Requirements and feature list: @kb/03-frd.md
 - API contract: @kb/04-api-contract.md

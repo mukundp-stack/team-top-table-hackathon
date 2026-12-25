@@ -43,6 +43,7 @@ _Code that more than one feature uses. Ask before you change it._
 | `cn()`, the class name helper | `apps/web/src/lib/utils.ts` | Every shadcn component |
 | Root `.env` loading, Tailwind loader | `apps/web/next.config.ts` | The whole web app |
 | App and CORS setup, router list | `apps/api/app/main.py` | The whole API |
+| Security rules, error format, `costly_limit` | `apps/api/app/security.py` (branch `api-security`, not merged yet) | The whole API. Rules in `SECURITY.md` |
 | Settings from `.env` | `apps/api/app/config.py` | The whole API |
 | Root scripts (`dev`, `setup`, `check`) | `package.json` | Everybody |
 
@@ -70,3 +71,7 @@ _Things that look right and are wrong._
 - Three.js is about 240 KB gzipped. Load a scene with `next/dynamic` and `ssr: false`.
 - A canvas needs a parent with a definite size and `resize` debounce 0, or it stays blank
   until the window is resized.
+- Do not use `SlowAPIMiddleware`. With this FastAPI version it does not find the routes of an
+  included router, so it limits nothing and gives no error. `security.py` has its own middleware.
+- `npm run check` fails on a fresh clone with "Cannot find name 'LayoutProps'". Next.js makes that
+  type. Run `npm run dev` once, then run the check again.
