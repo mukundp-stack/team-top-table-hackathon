@@ -2,7 +2,7 @@
 
 Where things are in the code repo (`core/hackathon-2026-team-top-table/`). Read it before you search the code. All paths start at the root of the code repo.
 
-- **Last checked:** 2026-12-25, code repo commit `8525782`
+- **Last checked:** 2026-12-25, code repo commit `fb1e412`
 - Keep one short line for each entry. Write the path, not the code.
 - If an entry is wrong, the code is right. Correct the map.
 - Each pair changes only the rows of its own feature.
@@ -13,16 +13,20 @@ The commands are in `kb/05-tech-stack.md`.
 ## Folders
 | Folder | What is in it |
 |---|---|
-| `apps/web/` | Web app: React + Vite + TypeScript. Runs on port 5173 |
-| `apps/web/src/` | Components. `main.tsx` starts the app, `App.tsx` is the first screen |
+| `apps/web/` | Web app: Next.js (App Router) + Tailwind CSS + shadcn/ui + TypeScript. Runs on port 3000 |
+| `apps/web/src/app/` | Routes. `layout.tsx` is the shell, `page.tsx` is the home screen |
+| `apps/web/src/components/ui/` | shadcn components. Generated. Add with `npx shadcn@latest add <name>` |
+| `apps/web/src/components/` | Shared parts of the shell: header, theme provider, theme toggle |
+| `apps/web/src/features/<ID>/` | Web code of one feature. No feature folder yet |
 | `apps/api/` | API: FastAPI with uv. Runs on port 8000 |
 | `apps/api/app/routers/` | One file for each feature. Include it in `app/main.py` |
-| `apps/web/src/features/<ID>/` | Web code of one feature. No folder yet |
 
 ## Features
 | Feature | Screen or page | Endpoint and server file | Data |
 |---|---|---|---|
 | _none yet_ | | | |
+
+The example to copy is the health screen: `apps/web/src/app/health/page.tsx` reads `GET /health` and shows loading, success and error.
 
 ## Shared parts
 _Code that more than one feature uses. Ask before you change it._
@@ -30,6 +34,10 @@ _Code that more than one feature uses. Ask before you change it._
 | What | File | Used by |
 |---|---|---|
 | Every call to the API | `apps/web/src/api.ts` | The whole web app. Do not call `fetch` in a component |
+| The shell: header, nav, theme | `apps/web/src/app/layout.tsx` | Every screen |
+| Tailwind and the design tokens | `apps/web/src/app/globals.css` | The whole web app |
+| `cn()`, the class name helper | `apps/web/src/lib/utils.ts` | Every shadcn component |
+| Root `.env` loading, Tailwind loader | `apps/web/next.config.ts` | The whole web app |
 | App and CORS setup, router list | `apps/api/app/main.py` | The whole API |
 | Settings from `.env` | `apps/api/app/config.py` | The whole API |
 | Root scripts (`dev`, `setup`, `check`) | `package.json` | Everybody |
@@ -38,5 +46,8 @@ _Code that more than one feature uses. Ask before you change it._
 _Things that look right and are wrong._
 
 - npm workspaces hold only `apps/web`. The API is Python, so `npm install` does not touch it. Use `npm run setup:api` (uv).
-- Vite reads `.env` from the repo root, not from `apps/web/`. See `envDir` in `apps/web/vite.config.ts`.
-- A browser variable must start with `VITE_`, or Vite drops it.
+- Next.js reads `.env` from `apps/web/`, not from the repo root. `apps/web/next.config.ts` loads the root `.env` on purpose. Do not remove that.
+- A browser variable must start with `NEXT_PUBLIC_`, or Next.js drops it. The old `VITE_` prefix does nothing now.
+- Do not rewrite `apps/web/next.config.ts` without the `turbopack.rules` block. It holds the Tailwind v4 loader. Without it the app still builds and runs, but no style is applied.
+- This shadcn build uses Base UI, not Radix. A button that wraps a link takes `render={<Link href="..." />}`, not `asChild`.
+- `CORS_ORIGINS` must list the web origin. It is `http://localhost:3000` now, not 5173.

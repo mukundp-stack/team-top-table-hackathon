@@ -26,5 +26,6 @@
 - Not checked: Docker Compose, and the apps on macOS or Windows.
 
 ## Change log
+- 2026-12-25, hardikd-zignuts: checked that `main` on CodeCommit is at `8525782`.
 - 2026-12-25, hardikd-zignuts: wrote the stack, the commands and the code rules into `kb/05-tech-stack.md` and `CLAUDE.md`.
 - 2026-12-25, hardikd-zignuts: created the monorepo, commit `8525782` in the code repo.

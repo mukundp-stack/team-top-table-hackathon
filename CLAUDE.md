@@ -85,9 +85,12 @@ Do this by yourself during the work. Do not wait for a command or a request. Upd
 ## Share the work
 Other people see a file only after it is pushed to `main` of its repo.
 
+**Ask first.** Never run `git commit`, `git switch -c` (a new branch) or `git push` on your own. Show what you changed, say what you want to run, and wait for the person to say yes. One yes is for one action, not for the rest of the session. You can always edit files without asking.
+
 **Before you start**, in each repo that you will change: `git switch main`, then `git pull --no-rebase`. If there are changes that are not committed, stop and ask.
 
-- **Root repo (`kb/`, docs):** show the changed files. After the person says yes, commit them on `main`, pull with `--no-rebase`, and push.
+- **Root repo (`kb/`, docs):** always in this order: **commit, then pull, then push.** Show the changed files, and after the person says yes: commit them on `main`, run `git pull --no-rebase`, then `git push`. Never push without the pull in between. The pull brings in the work of the other eight people, so everybody stays in sync.
+- **Do not leave work only on your machine.** When a piece of work is done, ask the person to commit, pull and push it, so the team sees it.
 - **Code repo:** work on the branch of the feature. Merge into `main` in small pieces, only when the app starts and the check passes. Then push.
 - **Code repo with no commit yet:** run `git switch -c main` before the first commit. The first commit has a `.gitignore` that ignores `.env`.
 - **The push is refused:** pull with `--no-rebase` and push again. GitHub also changes the README of the root repo, so this is normal there.
@@ -102,6 +105,7 @@ The workflow has steps, not fixed times. If the plan changes, help the person to
 4. Do not edit files `kb/00` to `kb/11` during a feature. Edit only `kb/walkthrough/<ID>.md` for your own feature, and `kb/tests/<ID>.md` for a feature that you test or fix. You can always update `kb/tasks/` and `kb/code-map.md` (see "Keep the memory current"). The `/hk-` commands of Mukund and Abhishek can change them.
 5. Never write a key, a token or a password in the code or in `kb`. Use `.env`, and add the name only to `.env.example`. The app has its own `.env` and `.env.example` in the code repo.
 6. Do not push to `main` with force. Do not delete the work of another person.
-7. Before you say that something works, run it. Say what you did not check.
-8. Put a clear label on sample data in the product.
-9. Write simple English: short sentences, active voice.
+7. Do not commit, do not make a branch and do not push without the permission of the person (see "Share the work").
+8. Before you say that something works, run it. Say what you did not check.
+9. Put a clear label on sample data in the product.
+10. Write simple English: short sentences, active voice.

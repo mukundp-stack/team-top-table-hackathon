@@ -6,7 +6,7 @@
 - **Updated:** 2026-12-25
 
 ## Where the code is
-Code repo, commit `8525782`, branch `main`. Not pushed yet.
+Code repo, commit `8525782`, branch `main`, pushed to CodeCommit.
 
 ```
 package.json          npm workspaces root, scripts for both apps
@@ -16,9 +16,8 @@ docker-compose.yml    optional, runs both in containers
 ```
 
 ## Next steps
-1. Push `main` of the code repo, so the team can clone it.
-2. Abhishek confirms `kb/05-tech-stack.md`, which now describes this stack.
-3. The first pair that builds a feature follows the API contract in `kb/04-api-contract.md`.
+1. Abhishek confirms `kb/05-tech-stack.md`, which now describes this stack.
+2. The first pair that builds a feature follows the API contract in `kb/04-api-contract.md`.
 
 ## How to run or check it
 In the code repo:
