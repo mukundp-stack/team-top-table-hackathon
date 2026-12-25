@@ -28,7 +28,9 @@ The commands are in `kb/05-tech-stack.md`.
 ## Features
 | Feature | Screen or page | Endpoint and server file | Data |
 |---|---|---|---|
-| F19 roles and link access (commit 0697620) | `/projects`, `/projects/<id>/people`, `/team`, `/team/invite`, `/s/<key>` in `src/features/F19/` | `/projects`, `/projects/<id>/people`, `/executives`, `/agents`, `/access`, `/share-links`, `/organizations/<id>/members`, `/shared/<key>` in `routers/access.py` and `routers/share.py` | `app/project_models.py`. Sample people: `npm run db:sample` |
+| F19 roles and link access (commit 9984be5) | `/projects`, `/projects/<id>/people`, `/team`, `/s/<key>` in `src/features/F19/`. "Invite people" opens `/invitations` in `src/features/invitations/` | `/projects`, `/projects/<id>/people`, `/executives`, `/agents`, `/access`, `/share-links`, `/organizations/<id>/members`, `/shared/<key>` in `routers/access.py` and `routers/share.py` | `app/project_models.py`. Sample people: `npm run db:sample` |
+| F11 export and share (commit 9984be5) | `/s/<key>`, and "Share" on `/projects`, in `src/features/F11/` | `/share-links` and `/shared/<key>` in `routers/share.py`. The browser makes the pictures | The sample home in `src/features/plan-to-home/sample.ts`. No table for the rooms of a project yet |
+| F22 plan and payment (not committed yet) | `/billing` in `src/features/F22/`, opened from the account menu | `GET /billing`, `POST /billing/orders`, `POST /billing/verify` in `routers/billing.py`. For other features: `spend` and `refund` in `app/credits.py` | `app/payment_models.py`. Plans and rates: `app/prices.py`. Razorpay: `app/razorpay.py` |
 | 2D to 3D (front end) | `/upload`, `/check`, `/view`, `/walk`, `/outside`. With `?plan=<id>` they show a real plan (not committed yet) | `/plans`, see the next row | `src/features/plan-to-home/with-plan.tsx` selects the sample (`sample.ts`) or the plan. `plan-home.ts` converts it. `parts/three/geometry.ts` turns it into walls |
 | Plan reading (F1, API, not committed yet) | `/upload`, and `/check` in `plan-correct.tsx` | `/plans` in `apps/api/app/routers/plans.py`. The workflow is `app/plan_workflow.py`, the reader is `app/plan_rules.py` (no AI) with `app/plan_ocr.py` for photos, the sizes are `app/plan_geometry.py` | Table `plans`. Files in S3 through `app/plan_files.py`. Format in `app/home_format.py` |
 | Architect panel (front end, commit 8a5dd80) | `/architect`, `/architect/projects`, `/architect/add`, `/architect/check`, `/architect/finish`, `/architect/project`, `/architect/settings` | None yet | `src/features/architect-panel/store.ts`, sample, in memory |
@@ -44,9 +46,9 @@ _Code that more than one feature uses. Ask before you change it._
 | The shell: header, nav, theme | `apps/web/src/app/layout.tsx` | Every screen |
 | Tailwind and the design tokens | `apps/web/src/app/globals.css` | The whole web app. Rules in `DESIGN.md` |
 | The app frame. Below `md` the side menu is a drawer | `apps/web/src/components/shell/app-shell.tsx` | Every screen |
-| View switcher, stands in for sign-in | `apps/web/src/components/shell/view-switcher.tsx` | Both top bars |
+| View switcher. It shows only to a person whose role can open both views | `apps/web/src/components/shell/view-switcher.tsx` | Both top bars |
 | Account menu on the avatar (settings, help, look, sign in or out) and the help dialog. Committed, not pushed | `apps/web/src/features/auth/account-menu.tsx`, `apps/web/src/components/shell/help-dialog.tsx` | Both top bars; `help-dialog.tsx` also the Architect settings page |
-| One frame for every view (DESIGN.md section 16). The side menu lists differ per view. Committed, not pushed | `apps/web/src/components/shell/sidebar-nav.tsx`, `top-bar.tsx`, `app-shell.tsx` | Every screen |
+| One frame for every view (DESIGN.md section 16). The side menu shows the links of the role, from `role-menu.ts` | `apps/web/src/components/shell/sidebar-nav.tsx`, `top-bar.tsx`, `app-shell.tsx` | Every screen |
 | The TwinNest logo, and the logo with the name (links home) | `apps/web/src/components/shell/logo.tsx`, `brand.tsx` | Top bar, phone drawer |
 | `cn()`, the class name helper | `apps/web/src/lib/utils.ts` | Every shadcn component |
 | Root `.env` loading, Tailwind loader | `apps/web/next.config.ts` | The whole web app |
@@ -57,11 +59,14 @@ _Code that more than one feature uses. Ask before you change it._
 | Role rules: what each role can do (F19, commit 0697620) | `apps/api/app/permissions.py` | `access.py`, invitations |
 | Access check for an endpoint: `Depends(ProjectFor(Action.X))` (F19, commit 0697620) | `apps/api/app/access.py` | Every endpoint with a project or a business |
 | Tables for projects, their people and links (F19, commit 0697620) | `apps/api/app/project_models.py` | F11, F17, F19 |
-| Modules of each role and their addresses (F19, commit 0697620) | `apps/web/src/components/shell/role-menu.ts` | The menu of the signed-in person |
+| Modules of each role and their addresses. A new page of a module needs no change here. A page with a different address needs a line in `BELONGS_TO` (F19, commit 9984be5) | `apps/web/src/components/shell/role-menu.ts` | The menu of the signed-in person |
 | Root scripts (`dev`, `setup`, `check`) | `package.json` | Everybody |
 
 ## Traps
 _Things that look right and are wrong._
+
+- Two migrations with the same number stop `npm run db:migrate`. Take the next number of `develop` just before you merge. After F19 (`0005`) it is `0006`.
+- A new endpoint with no role check fails `tests/test_every_endpoint_has_a_check.py`. The top of that file says how to correct it.
 
 - npm workspaces hold only `apps/web`. The API is Python, so `npm install` does not touch it. Use `npm run setup:api` (uv).
 - Next.js reads `.env` from `apps/web/`, not from the repo root. `apps/web/next.config.ts` loads the root `.env` on purpose. Do not remove that.
