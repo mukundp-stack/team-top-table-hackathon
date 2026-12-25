@@ -44,7 +44,7 @@ _Code that more than one feature uses. Ask before you change it._
 | The app frame. Below `md` the side menu is a drawer | `apps/web/src/components/shell/app-shell.tsx` | Every screen |
 | View switcher, stands in for sign-in | `apps/web/src/components/shell/view-switcher.tsx` | Both top bars |
 | Menu and top bar per role (`/architect`) | `apps/web/src/components/shell/sidebar-nav.tsx`, `top-bar.tsx` | Every screen |
-| The TwinNest logo (in colour, links home) | `apps/web/src/components/shell/logo.tsx` | Top bar |
+| The TwinNest logo, and the logo with the name (links home) | `apps/web/src/components/shell/logo.tsx`, `brand.tsx` | Top bar, phone drawer |
 | `cn()`, the class name helper | `apps/web/src/lib/utils.ts` | Every shadcn component |
 | Root `.env` loading, Tailwind loader | `apps/web/next.config.ts` | The whole web app |
 | App and CORS setup, router list | `apps/api/app/main.py` | The whole API |
