@@ -16,6 +16,7 @@
 - Dynamic routes (`/architect/check/[job]`): `npm run build` fails, because the shell reads the address outside `<Suspense>`. The panel uses fixed routes.
 
 ## Change log
+- 2026-12-25, hardikd-zignuts: merged develop. On a phone the menu drawer stays, and the bottom icon bar from commit 0bfe57e (devdZignuts) is removed, because both did the same job.
 - 2026-12-25, hardikd-zignuts: committed the panel and the mobile fixes, commit 8a5dd80.
 - 2026-12-25, hardikd-zignuts: the app frame fits a phone (side menu as a drawer). Checked the screens at 360px and 375px. The placeholder icons of the home top bar show from `lg` up only.
 - 2026-12-25, hardikd-zignuts: completed the Add a plan flow: check, finish the project, list under Projects. Build passes.
