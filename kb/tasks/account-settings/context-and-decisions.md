@@ -13,3 +13,4 @@
 
 ## Change log
 - 2026-12-25: Built API, migration, tests and screen. Checked in the browser: Feet stays after the browser copy is cleared. Ran `alembic upgrade head` on the database in `.env`, which is a remote server, not localhost. So revision `settings` is there before `main` has the code. Also dropped and recreated `twinnest_test` on that server, because it had no `credit_history` table and every test failed at setup.
+- 2026-12-25: Committed `f429abe` on `feat/projects-hardik`, with only the settings lines. The uncommitted overview work in the same files stays out.
