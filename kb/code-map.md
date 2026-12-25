@@ -17,7 +17,7 @@ The commands are in `kb/05-tech-stack.md`.
 | `apps/web/src/app/` | Routes: `/` my homes, `/upload`, `/check`, `/view`, `/walk`, `/outside`, `/design`, `/health` |
 | `apps/web/src/components/ui/` | 63 shadcn components. Generated. Add with `npx shadcn@latest add <name>` |
 | `apps/web/src/components/shell/` | The app frame: sidebar, top bar, goal composer. Applied once in `layout.tsx` |
-| `apps/web/src/components/` | Theme provider and theme toggle |
+| `apps/web/src/components/` | Theme provider, theme toggle and the ripple on theme change (`theme-ripple.ts`) |
 | `apps/web/src/features/plan-to-home/` | The 2D to 3D flow: upload, check, 3D view, walk, outside. Hardik's part |
 | `apps/web/src/features/plan-to-home/parts/three/` | The 3D renderer: geometry from the rooms, the scenes, token colours |
 | `apps/web/src/features/architect-panel/` | Architect panel: plans to check, projects, add a plan. Sample data in `store.ts` |
