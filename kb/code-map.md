@@ -14,7 +14,7 @@ The commands are in `kb/05-tech-stack.md`.
 | Folder | What is in it |
 |---|---|
 | `apps/web/` | Web app: Next.js (App Router) + Tailwind CSS + shadcn/ui + TypeScript. Runs on port 3000 |
-| `apps/web/src/app/` | Routes: `/` my homes (real plans from `GET /plans`, `features/plan-to-home/my-homes.tsx`), `/upload`, `/check`, `/view`, `/walk`, `/outside`, `/design` (reference only, no menu link), `/health` |
+| `apps/web/src/app/` | Routes: `/` my homes (real plans from `GET /plans`, `features/plan-to-home/my-homes.tsx`), `/upload`, `/check`, `/view`, `/walk`, `/outside`, `/design` (reference only, no menu link), `/roles` (roles and permissions from the code, no menu link), `/health` |
 | `apps/web/src/components/ui/` | 63 shadcn components. Generated. Add with `npx shadcn@latest add <name>` |
 | `apps/web/src/components/shell/` | The app frame: sidebar, top bar, goal composer. Applied once in `layout.tsx` |
 | `apps/web/src/components/` | Theme provider, theme toggle and the ripple on theme change (`theme-ripple.ts`) |
@@ -65,6 +65,7 @@ _Code that more than one feature uses. Ask before you change it._
 | Access check for an endpoint: `Depends(ProjectFor(Action.X))` (F19, commit 0697620) | `apps/api/app/access.py` | Every endpoint with a project or a business |
 | Tables for projects, their people and links (F19, commit 0697620) | `apps/api/app/project_models.py` | F11, F17, F19 |
 | Modules of each role and their addresses. A new page of a module needs no change here. A page with a different address needs a line in `BELONGS_TO` (F19, commit 9984be5) | `apps/web/src/components/shell/role-menu.ts` | The menu of the signed-in person |
+| What each role may do, for hiding buttons: `can(role, action)`, `rolesToInvite(role)`. A copy of `permissions.py`; `permissions.test.ts` pins the table of `kb/15-roles-and-permissions.md`. Not committed yet | `apps/web/src/lib/permissions.ts` | Role menu, Projects, Team, Leads, invitations, `/roles` |
 | Root scripts (`dev`, `setup`, `check`) | `package.json` | Everybody |
 
 ## Traps
