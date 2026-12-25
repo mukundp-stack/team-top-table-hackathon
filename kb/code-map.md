@@ -42,6 +42,7 @@ _Code that more than one feature uses. Ask before you change it._
 | The shell: header, nav, theme | `apps/web/src/app/layout.tsx` | Every screen |
 | Tailwind and the design tokens | `apps/web/src/app/globals.css` | The whole web app. Rules in `DESIGN.md` |
 | The app frame | `apps/web/src/components/shell/app-shell.tsx` | Every screen |
+| View switcher, stands in for sign-in | `apps/web/src/components/shell/view-switcher.tsx` | Both top bars |
 | Menu and top bar per role (`/architect`) | `apps/web/src/components/shell/sidebar-nav.tsx`, `top-bar.tsx` | Every screen |
 | The TwinNest logo (in colour, links home) | `apps/web/src/components/shell/logo.tsx` | Top bar |
 | `cn()`, the class name helper | `apps/web/src/lib/utils.ts` | Every shadcn component |
