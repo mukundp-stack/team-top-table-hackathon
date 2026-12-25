@@ -20,3 +20,4 @@ _Nothing yet._
 
 ## Change log
 - 2026-12-25, ABZig, settings and Compose files written. Tested in Docker on a laptop, not on EC2.
+- 2026-12-25, Het, S3 bucket checked with the project key from a laptop: upload, read, signed link and delete work, and a read with no key gets 403. The key cannot read the bucket settings (CORS, encryption, public access block), so these are not checked.
