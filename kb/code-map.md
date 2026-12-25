@@ -14,13 +14,13 @@ The commands are in `kb/05-tech-stack.md`.
 | Folder | What is in it |
 |---|---|
 | `apps/web/` | Web app: Next.js (App Router) + Tailwind CSS + shadcn/ui + TypeScript. Runs on port 3000 |
-| `apps/web/src/app/` | Routes: `/` my homes, `/upload`, `/check`, `/view`, `/walk`, `/outside`, `/design`, `/health` |
+| `apps/web/src/app/` | Routes: `/` my homes, `/upload`, `/check`, `/view`, `/walk`, `/outside`, `/design` (reference only, no menu link), `/health` |
 | `apps/web/src/components/ui/` | 63 shadcn components. Generated. Add with `npx shadcn@latest add <name>` |
 | `apps/web/src/components/shell/` | The app frame: sidebar, top bar, goal composer. Applied once in `layout.tsx` |
 | `apps/web/src/components/` | Theme provider, theme toggle and the ripple on theme change (`theme-ripple.ts`) |
 | `apps/web/src/features/plan-to-home/` | The 2D to 3D flow: upload, check, 3D view, walk, outside. Hardik's part |
 | `apps/web/src/features/plan-to-home/parts/three/` | The 3D renderer: geometry from the rooms, the scenes, token colours |
-| `apps/web/src/features/architect-panel/` | Architect panel: plans to check, projects, add a plan. Sample data in `store.ts` |
+| `apps/web/src/features/architect-panel/` | Architect panel: plans to check, projects, project page, add a plan, settings. Sample data in `store.ts` |
 | `apps/web/src/features/<ID>/` | Web code of one feature |
 | `apps/api/` | API: FastAPI with uv. Runs on port 8000 |
 | `apps/api/app/routers/` | One file for each feature. Include it in `app/main.py` |
@@ -28,9 +28,10 @@ The commands are in `kb/05-tech-stack.md`.
 ## Features
 | Feature | Screen or page | Endpoint and server file | Data |
 |---|---|---|---|
+| F19 roles and link access (commit 0697620) | `/projects`, `/projects/<id>/people`, `/team`, `/team/invite`, `/s/<key>` in `src/features/F19/` | `/projects`, `/projects/<id>/people`, `/executives`, `/agents`, `/access`, `/share-links`, `/organizations/<id>/members`, `/shared/<key>` in `routers/access.py` and `routers/share.py` | `app/project_models.py`. Sample people: `npm run db:sample` |
 | 2D to 3D (front end) | `/upload`, `/check`, `/view`, `/walk`, `/outside` | None yet. Waiting for Abhishek's contract | `src/features/plan-to-home/sample.ts`, sample only. `parts/three/geometry.ts` turns it into walls |
 | Plan reading (F1, API, not committed yet) | `/upload` and `/check` do not use it yet | `/plans` in `apps/api/app/routers/plans.py`. The workflow is `app/plan_workflow.py`, the AI is `app/plan_reader.py`, the sizes are `app/plan_geometry.py` | Table `plans`. Files in S3 through `app/plan_files.py`. Format in `app/home_format.py` |
-| Architect panel (front end, commit 8a5dd80) | `/architect`, `/architect/projects`, `/architect/add`, `/architect/check`, `/architect/finish` | None yet | `src/features/architect-panel/store.ts`, sample, in memory |
+| Architect panel (front end, commit 8a5dd80) | `/architect`, `/architect/projects`, `/architect/add`, `/architect/check`, `/architect/finish`, `/architect/project`, `/architect/settings` | None yet | `src/features/architect-panel/store.ts`, sample, in memory |
 
 The example to copy is the health screen: `apps/web/src/app/health/page.tsx` reads `GET /health` and shows loading, success and error.
 
@@ -44,7 +45,8 @@ _Code that more than one feature uses. Ask before you change it._
 | Tailwind and the design tokens | `apps/web/src/app/globals.css` | The whole web app. Rules in `DESIGN.md` |
 | The app frame. Below `md` the side menu is a drawer | `apps/web/src/components/shell/app-shell.tsx` | Every screen |
 | View switcher, stands in for sign-in | `apps/web/src/components/shell/view-switcher.tsx` | Both top bars |
-| Menu and top bar per role (`/architect`) | `apps/web/src/components/shell/sidebar-nav.tsx`, `top-bar.tsx` | Every screen |
+| Account menu on the avatar (settings, help, look, sign in or out) and the help dialog. Committed, not pushed | `apps/web/src/components/shell/account-menu.tsx`, `help-dialog.tsx` | Both top bars; `help-dialog.tsx` also the Architect settings page |
+| One frame for every view (DESIGN.md section 16). The side menu lists differ per view. Committed, not pushed | `apps/web/src/components/shell/sidebar-nav.tsx`, `top-bar.tsx`, `app-shell.tsx` | Every screen |
 | The TwinNest logo, and the logo with the name (links home) | `apps/web/src/components/shell/logo.tsx`, `brand.tsx` | Top bar, phone drawer |
 | `cn()`, the class name helper | `apps/web/src/lib/utils.ts` | Every shadcn component |
 | Root `.env` loading, Tailwind loader | `apps/web/next.config.ts` | The whole web app |
@@ -52,7 +54,10 @@ _Code that more than one feature uses. Ask before you change it._
 | Security rules, error format, `costly_limit` | `apps/api/app/security.py` | The whole API. Rules in `SECURITY.md` |
 | The server (EC2): API and PostgreSQL in Docker | `docker-compose.prod.yml` | The hosted API. Steps in `README.md` of the code repo |
 | Settings from `.env` | `apps/api/app/config.py` | The whole API |
-| Role rules: `can`, `require`, `can_invite` (F19, not committed yet) | `apps/api/app/permissions.py` | Every endpoint that needs a role |
+| Role rules: what each role can do (F19, commit 0697620) | `apps/api/app/permissions.py` | `access.py`, invitations |
+| Access check for an endpoint: `Depends(ProjectFor(Action.X))` (F19, commit 0697620) | `apps/api/app/access.py` | Every endpoint with a project or a business |
+| Tables for projects, their people and links (F19, commit 0697620) | `apps/api/app/project_models.py` | F11, F17, F19 |
+| Modules of each role and their addresses (F19, commit 0697620) | `apps/web/src/components/shell/role-menu.ts` | The menu of the signed-in person |
 | Root scripts (`dev`, `setup`, `check`) | `package.json` | Everybody |
 
 ## Traps

@@ -1,0 +1,28 @@
+// Language, currency, measurement units and the formats of the region (F16).
+import { ES, AR } from "./lang.js"; import { rates, convert } from "./env.js";
+const KEY = "twinnest3-prefs", nav = (navigator.languages?.[0] || navigator.language || "en"), region = (() => { try { return new Intl.Locale(nav).maximize().region; } catch { return "GB"; } })(), first = nav.slice(0, 2).toLowerCase();
+export const LANGS = { en: "English", es: "Español", ar: "العربية" }, P = { lang: LANGS[first] ? first : "en", unit: ["US", "LR", "MM"].includes(region) ? "ft" : "m", temp: ["US", "LR", "BS", "BZ", "KY", "PW"].includes(region) ? "F" : "C", cur: "" };
+try { Object.assign(P, JSON.parse(localStorage.getItem(KEY)) || {}); } catch { /* first visit */ } if (!LANGS[P.lang]) P.lang = "en";
+export const savePrefs = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch { /* no storage */ } };
+const loc = () => `${P.lang}-${region}-u-nu-latn`, ok = (f) => { try { return f(loc()); } catch { return f(P.lang); } };
+export const num = (v, d = 0, min = d) => ok((l) => new Intl.NumberFormat(l, { maximumFractionDigits: d, minimumFractionDigits: min }).format(v));
+export const date = (v, time = false, tz) => ok((l) => new Intl.DateTimeFormat(l, { dateStyle: "medium", ...(time ? { timeStyle: "short" } : {}), ...(tz ? { timeZone: tz } : {}) }).format(new Date(v)));
+export const money = (v, c) => { try { return ok((l) => new Intl.NumberFormat(l, { style: "currency", currency: c, currencyDisplay: "code", maximumFractionDigits: 0 }).format(v)); } catch { return `${c} ${num(v)}`; } };
+export const degrees = (c) => (P.temp === "F" ? `${num(c * 9 / 5 + 32)} °F` : `${num(c)} °C`), speed = (k) => (P.unit === "ft" ? `${num(k * .621371)} mph` : `${num(k)} km/h`);
+export const FX = { data: null, failed: false }; export const loadRates = async () => { if (!FX.data) { FX.data = await rates(); FX.failed = !FX.data; } return FX.data; };
+export const currencies = () => (FX.data ? Object.keys(FX.data.rates).sort() : ["AED", "AUD", "BRL", "CAD", "EUR", "GBP", "INR", "JPY", "USD", "ZAR"]);
+export const curName = (c) => { try { return new Intl.DisplayNames([P.lang], { type: "currency" }).of(c); } catch { return c; } };
+/** A price in the currency of the user. A converted price has the word "Approximate" and the date of the rate. */
+export function price(v, c) { if (v == null) return { text: "Not available" }; const to = P.cur || c, x = to !== c && FX.data ? convert(v, c, to, FX.data.rates) : null; return x == null ? { text: money(v, c), note: to !== c ? "The exchange rate is not available. This is the original price." : "" } : { text: money(x, to), note: `Approximate. Exchange rate of ${date(FX.data.date)}.`, original: money(v, c) }; }
+
+// ---- Translation: each text on the screen goes through this table, also a text that arrives later ----
+const DICT = { es: ES, ar: AR }, made = {}, kept = new WeakMap(), attrs = new WeakMap(), ATT = ["placeholder", "aria-label", "title", "alt"]; export const missing = new Set();
+const table = () => (made[P.lang] ||= Object.entries(DICT[P.lang]).filter(([k]) => k.includes("{0}")).map(([k, v]) => ({ re: new RegExp("^" + k.replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/\{\d\}/g, "(.+?)") + "$"), order: [...k.matchAll(/\{(\d)\}/g)].map((m) => +m[1]), v, w: k.replace(/\{\d\}/g, "").length })).sort((a, b) => b.w - a.w));
+export function tr(s, part) { if (P.lang === "en" || !s) return s; const k = s.trim().replace(/\s+/g, " "); if (!/[A-Za-z]/.test(k)) return s; const D = DICT[P.lang], put = (t) => s.match(/^\s*/)[0] + t + s.match(/\s*$/)[0]; if (Object.hasOwn(D, k)) return put(D[k]); for (const t of table()) { const m = k.match(t.re); if (m) return put(t.v.replace(/\{(\d)\}/g, (_, i) => tr(m[t.order.indexOf(+i) + 1], true))); } if (part && k.includes(", ")) return k.split(", ").map((x) => tr(x, true)).join(P.lang === "ar" ? "، " : ", "); if (!part) missing.add(k); return s; }
+const skip = (n) => { const e = n.nodeType === 1 ? n : n.parentElement; return !e || !!e.closest("script,style,[translate=no]"); };
+const text = (n) => { const o = kept.get(n); if (o && n.data === o.out) return; if (skip(n)) return; const out = tr(n.data); kept.set(n, { src: n.data, out }); if (out !== n.data) n.data = out; };
+const attr = (e) => { for (const a of ATT) { const v = e.getAttribute(a); if (!v || skip(e)) continue; const m = attrs.get(e) || {}; if (m[a]?.out === v) continue; const out = tr(v); m[a] = { src: v, out }; attrs.set(e, m); if (out !== v) e.setAttribute(a, out); } };
+const walk = (n) => { if (n.nodeType === 3) return text(n); if (n.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(n.tagName)) return; attr(n); for (const c of n.childNodes) walk(c); };
+const eye = new MutationObserver((l) => { if (P.lang === "en") { for (const r of l) for (const n of r.addedNodes) if (n.nodeType === 3) kept.delete(n); return; } for (const r of l) { if (r.type === "characterData") text(r.target); else if (r.type === "attributes") attr(r.target); else r.addedNodes.forEach(walk); } });
+const back = (n) => { if (n.nodeType === 3) { const o = kept.get(n); if (o && n.data === o.out) n.data = o.src; kept.delete(n); return; } if (n.nodeType !== 1) return; const m = attrs.get(n); if (m) { for (const a in m) if (n.getAttribute(a) === m[a].out) n.setAttribute(a, m[a].src); attrs.delete(n); } for (const c of n.childNodes) back(c); };
+export function setLang(l) { eye.disconnect(); back(document.body); P.lang = l; savePrefs(); const h = document.documentElement; h.lang = l; h.dir = l === "ar" ? "rtl" : "ltr"; if (l !== "en") walk(document.body); eye.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATT }); }

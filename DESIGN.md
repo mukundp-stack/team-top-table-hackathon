@@ -407,7 +407,25 @@ fails if they differ. Edit the root repo copy, then copy it across.
 5. **A grid starts with one column.** A row of controls has `flex-wrap`, or stacks.
 6. **Nothing is lost on a small screen.** You can move a thing into a menu, a `Sheet` or a
    `Drawer`. You cannot only hide it.
-7. **Below `md` the side menu is not a column.** It opens as a drawer or a bottom bar.
+7. **Below `md` the side menu is not a column.** It opens as a drawer (section 16).
 8. **A touch target is 40px at least** (`size-control`, `h-10`).
 9. **No action depends on hover.** A phone has none.
 10. **Long text wraps or truncates.** A flex child that holds text has `min-w-0`.
+
+---
+
+## 16. One frame for every view
+
+**Strict. The Home view is the reference layout. Every view (Home, Architect and any new
+role) uses it. A view that draws its own frame is wrong.**
+
+1. **One `TopBar`, one `SidebarNav`, one `AppShell`.** Never make a second bar, menu or frame
+   for a view. A view changes only the list of links in `SidebarNav`.
+2. **The top bar holds four things:** the menu button (phone), the brand, the view switcher
+   and the account menu. **No page name, no breadcrumb path, no page action, no extra icon.**
+3. **The page name is the `h1` of the page**, and appears only there.
+4. **The main action of a page sits in the page header**, right of the `h1`.
+5. **Account things** (settings, help, look, sign in or out) are in the account menu only.
+6. **The side menu** collapses on a wide screen and is a drawer below `md`. No bottom bar.
+7. **One exception:** a full window tool, such as `/architect/check`, hides the frame and
+   shows its own back button.

@@ -9,7 +9,7 @@ This is the single source of truth for finished work. **Do not edit this part.**
 
 | Feature | Priority | State | Built by | Tested by | Tests passed | Bugs | Blocked by |
 |---|---|---|---|---|---|---|---|
-| [F19: Roles and link access](kb/walkthrough/F19.md) | Must | Building | Harsh Pathak | nobody yet | none | 0 | the sign-in branch is not in `develop` yet. The role rules do not wait for it |
+| [F19: Roles and link access](kb/walkthrough/F19.md) | Must | Ready to test | Harsh Pathak | nobody yet | none | 0 | nothing. The code is on the branch `roles-permissions-harsh`, joined with `develop`. It is not in `develop` yet |
 
 <!-- walkthrough:end -->
 
