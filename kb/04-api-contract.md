@@ -51,7 +51,7 @@ All endpoints need a sign-in. Owner, admin, architect, executive and individual 
 
 | Endpoint | Request | What it does |
 |---|---|---|
-| `POST /plans` | Form: `name`, `file` | Saves the file and answers 202 at once. The reading continues in the background |
+| `POST /plans` | Form: `name`, `file` (50 MB or less) | Saves the file and answers 202 at once. The reading continues in the background |
 | `GET /plans` | | `{ "plans": [...] }` with id, name, status, message, canEdit, createdAt, updatedAt |
 | `GET /plans/{id}` | | One plan. Ask again each 2 seconds while the status is `reading` |
 | `POST /plans/{id}/read` | `{ "choice": 1 }` or `{ "choice": null }` | Reads the selected plan of the page. `null`: try again after a failure |
@@ -65,6 +65,7 @@ All endpoints need a sign-in. Owner, admin, architect, executive and individual 
 The answer for one plan is the summary with `pages`, `pagesInFile`, `isPhoto`, `choices`, `choice`, `home`, `walls` and `needs`.
 
 - `choices`: the plans that we found, each with `page`, `label` and `box` (left, top, right, bottom, from 0 to 1). With two or more, `choice` and `home` are `null` until the user selects one.
+- We read all pages of a PDF, up to 100. A longer PDF fails with a message. `pages` and `pagesInFile` are the same number.
 - `needs`: what the user must give, with `code` (closedRoom, sizes, north, address, floors, unitFloor), `message` and `blocks`. While one has `blocks: true`, `confirm` gives 409.
 - Each correction sets the status back to `check`, so the user confirms again.
 - For the address search, use `GET /conditions/address`.
