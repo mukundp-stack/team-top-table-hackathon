@@ -1,0 +1,8 @@
+{
+  "name": "team-top-table",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node tools/setup.mjs"
+  }
+}

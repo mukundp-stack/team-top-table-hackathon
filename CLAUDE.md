@@ -2,6 +2,20 @@
 
 We build a working demo in a hackathon. Nine people share this repo, and each person uses Claude Code.
 
+## Two repos
+| Repo | Folder | Holds | Host |
+|---|---|---|---|
+| **Root repo** | this folder | Knowledge base and task tracking: `kb/`, `README.md`, `.claude/commands/`, `tools/` | GitHub, **public** |
+| **Code repo** | `core/hackathon-2026-team-top-table/` | All product code | AWS CodeCommit |
+
+- `npm run setup` clones the code repo into `core/`. If the folder is missing, ask the person to run it in their own terminal. It asks questions, so do not run it for them.
+- Open Claude Code in the root folder. Then you have the rules, the `/hk-` commands and the code together.
+- Write product code only in the code repo. Never put app code in the root repo.
+- The root repo ignores `core/`. Never add a file from it here, and never copy code or a secret from it into `kb/`.
+- In the `/hk-` commands and in `kb/`, the words "app", "code", "feature branch" and "merge the code" mean the code repo. This is also true when a command says "in this repo" about the app.
+- `kb/`, cards, walkthrough files and test files are always in the root repo.
+- Run git for the code repo with `git -C core/hackathon-2026-team-top-table ...`. Check which repo you are in before you commit.
+
 ## Read this first
 - Scope and demo story: @kb/01-scope.md
 - Requirements and feature list: @kb/03-frd.md
@@ -24,13 +38,28 @@ The walkthrough in `README.md` is the single source of truth for finished work. 
 
 When the state of a feature changes, update its file in the format of `kb/UPDATE-FORMAT.md`, also if the person did not use a command. Then run `node tools/build-readme.mjs --check` and correct what it lists.
 
+## Track the work
+The root repo shows who does what. Update it when the code changes, so the team does not need to read the code repo.
+
+| Moment | Write in the root repo | Command |
+|---|---|---|
+| A pair starts a feature | `kb/walkthrough/<ID>.md` with the state "Building" | `/hk-start <ID>` |
+| A feature is ready or changes | `kb/walkthrough/<ID>.md` | `/hk-finish <ID>` |
+| Another pair tests it | `kb/tests/<ID>.md` | `/hk-test <ID>` |
+
+- **Proof** is a commit of the code repo or a link to the hosted page. Write a commit as `commit <hash>`, and push it before you write it down.
+- To see recent work, read the git history of both repos.
+
 ## Share the work
-Other people see a file only after it is on `main`.
-1. **Before you start:** `git switch main`, then `git pull --no-rebase`. If there are changes that are not committed, stop and ask.
-2. **Files in `kb/`:** show the changed files. After the person says yes, commit them on `main`, pull with `--no-rebase`, and push.
-3. **Code:** work on the branch of the feature. Merge into `main` in small pieces, only when the app starts and the check passes. Then push.
-4. **The push is refused:** pull with `--no-rebase` and push again. GitHub also changes the README, so this is normal.
-5. **Conflict:** keep the work of both pairs. Do not use `--ours` or `--theirs`. If you are not sure, ask the person to call the other pair.
+Other people see a file only after it is pushed to `main` of its repo.
+
+**Before you start**, in each repo that you will change: `git switch main`, then `git pull --no-rebase`. If there are changes that are not committed, stop and ask.
+
+- **Root repo (`kb/`, docs):** show the changed files. After the person says yes, commit them on `main`, pull with `--no-rebase`, and push.
+- **Code repo:** work on the branch of the feature. Merge into `main` in small pieces, only when the app starts and the check passes. Then push.
+- **Code repo with no commit yet:** run `git switch -c main` before the first commit. The first commit has a `.gitignore` that ignores `.env`.
+- **The push is refused:** pull with `--no-rebase` and push again. GitHub also changes the README of the root repo, so this is normal there.
+- **Conflict:** keep the work of both pairs. Do not use `--ours` or `--theirs`. If you are not sure, ask the person to call the other pair.
 
 ## Rules
 The workflow has steps, not fixed times. If the plan changes, help the person to adapt it. `/hk-next` suggests the next step.
@@ -39,7 +68,7 @@ The workflow has steps, not fixed times. If the plan changes, help the person to
 2. The demo path comes first. A simple solution that works is better than a complete one that does not.
 3. Follow the API contract exactly. If it must change, stop and tell the person to ask Abhishek.
 4. Do not edit files `kb/00` to `kb/11` during a feature. Edit only `kb/walkthrough/<ID>.md` for your own feature, and `kb/tests/<ID>.md` for a feature that you test or fix. The `/hk-` commands of Mukund and Abhishek can change them.
-5. Never write a key, a token or a password in the code or in `kb`. Use `.env`, and add the name only to `.env.example`.
+5. Never write a key, a token or a password in the code or in `kb`. Use `.env`, and add the name only to `.env.example`. The app has its own `.env` and `.env.example` in the code repo.
 6. Do not push to `main` with force. Do not delete the work of another person.
 7. Before you say that something works, run it. Say what you did not check.
 8. Put a clear label on sample data in the product.

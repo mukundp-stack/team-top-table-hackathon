@@ -31,9 +31,12 @@ Each pair changes only the files of its own feature. Then nobody has to wait, an
 
 1. Send your GitHub user name to Mukund. You can push only after you accept the invitation.
 2. Clone this repo and open Claude Code in the folder. Use the same main version of Node as the team (`node -v`).
-3. Copy `.env.example` to `.env` and add the keys that Mangesh gives you.
-4. Run `git config pull.rebase false` one time. Then `git pull` also works when two people changed something.
-5. Type `/hk` to see the team commands.
+3. Run `npm run setup`. It clones the code repo into `core/`, with SSH, ID and password, or an AWS token.
+4. Copy `.env.example` to `.env` and add the keys that Mangesh gives you.
+5. Run `git config pull.rebase false` one time. Then `git pull` also works when two people changed something.
+6. Type `/hk` to see the team commands.
+
+This repo is the shared knowledge base. The code is in its own repo in `core/`. This repo ignores `core/`, so commit and push code inside that folder.
 
 > **This repo is public.** Never commit a key, a password, client data or a private document.
 
