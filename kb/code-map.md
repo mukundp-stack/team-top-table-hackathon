@@ -29,6 +29,7 @@ The commands are in `kb/05-tech-stack.md`.
 | Feature | Screen or page | Endpoint and server file | Data |
 |---|---|---|---|
 | 2D to 3D (front end) | `/upload`, `/check`, `/view`, `/walk`, `/outside` | None yet. Waiting for Abhishek's contract | `src/features/plan-to-home/sample.ts`, sample only. `parts/three/geometry.ts` turns it into walls |
+| Plan reading (F1, API, not committed yet) | `/upload` and `/check` do not use it yet | `/plans` in `apps/api/app/routers/plans.py`. The workflow is `app/plan_workflow.py`, the AI is `app/plan_reader.py`, the sizes are `app/plan_geometry.py` | Table `plans`. Files in S3 through `app/plan_files.py`. Format in `app/home_format.py` |
 | Architect panel (front end, commit 8a5dd80) | `/architect`, `/architect/projects`, `/architect/add`, `/architect/check`, `/architect/finish` | None yet | `src/features/architect-panel/store.ts`, sample, in memory |
 
 The example to copy is the health screen: `apps/web/src/app/health/page.tsx` reads `GET /health` and shows loading, success and error.
@@ -82,3 +83,5 @@ _Things that look right and are wrong._
   included router, so it limits nothing and gives no error. `security.py` has its own middleware.
 - `npm run check` fails on a fresh clone with "Cannot find name 'LayoutProps'". Next.js makes that
   type. Run `npm run dev` once, then run the check again.
+- Next.js cuts a request to `/api` at 10 MB, and then an upload hangs with no error. `proxyClientMaxBodySize` in `apps/web/next.config.ts` raises it to 25 MB. Keep it equal to `MAX_BODY_MB`.
+- `DATABASE_URL` with the host `db` works only inside Docker. On a laptop the host is `localhost:55432`.
