@@ -1,0 +1,22 @@
+# Context and decisions
+
+## Context
+- New settings: `FRONTEND_BASE_URL`, `DB_URL`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `S3_BUCKET_NAME`.
+- These are settings only. No code uses S3 or the database yet, and no database driver is installed.
+- On the server, `docker-compose.prod.yml` builds `DB_URL` from the `POSTGRES_` values.
+- PostgreSQL uses its password only when it creates the database. A later change in `.env` has no effect.
+- A container on EC2 can use the IAM role only if the metadata hop limit of the machine is 2 or more.
+
+## Decisions
+| # | Date | Decision | Why | Who |
+|---|---|---|---|---|
+| 1 | 2026-12-25 | PostgreSQL in Docker | Choice of the owner of the stack | Abhishek |
+| 2 | 2026-12-25 | One EC2 machine runs the API and the database | Choice of the owner of the stack | Abhishek |
+| 3 | 2026-12-25 | The database has no public port on the server | Only the API needs it | Claude, for Abhishek |
+| 4 | 2026-12-25 | PostgreSQL uses port 55432 on our own machines | Ports 5432 and 5433 were already in use on one of them | Claude, for Abhishek |
+
+## Tried and dropped
+_Nothing yet._
+
+## Change log
+- 2026-12-25, ABZig, settings and Compose files written. Tested in Docker on a laptop, not on EC2.
