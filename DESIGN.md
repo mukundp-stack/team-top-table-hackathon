@@ -31,8 +31,9 @@ They are not advice. A screen that breaks a rule here is wrong, even if it works
    is the counterpart, not the reference.
 7. **Every action gives feedback.** Loading, success and error states are required, not extra.
    Copy the pattern in `src/app/health/page.tsx`.
-8. **Colour carries meaning, never decoration.** `accent` for links, focus and active.
-   `destructive`, `success`, `warning` for status. Nothing else is coloured.
+8. **Colour carries meaning, never decoration.** `accent`, `accent-2` and `accent-3` stand
+   for categories, and always next to a word. `destructive`, `success`, `warning` for status.
+   Nothing else is coloured.
 9. **A component never calls the API.** Every call lives in `apps/web/src/api.ts`. This is also
    a rule in `CLAUDE.md`.
 10. **Label every control and keep the focus ring.** Never remove `outline-none` without adding
@@ -60,16 +61,38 @@ Go **up** the ladder as an element comes closer to the reader. Never skip from `
 | Token | Class | Meaning |
 |---|---|---|
 | `primary` | `bg-primary text-primary-foreground` | The single main action. White pill, black text |
-| `accent` | `text-accent`, `bg-accent` | Links, focus rings, active state, the avatar |
+| `accent` | `text-accent`, `bg-accent` | Links, focus rings, active state, the avatar. The first category |
 | `accent-muted` | `bg-accent-muted` | A tint behind accent content. Selection highlight |
+| `accent-2` | `text-accent-2`, `bg-accent-2-muted` | The second category. Violet |
+| `accent-3` | `text-accent-3`, `bg-accent-3-muted` | The third category, and anything informational. Blue |
 | `muted-foreground` | `text-muted-foreground` | Secondary text. Most text on a screen |
 | `destructive` | `bg-destructive` | Delete, failure, error |
 | `success` | `bg-success` | Passed, healthy, finished |
 | `warning` | `bg-warning` | Needs attention, but nothing failed |
 | `border` / `border-strong` | `border-border` | Hairlines. `border-strong` on hover only |
 
-**Do not add a new colour token.** If a feature seems to need one, it does not. Use a role above.
-If you are certain, that is a change to this file and needs Abhishek.
+### The accent family, and when you may use it
+
+Three accents, and they are a **set of categories**, not a set of decorations.
+
+- `accent` teal, `accent-2` violet, `accent-3` blue.
+- They sit next to the status roles and never replace them. A thing that passed is
+  `success`, a thing that needs attention is `warning`, a thing that failed is
+  `destructive`. Never say "finished" in violet.
+- Use one when a screen shows **two or more kinds of the same thing** and the kind matters:
+  room types, chart series, categories, tabs for different sorts of content. The room kinds
+  in `src/features/plan-to-home/room-kind.ts` are the worked example, and they drive both
+  the plan and the 3D materials, so one idea is shown the same way twice.
+- **Always write the word too.** A violet chip says "Sleeping" on it. Colour on its own
+  carries nothing to a person who cannot separate these hues, and rule 8 above is not
+  suspended because a screen has three accents instead of one.
+- Do not reach for `accent-2` because a screen looks plain. If the colour is not standing
+  for a category, the screen does not need it.
+- One primary action per screen is still white. An accent is never a button fill.
+
+**Do not add a new colour token.** If a feature seems to need one, it does not. Use a role
+above, or one of the five `chart-*` ramp colours for a chart series. If you are certain,
+that is a change to this file and needs Abhishek.
 
 ### The one exception: materials in the 3D home
 
@@ -314,6 +337,7 @@ Run through this. All of it.
 - [ ] No arbitrary radius or shadow (`rounded-[…]`, `shadow-[…]`)
 - [ ] Controls are pills, cards are `rounded-2xl`
 - [ ] Exactly one primary button on the screen
+- [ ] Every accent colour stands for a category, and the word is next to it
 - [ ] Looked at it in **dark**, then checked light does not break
 - [ ] Loading, empty and error states all exist
 - [ ] Every icon button has `aria-label`, every input has a label

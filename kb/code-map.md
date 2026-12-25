@@ -57,6 +57,10 @@ _Things that look right and are wrong._
 - `CORS_ORIGINS` must list the web origin. It is `http://localhost:3000` now, not 5173.
 - In `globals.css`, `:root` must come before `.dark`. They have the same specificity, so a `.dark` block placed above `:root` is silently ignored and dark mode does nothing.
 - Do not write a raw colour anywhere. `DESIGN.md` is binding. The live reference is `/design`.
+- Three accents now: `accent` teal, `accent-2` violet, `accent-3` blue. They stand for
+  categories and always sit next to a word. Status stays `success` / `warning` / `destructive`.
+- `src/features/plan-to-home/room-kind.ts` is the one place that decides what a room is for.
+  The plan colour and the 3D floor material both read it.
 - A `Button` that renders a `Link` needs `nativeButton={false}`, or Base UI drops the button semantics.
 - Nothing in `plan-to-home` calls the API yet. It draws `sample.ts`, and every screen says so on the page.
 - A 3D material cannot take a Tailwind class. Read colours with `useTokens()`, and convert
