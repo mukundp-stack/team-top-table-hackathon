@@ -30,3 +30,6 @@ kb/ready/
 
 # The code repo (AWS CodeCommit), cloned by `npm run setup`. It is not part of this repo.
 core/
+
+# The UI prototype. Read only (see CLAUDE.md). This repo is public, so it stays local.
+Proto/
