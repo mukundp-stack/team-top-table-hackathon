@@ -22,7 +22,8 @@ The stack and the commands are in `kb/05-tech-stack.md`. These rules apply in th
 - **API:** one file for each feature in `apps/api/app/routers/`. Include its router in `apps/api/app/main.py`. `health.py` is the example.
 - **Web:** put every call to the API in `apps/web/src/api.ts`. A component never calls `fetch`.
 - **Design:** every screen, component and style follows @DESIGN.md. It is binding, not advice.
-  Read it before you write UI. Never write a raw colour, radius or shadow; use the tokens in
+  Read it before you write UI. Every screen works on a phone, a tablet and a laptop (check it at
+  375px), and everything clickable shows the pointer cursor. Never write a raw colour, radius or shadow; use the tokens in
   `apps/web/src/app/globals.css`. Reuse the 63 shadcn components in `apps/web/src/components/ui/`
   instead of building your own. Use a duration and ease token for every animation, move only
   `transform` and `opacity`, and never override the reduced motion block.

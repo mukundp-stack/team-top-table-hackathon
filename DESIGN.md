@@ -14,7 +14,7 @@ They are not advice. A screen that breaks a rule here is wrong, even if it works
 
 ---
 
-## 1. The ten rules
+## 1. The twelve rules
 
 1. **Never write a raw colour.** No hex, no `rgb()`, no `oklch()`, no Tailwind palette class
    (`bg-zinc-800`, `text-gray-400`). Only token classes: `bg-surface-2`, `text-muted-foreground`.
@@ -38,6 +38,10 @@ They are not advice. A screen that breaks a rule here is wrong, even if it works
    a rule in `CLAUDE.md`.
 10. **Label every control and keep the focus ring.** Never remove `outline-none` without adding
     `focus-visible:ring-2 focus-visible:ring-ring`.
+11. **Everything clickable shows the pointer cursor.** Buttons, cards, rows, chips and
+    anything with an `onClick`. Section 14.
+12. **Every screen works on a phone, a tablet and a laptop.** A screen that works only on a
+    wide window is not done. Section 15.
 
 ---
 
@@ -340,6 +344,8 @@ Run through this. All of it.
 - [ ] Every accent colour stands for a category, and the word is next to it
 - [ ] Looked at it in **dark**, then checked light does not break
 - [ ] Loading, empty and error states all exist
+- [ ] Every clickable thing shows the pointer cursor, and a disabled one does not
+- [ ] Looked at it at **375px** and on a laptop: no sideways scroll, nothing cut off or hidden
 - [ ] Every icon button has `aria-label`, every input has a label
 - [ ] Reused a component from `ui/` rather than building one
 - [ ] Every duration and ease is a token. No `transition-all`, no animated layout property
@@ -374,3 +380,34 @@ An identical copy lives in both repos:
 
 They must stay identical. `node tools/check-design-sync.mjs` in the root repo compares them and
 fails if they differ. Edit the root repo copy, then copy it across.
+
+---
+
+## 14. Pointer and clickable things
+
+- `globals.css` already gives the pointer to `button`, `select`, `summary`, checkboxes,
+  radios, switches and tabs. A link has it by nature. Do not undo this.
+- A `div`, `li`, `tr`, SVG shape or card with an `onClick` does not get it. **Use a
+  `<button>` or a link.** If you cannot, add `cursor-pointer`, a `role`, `tabIndex={0}` and
+  a key handler.
+- The whole of a clickable card is clickable, and it answers the pointer: `interactive`.
+- A disabled control keeps the arrow. A thing that does nothing never shows the pointer.
+
+---
+
+## 15. Every screen size
+
+**These are strict. They apply to every screen, component and dialog that you add or change.**
+
+1. **Write for the phone first.** The classes with no prefix are the phone layout. Add `sm:`,
+   `md:`, `lg:` and `xl:` to use more room.
+2. **It works from 360px wide to a large monitor.** Check at 375px and at a laptop width.
+3. **The page never scrolls sideways.** A wide table or plan scrolls inside its own box.
+4. **No fixed width or height that a phone cannot hold.** Use `w-full` with `max-w-*`.
+5. **A grid starts with one column.** A row of controls has `flex-wrap`, or stacks.
+6. **Nothing is lost on a small screen.** You can move a thing into a menu, a `Sheet` or a
+   `Drawer`. You cannot only hide it.
+7. **Below `md` the side menu is not a column.** It opens as a drawer or a bottom bar.
+8. **A touch target is 40px at least** (`size-control`, `h-10`).
+9. **No action depends on hover.** A phone has none.
+10. **Long text wraps or truncates.** A flex child that holds text has `min-w-0`.
