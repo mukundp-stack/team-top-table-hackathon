@@ -5,15 +5,16 @@
 This is the single source of truth for finished work. **Do not edit this part.** It updates itself after each push, from the files in `kb/walkthrough/` and `kb/tests/`.
 
 <!-- walkthrough:start -->
-**0 of 5 recorded features are tested. Bugs that are not closed: 0.**
+**0 of 6 recorded features are tested. Bugs that are not closed: 0.**
 
 | Feature | Priority | State | Built by | Tested by | Tests passed | Bugs | Blocked by |
 |---|---|---|---|---|---|---|---|
 | [F1: 2D to 3D](kb/walkthrough/F1.md) | Must | Building | Abhishek (plan reading, API), Hardik (screens) | nobody yet | none | 0 | Hardik verifies the 3D screens |
 | [F11: Export and share](kb/walkthrough/F11.md) | Must | Building | Harsh Pathak | nobody yet | none | 0 | nothing |
-| [F12: Unit comparison](kb/walkthrough/F12.md) | Should | Building | Harsh Pathak | nobody yet | none | 0 | nothing. Only the price of a unit is missing: no plan has one yet (F17) |
+| [F12: Unit comparison](kb/walkthrough/F12.md) | Should | Ready to test | Harsh Pathak | nobody yet | none | 0 | nothing. Only the price of a unit is missing: no plan has one yet (F17) |
 | [F19: Roles and link access](kb/walkthrough/F19.md) | Must | Ready to test | Harsh Pathak | nobody yet | none | 0 | nothing |
 | [F22: Subscriptions and payment](kb/walkthrough/F22.md) | Should | Building | Het | nobody yet | none | 0 | Razorpay test keys, and the approval of the plans by Mukund |
+| [F23: Privacy policy and consent](kb/walkthrough/F23.md) | Should | Building | Harsh Pathak | nobody yet | none | 0 | the final policy text from Mukund. Harsh and Jaydev must agree who changes the sign-up pages |
 
 <!-- walkthrough:end -->
 
