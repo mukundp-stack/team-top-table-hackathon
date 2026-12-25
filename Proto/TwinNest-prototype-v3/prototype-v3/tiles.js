@@ -1,0 +1,21 @@
+// Buildings and roads from the free vector tiles of OpenFreeMap (OpenMapTiles data). A small reader, so no package is necessary.
+const Z = 14, EXT = 4096, HOST = "https://tiles.openfreemap.org/planet", W = { motorway: 14, trunk: 12, primary: 12, secondary: 10, tertiary: 8, minor: 6, pedestrian: 4 };
+let url = null; const template = async () => (url ||= (await (await fetch(HOST, { signal: AbortSignal.timeout(10000) })).json()).tiles[0]);
+const X = (lon) => (lon + 180) / 360 * 2 ** Z, Y = (lat) => { const s = Math.sin(lat * Math.PI / 180); return (.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * 2 ** Z; };
+function read(a) {
+  let p = 0; const vi = () => { let v = 0, k = 1, c; do { c = a[p++]; v += (c & 127) * k; k *= 128; } while (c > 127); return v; }, zz = (n) => (n % 2 ? -(n + 1) / 2 : n / 2), txt = (s, e) => new TextDecoder().decode(a.subarray(s, e)), out = {};
+  const each = (end, f) => { while (p < end) { const k = vi(), w = k & 7, id = Math.floor(k / 8); if (w === 2) { const n = vi(), s = p; f(id, s, s + n); p = s + n; } else if (w === 0) f(id, vi()); else if (w === 5) { f(id, p); p += 4; } else if (w === 1) { f(id, p); p += 8; } else return; } };
+  each(a.length, (id, s, e) => { if (id !== 3) return; let name = ""; const keys = [], vals = [], feats = []; p = s; each(e, (i, x, y) => { if (i === 1) name = txt(x, y); if (i === 2) feats.push([x, y]); if (i === 3) keys.push(txt(x, y)); if (i === 4) { p = x; let v; each(y, (t, m, n) => { const d = new DataView(a.buffer, a.byteOffset); v = t === 1 ? txt(m, n) : t === 2 ? d.getFloat32(m, true) : t === 3 ? d.getFloat64(m, true) : t === 6 ? zz(m) : m; }); vals.push(v); } });
+    if (name !== "building" && name !== "transportation") return; out[name] = feats.map(([x, y]) => { const f = { tags: {}, parts: [] }; p = x; each(y, (i, m, n) => { if (i === 2) { p = m; while (p < n) { const k = keys[vi()]; f.tags[k] = vals[vi()]; } } if (i === 4) { p = m; let cx = 0, cy = 0, part; while (p < n) { const c = vi(), cmd = c & 7, count = c >> 3; if (cmd === 7) continue; for (let q = 0; q < count; q++) { cx += zz(vi()); cy += zz(vi()); if (cmd === 1) f.parts.push(part = []); part.push([cx, cy]); } } } }); return f; }); });
+  return out;
+}
+const turn = (r) => r.reduce((s, q, i) => { const n = r[(i + 1) % r.length]; return s + q[0] * n[1] - n[0] * q[1]; }, 0) / 2;
+/** Buildings and roads in metres east and north of the address. g = 1 when the map does not give a height. */
+export async function tileArea(at, R = 230) {
+  const u = await template(), m = 40075016.686 * Math.cos(at.lat * Math.PI / 180) / 2 ** Z, x0 = X(at.lon), y0 = Y(at.lat), d = R / m, need = []; for (let x = Math.floor(x0 - d); x <= Math.floor(x0 + d); x++) for (let y = Math.floor(y0 - d); y <= Math.floor(y0 + d); y++) need.push([x, y]);
+  const buildings = [], roads = []; await Promise.all(need.map(async ([tx, ty]) => {
+    const r = await fetch(u.replace("{z}", Z).replace("{x}", tx).replace("{y}", ty), { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error("map " + r.status); const t = read(new Uint8Array(await r.arrayBuffer())), M = ([x, y]) => [+((tx + x / EXT - x0) * m).toFixed(1), +((y0 - ty - y / EXT) * m).toFixed(1)], mid = (p) => [p.reduce((s, q) => s + q[0], 0) / p.length, p.reduce((s, q) => s + q[1], 0) / p.length], mine = (p) => { const [a, b] = mid(p); return a >= 0 && a < EXT && b >= 0 && b < EXT; };
+    for (const f of t.building || []) { if (f.tags.hide_3d) continue; const h = +f.tags.render_height; for (const ring of f.parts) { if (ring.length < 3 || turn(ring) <= 0 || !mine(ring)) continue; const p = ring.map(M), c = mid(p); if (Math.hypot(...c) > R) continue; const known = h > 0 && h !== 5; buildings.push({ h: known ? h : 9, g: known ? 0 : 1, p }); } }
+    for (const f of t.transportation || []) { const w = W[f.tags.class] || (f.tags.class === "path" && f.tags.subclass === "pedestrian" ? 4 : 0); if (!w || f.tags.brunnel === "tunnel") continue; for (const l of f.parts) { let run = []; const push = () => { if (run.length > 1) roads.push({ w, p: run }); run = []; }; for (const q of l) { const v = M(q); Math.hypot(...v) < R + 60 ? run.push(v) : push(); } push(); } }
+  })); return { buildings, roads };
+}

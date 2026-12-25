@@ -1,0 +1,36 @@
+/* Phone rules for all pages. This file loads last. */
+.pbar{grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:minmax(0,1fr)}
+#toast{left:16px;right:16px;margin-inline:auto;width:max-content;max-width:min(520px,calc(100vw - 32px));transform:translateY(20px);border-radius:20px;text-align:center}#toast.on{transform:none}
+dialog>.chip[data-x]{justify-content:center;text-align:center}
+@media(max-width:900px){
+/* A tap opens the lead in place of the list */
+.filters:has(+.split.open),.split.open>div:first-child{display:none}
+.pbar>a,.pbar>button{font-size:12px;letter-spacing:-.01em}.tabs a{font-size:12px;letter-spacing:-.02em}
+.crumbs a,.lnk{display:inline-flex;align-items:center;min-height:40px}
+.stack>[data-open=walk]{background:var(--ink)!important;color:var(--bg)!important}
+/* The unit: first the picture, then the buttons, then the facts */
+.ucols:has(>div>.stack [data-open=walk])>div:last-child{display:contents}.ucols:has(>div>.stack [data-open=walk])>.uplan{order:-2}.ucols>div>.stack:has([data-open=walk]){order:-1;margin:0}
+}
+@media(max-width:700px){
+:root{--demo:48px!important}.demo select{min-height:40px!important;font-size:16px!important}.demo a{display:inline-flex;align-items:center;min-height:40px}
+/* iPhone makes the page larger when the text of a field is smaller than 16 px */
+input:not([type=checkbox],[type=radio],[type=range]),select,textarea{font-size:16px!important}
+/* Header of the public pages: the menu has its own line */
+body[data-frame=public] .phead{position:static;flex-wrap:wrap;row-gap:0}body[data-frame=public] .phead .logo{margin-inline-end:auto}.sitenav{order:3;width:100%;margin:0;gap:8px}.sitenav a{padding:9px 14px!important;white-space:nowrap}.phead .btn{padding-inline:16px}
+body[data-frame=guest] .phead .logo{font-size:0;gap:0}body[data-frame=guest] .phead{gap:14px}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kpis .tile{min-height:96px;padding:16px}.kpis .tile:last-child:nth-child(odd){grid-column:1/-1}
+/* A table becomes one card for each row. shell.js copies the column name to data-c */
+.cmp{min-width:0}.cmp th,.cmp td{padding:10px 8px}.cmp:not(.roles,.list,.act,.vs,.rooms4){font-size:14px}.cmp:not(.roles,.list,.act,.vs,.rooms4) tbody th{width:32%}
+.cmp:not(.roles,.list,.act,.vs,.rooms4) td *:not(small,.tag){font-size:inherit!important;letter-spacing:0}.cmp.roles{min-width:640px}.cmp.roles :is(th,td):first-child{position:sticky;inset-inline-start:0;background:var(--bg);z-index:1;width:150px}
+.cmp:is(.list,.act,.vs,.rooms4){display:block}.cmp:is(.list,.act,.vs,.rooms4) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cmp:is(.list,.act,.vs,.rooms4) tbody{display:grid;gap:12px}.cmp:is(.list,.act,.vs,.rooms4) tr{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--rule);border-radius:20px;background:var(--card)}
+.cmp:is(.list,.act,.vs,.rooms4) :is(th,td){display:flex;justify-content:space-between;align-items:baseline;gap:16px;width:auto;min-width:0;padding:5px 0;border:0;text-align:end;overflow-wrap:anywhere}
+.cmp:is(.list,.act,.vs,.rooms4) td:not(:first-child)::before{content:attr(data-c);flex:none;max-width:52%;color:var(--soft);font-size:14px;text-align:start}
+.cmp:is(.list,.act,.vs,.rooms4) tr>:first-child{display:block;text-align:start;font-size:17px;font-weight:500;padding-bottom:6px}.cmp:is(.list,.act,.vs,.rooms4) td:empty,.cmp:is(.list,.act,.vs,.rooms4) td[colspan]::before{display:none}.cmp td[colspan]{justify-content:center!important}.cmp code{white-space:nowrap}
+.cmp.act tbody tr{grid-template-columns:repeat(3,minmax(0,1fr))}.cmp.act tr>:first-child{grid-column:1/-1}.cmp.act td:not(:first-child),.cmp.act th+td{display:block;text-align:start;font-size:18px;color:var(--ink)}.cmp.act td::before{display:block;max-width:none!important;font-size:13px!important}.cmp.act tbody tr.sub{margin-inline-start:20px}
+.cmp.vs td{font-size:16px}.cmp.vs td:last-child{font-weight:500}
+.lp{gap:20px}.duo>*,.film .frame{padding:20px;border-radius:24px}.frame picture img,.rowx picture img{width:min(300px,100%);margin:auto}
+}
+/* A phone on its side: the picture is beside the panel */
+@media(max-width:950px) and (max-height:500px) and (orientation:landscape){.chap h1{font-size:34px!important}.chap h2{font-size:30px!important}.chap,.chap.first{top:72px!important;width:46%!important}}
+@media(max-width:950px) and (max-height:500px) and (orientation:landscape){:root{--demo:0px!important}.demo{display:none}.studio{grid-template:minmax(0,1fr) 54px/minmax(0,1fr) 320px!important}.stage,.top,.roomlabel,.tags,.wm{grid-area:1/1/3/2!important}.panel{grid-area:1/2!important;max-height:none!important;height:auto!important;margin:0!important;border-radius:0!important}.tabs{grid-area:2/2!important;height:54px!important}.tabs a span{font-size:11px}.roomlabel{margin-top:12px!important}}
