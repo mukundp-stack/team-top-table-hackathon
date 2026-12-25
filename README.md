@@ -9,7 +9,7 @@ This is the single source of truth for finished work. **Do not edit this part.**
 
 | Feature | Priority | State | Built by | Tested by | Tests passed | Bugs | Blocked by |
 |---|---|---|---|---|---|---|---|
-| [F1: 2D to 3D](kb/walkthrough/F1.md) | Must | Building | Abhishek (plan reading, API), Hardik (screens) | nobody yet | none | 0 | Nothing. More real plans from other builders help to test the reading |
+| [F1: 2D to 3D](kb/walkthrough/F1.md) | Must | Building | Abhishek (plan reading, API), Hardik (screens) | nobody yet | none | 0 | Nothing. The code is only on the machine of Abhishek. Abhishek and Hardik check it before the push |
 | [F11: Export and share](kb/walkthrough/F11.md) | Must | Building | Harsh Pathak | nobody yet | none | 0 | nothing for the sample home. The real home of a project needs a table for its rooms |
 | [F19: Roles and link access](kb/walkthrough/F19.md) | Must | Ready to test | Harsh Pathak | nobody yet | none | 0 | nothing |
 | [F22: Subscriptions and payment](kb/walkthrough/F22.md) | Should | Building | Het | nobody yet | none | 0 | Razorpay test keys, and the approval of the plans by Mukund |
