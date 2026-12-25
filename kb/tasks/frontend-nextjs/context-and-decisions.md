@@ -25,6 +25,9 @@ Things to know before you continue:
 | 6 | 2026-12-25 | Dark is the design, light is kept as a correct counterpart | Flow is dark only, but a demo may land on an unknown screen | Hardik |
 | 7 | 2026-12-25 | Monochrome plus one teal accent | Matches Flow and still gives the app an identity | Hardik |
 | 8 | 2026-12-25 | All 63 shadcn components installed up front | Nobody needs to stop and add one mid feature, and nobody hand rolls a dialog | Hardik |
+| 14 | 2026-12-25 | Three.js with React Three Fiber for the 3D view and the walk | It is the only mature React 3D stack, and r3f v9 supports React 19 | Hardik |
+| 15 | 2026-12-25 | The 3D scene reads its colours from the CSS tokens at runtime | A material cannot take a Tailwind class, and this keeps one source of truth for colour | Hardik |
+| 16 | 2026-12-25 | The walk is a guided room-to-room view, not free movement | It works with a thumb on a phone, which is how a buyer sees it | Hardik |
 | 10 | 2026-12-25 | The first UI is the real TwinNest flow, not a placeholder grid | A placeholder shows an app nobody is building and gets thrown away | Hardik |
 | 11 | 2026-12-25 | The plan and the 3D view are drawn as SVG from one sample home | It shows real geometry before the 3D renderer exists, and both views stay in step | Hardik |
 | 12 | 2026-12-25 | No screen calls an invented endpoint | The API contract is not agreed. Sample data now, wired when Abhishek's contract lands | Hardik |
@@ -34,6 +37,16 @@ Things to know before you continue:
 ## Tried and dropped
 - In `globals.css`, do not put the `.dark` block above `:root`. They have the same specificity,
   so the later rule wins and dark mode silently does nothing. `:root` first, `.dark` second.
+- A canvas stays blank until the window is resized unless its parent has a definite size and
+  `resize={{ scroll: false, debounce: { scroll: 0, resize: 0 } }}` is passed. Three wrong
+  guesses were spent on this before reading the live WebGL state, which found it at once.
+- `getComputedStyle` gives a token as `lab(...)`, and Three.js cannot parse it. Reading
+  `fillStyle` back does not convert it either, so the scene fell back to hardcoded colours
+  and looked the same in both themes. Paint a pixel and read it back instead.
+- Never colour a Three.js light with `--foreground`. It inverts with the theme, so in light
+  mode every lamp is near black and the whole scene goes dark.
+- R3F's `onPointerMissed` fires for a click anywhere in the document, so a list beside the
+  canvas clears its own selection on the same click unless the target is checked.
 - `<Button render={<Link/>}>` needs `nativeButton={false}`. Without it Base UI warns and the
   element loses native button semantics, which breaks forms and screen readers.
 - Do not test the dev server on `127.0.0.1` without `allowedDevOrigins` in `next.config.ts`.
@@ -48,6 +61,7 @@ Things to know before you continue:
 ## Change log
 _Newest first. One line for each change: date, who, what._
 
+- 2026-12-25, Hardik, 3D renderer added to the view and walk screens, with the 3D rules in DESIGN.md section 10.
 - 2026-12-25, Hardik, TwinNest flow built: my homes, upload, check, 3D view, walk, outside. Motion rules added to DESIGN.md. App renamed to TwinNest.
 - 2026-12-25, Hardik, Design system added: Flow style tokens, 63 shadcn components, app shell, `/design` page, `DESIGN.md` in both repos.
 - 2026-12-25, Hardik, Next.js 16.5.3 + Tailwind 4.3.3 + shadcn/ui in place. `npm run check` and `npm run build` pass. Home, health and theme checked in a browser.

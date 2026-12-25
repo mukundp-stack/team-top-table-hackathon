@@ -19,6 +19,7 @@ The commands are in `kb/05-tech-stack.md`.
 | `apps/web/src/components/shell/` | The app frame: sidebar, top bar, goal composer. Applied once in `layout.tsx` |
 | `apps/web/src/components/` | Theme provider and theme toggle |
 | `apps/web/src/features/plan-to-home/` | The 2D to 3D flow: upload, check, 3D view, walk, outside. Hardik's part |
+| `apps/web/src/features/plan-to-home/parts/three/` | The 3D renderer: geometry from the rooms, the scenes, token colours |
 | `apps/web/src/features/<ID>/` | Web code of one feature |
 | `apps/api/` | API: FastAPI with uv. Runs on port 8000 |
 | `apps/api/app/routers/` | One file for each feature. Include it in `app/main.py` |
@@ -26,7 +27,7 @@ The commands are in `kb/05-tech-stack.md`.
 ## Features
 | Feature | Screen or page | Endpoint and server file | Data |
 |---|---|---|---|
-| 2D to 3D (front end) | `/upload`, `/check`, `/view`, `/walk`, `/outside` | None yet. Waiting for Abhishek's contract | `src/features/plan-to-home/sample.ts`, sample only |
+| 2D to 3D (front end) | `/upload`, `/check`, `/view`, `/walk`, `/outside` | None yet. Waiting for Abhishek's contract | `src/features/plan-to-home/sample.ts`, sample only. `parts/three/geometry.ts` turns it into walls |
 
 The example to copy is the health screen: `apps/web/src/app/health/page.tsx` reads `GET /health` and shows loading, success and error.
 
@@ -58,3 +59,10 @@ _Things that look right and are wrong._
 - Do not write a raw colour anywhere. `DESIGN.md` is binding. The live reference is `/design`.
 - A `Button` that renders a `Link` needs `nativeButton={false}`, or Base UI drops the button semantics.
 - Nothing in `plan-to-home` calls the API yet. It draws `sample.ts`, and every screen says so on the page.
+- A 3D material cannot take a Tailwind class. Read colours with `useTokens()`, and convert
+  them by painting a pixel: a browser gives `lab(...)`, which Three.js cannot parse, so a
+  naive conversion silently falls back and looks identical in both themes.
+- Never colour a light with a token. `--foreground` inverts, so light mode goes black.
+- Three.js is about 240 KB gzipped. Load a scene with `next/dynamic` and `ssr: false`.
+- A canvas needs a parent with a definite size and `resize` debounce 0, or it stays blank
+  until the window is resized.

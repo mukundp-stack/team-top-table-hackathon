@@ -261,7 +261,40 @@ Never use `transition-all`. Name the properties.
 - Keep an interactive element at least 40px (`size-control`) so a thumb hits it first time.
 - `scroll-behavior: smooth` only where a person asked to move; never hijack a scroll.
 
-## 10. Before you say a screen is done
+## 10. 3D scenes
+
+The home is drawn with Three.js through React Three Fiber, in
+`src/features/plan-to-home/parts/three/`. A canvas cannot take a Tailwind
+class, so these rules say how it still obeys the rest of this file.
+
+1. **Read the tokens; never type a colour into a material.** `use-tokens.ts`
+   reads the same custom properties off the document and hands them to
+   Three.js, so the scene follows the theme and changes when a token changes.
+   Call `useTokens()`. Do not write a hex into a material.
+2. **Convert a colour by painting it, not by reading `fillStyle`.** A browser
+   serialises a modern colour as `lab(...)` or `oklch(...)`, and Three.js
+   parses neither. `toHex` paints one pixel and reads it back. If you skip
+   this, the scene silently falls back and looks the same in both themes.
+3. **A light is white. Only a material carries a token.** A lamp is physical.
+   Colour a light with `--foreground` and it inverts with the theme, so every
+   lamp turns near black in light mode and the scene goes dark.
+4. **Load a scene with `next/dynamic` and `ssr: false`.** Three.js is about
+   240 KB gzipped, far larger than everything else on the page put together.
+   It must stay off the screens that do not draw a home.
+5. **`frameloop="demand"`.** The canvas draws on interaction, not sixty times
+   a second, which keeps a phone cool. Ask for a frame with `invalidate()`
+   after a state change, because React state is not a pointer event.
+6. **Give the canvas a parent with a definite size**, and pass
+   `resize={{ scroll: false, debounce: { scroll: 0, resize: 0 } }}`. The
+   default debounce can swallow the first measurement, and the panel then
+   stays blank until something resizes the window.
+7. **The three states still apply.** Use `CanvasFrame`: it checks WebGL is
+   there, shows a `Skeleton` at the scene's size while it loads, and catches a
+   lost context so a driver fault cannot take the whole screen down.
+8. **Reduced motion reaches the scene too.** `usePrefersReducedMotion()` turns
+   off camera damping and makes a move between rooms a cut, not a glide.
+
+## 11. Before you say a screen is done
 
 Run through this. All of it.
 
@@ -275,6 +308,7 @@ Run through this. All of it.
 - [ ] Reused a component from `ui/` rather than building one
 - [ ] Every duration and ease is a token. No `transition-all`, no animated layout property
 - [ ] Checked it with reduced motion on, and nothing moves
+- [ ] A 3D scene reads its colours from `useTokens()` and loads with `ssr: false`
 - [ ] `npm run check` passes and `npm run build` passes
 - [ ] Opened it in a browser and actually looked at it
 
@@ -283,14 +317,14 @@ missing and the build still passes while the page renders with no styles at all.
 
 ---
 
-## 11. If a rule blocks you
+## 12. If a rule blocks you
 
 Do not quietly break it. Say so, build the nearest thing that follows the rules, and raise it:
 the tokens and this file belong to Abhishek, who owns the stack in `kb/05-tech-stack.md`.
 
 ---
 
-## 12. For agents
+## 13. For agents
 
 This file is linked from `CLAUDE.md` and from `apps/web/AGENTS.md`. Read it **before** writing
 any component, page or style. It outranks your defaults and your training habits: shadcn's own
