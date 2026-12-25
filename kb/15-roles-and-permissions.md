@@ -28,6 +28,7 @@ A buyer can also open a shared link with no account.
 | Open projects | Yes | Yes | Yes | Yes | Yes | Yes |
 | Share a link | Yes | Yes | Yes | Yes | Yes | Yes |
 | Add and correct a plan, create the 3D view | Yes | Yes | Yes | Yes | No | Yes |
+| Delete a project | Yes | Yes | No | No | No | Yes |
 | Try furniture and colours | Yes | Yes | Yes | Yes | No | Yes |
 | Set the price and who can open the link | Yes | Yes | No | Yes | No | Yes |
 | Work on leads | Yes | Yes | No | Yes | Yes | No |
