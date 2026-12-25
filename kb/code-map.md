@@ -18,7 +18,7 @@ The commands are in `kb/05-tech-stack.md`.
 | `apps/web/src/components/ui/` | 63 shadcn components. Generated. Add with `npx shadcn@latest add <name>` |
 | `apps/web/src/components/shell/` | The app frame: sidebar, top bar, goal composer. Applied once in `layout.tsx`. No view switcher: the menu of the role picks the pages, and the brand opens the first tab of the role. A signed-in person gets no "Sample home" links in the menu (not committed yet) |
 | `apps/web/src/components/` | Theme provider, theme toggle and the ripple on theme change (`theme-ripple.ts`) |
-| `apps/web/src/components/load-error/` | `LoadError`: the error state of a failed read, with a Lottie house (`lottie-react`). Used by the F19 screens and `Waiting`. Not committed yet |
+| `apps/web/src/components/load-error/` | `LoadError`: the error state of a failed read, with a Lottie house (`lottie-react`). Used by the F19 screens and `Waiting`. Committed, not pushed |
 | `apps/web/src/features/plan-to-home/` | The 2D to 3D flow: upload, check, 3D view, walk, outside. Hardik's part |
 | `apps/web/src/features/plan-to-home/parts/three/` | The 3D renderer: geometry from the rooms, the scenes, token colours |
 | `apps/web/src/features/architect-panel/` | The plan screens: the plan list at `/` (Plans to check), add a plan at `/add`, settings at `/settings` (all roles; the choices are on the account through `GET/PUT /settings` in `apps/api/app/routers/settings.py`, columns on `users`, not committed). No sample data any more |
