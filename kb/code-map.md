@@ -14,7 +14,7 @@ The commands are in `kb/05-tech-stack.md`.
 | Folder | What is in it |
 |---|---|
 | `apps/web/` | Web app: Next.js (App Router) + Tailwind CSS + shadcn/ui + TypeScript. Runs on port 3000 |
-| `apps/web/src/app/` | Routes: `/` my homes, `/upload`, `/check`, `/view`, `/walk`, `/outside`, `/design`, `/health` |
+| `apps/web/src/app/` | Routes: `/` my homes, `/upload`, `/check`, `/view`, `/walk`, `/outside`, `/design` (reference only, no menu link), `/health` |
 | `apps/web/src/components/ui/` | 63 shadcn components. Generated. Add with `npx shadcn@latest add <name>` |
 | `apps/web/src/components/shell/` | The app frame: sidebar, top bar, goal composer. Applied once in `layout.tsx` |
 | `apps/web/src/components/` | Theme provider, theme toggle and the ripple on theme change (`theme-ripple.ts`) |
