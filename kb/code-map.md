@@ -29,7 +29,7 @@ The commands are in `kb/05-tech-stack.md`.
 | Feature | Screen or page | Endpoint and server file | Data |
 |---|---|---|---|
 | 2D to 3D (front end) | `/upload`, `/check`, `/view`, `/walk`, `/outside` | None yet. Waiting for Abhishek's contract | `src/features/plan-to-home/sample.ts`, sample only. `parts/three/geometry.ts` turns it into walls |
-| Architect panel (front end, not committed yet) | `/architect`, `/architect/projects`, `/architect/add`, `/architect/check`, `/architect/finish` | None yet | `src/features/architect-panel/store.ts`, sample, in memory |
+| Architect panel (front end, commit 8a5dd80, not pushed yet) | `/architect`, `/architect/projects`, `/architect/add`, `/architect/check`, `/architect/finish` | None yet | `src/features/architect-panel/store.ts`, sample, in memory |
 
 The example to copy is the health screen: `apps/web/src/app/health/page.tsx` reads `GET /health` and shows loading, success and error.
 
