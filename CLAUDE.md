@@ -116,5 +116,11 @@ The workflow has steps, not fixed times. If the plan changes, help the person to
 6. Do not push to `main` with force. Do not delete the work of another person.
 7. In the **code repo**, do not commit, do not make a branch and do not push without the permission of the person. In the **root repo** you commit, pull and push by yourself (see "Share the work").
 8. Before you say that something works, run it. Say what you did not check.
-9. Put a clear label on sample data in the product.
-10. Write simple English: short sentences, active voice.
+9. **Check in the browser, but do not test it to death.** Open the screen, see that it draws,
+   and try the main thing a person does on it. That is enough. Do not walk through every
+   state, every room, every theme and every button unless the person asks, or unless you
+   changed something that needs it. Chasing a small visual detail is slow, and in a hackathon
+   the time belongs to the next feature. If something looks wrong, say so in one line and ask
+   whether to fix it now or later.
+10. Put a clear label on sample data in the product.
+11. Write simple English: short sentences, active voice.

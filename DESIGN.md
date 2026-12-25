@@ -18,6 +18,7 @@ They are not advice. A screen that breaks a rule here is wrong, even if it works
 
 1. **Never write a raw colour.** No hex, no `rgb()`, no `oklch()`, no Tailwind palette class
    (`bg-zinc-800`, `text-gray-400`). Only token classes: `bg-surface-2`, `text-muted-foreground`.
+   A 3D material cannot take a class, so it reads a token instead: section 10.
 2. **Never write a raw radius or shadow.** Use `rounded-lg`/`rounded-2xl`/`rounded-full` and
    `shadow-raised`/`shadow-overlay`/`shadow-float`. No `rounded-[14px]`.
 3. **Check `src/components/ui/` before you build anything.** All 63 shadcn components are
@@ -69,6 +70,17 @@ Go **up** the ladder as an element comes closer to the reader. Never skip from `
 
 **Do not add a new colour token.** If a feature seems to need one, it does not. Use a role above.
 If you are certain, that is a change to this file and needs Abhishek.
+
+### The one exception: materials in the 3D home
+
+`--mat-*` in `globals.css` are the colours of the model a person looks at, not of the
+interface around it. An architect's render is coloured while the software holding it stays
+grey, and that split is what keeps the app looking like a tool rather than a toy.
+
+They are the **only** coloured tokens in the system, they are for Three.js materials only,
+and they are the same in light and dark, because an oak floor is oak in both. **Never use a
+`--mat-*` token in a component**, and never add another one without Abhishek. Section 10 has
+the rest.
 
 ---
 
@@ -310,7 +322,8 @@ Run through this. All of it.
 - [ ] Checked it with reduced motion on, and nothing moves
 - [ ] A 3D scene reads its colours from `useTokens()` and loads with `ssr: false`
 - [ ] `npm run check` passes and `npm run build` passes
-- [ ] Opened it in a browser and actually looked at it
+- [ ] Opened it in a browser and actually looked at it, and tried the main action once.
+      One pass is enough: `CLAUDE.md` rule 9 says not to test every state unless asked
 
 **You may not claim a screen is finished on a passing typecheck.** The Tailwind loader can be
 missing and the build still passes while the page renders with no styles at all. Look at it.
