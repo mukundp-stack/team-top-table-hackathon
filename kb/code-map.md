@@ -14,18 +14,19 @@ The commands are in `kb/05-tech-stack.md`.
 | Folder | What is in it |
 |---|---|
 | `apps/web/` | Web app: Next.js (App Router) + Tailwind CSS + shadcn/ui + TypeScript. Runs on port 3000 |
-| `apps/web/src/app/` | Routes. `layout.tsx` is the shell, `page.tsx` is the home screen, `design/` is the design system |
+| `apps/web/src/app/` | Routes: `/` my homes, `/upload`, `/check`, `/view`, `/walk`, `/outside`, `/design`, `/health` |
 | `apps/web/src/components/ui/` | 63 shadcn components. Generated. Add with `npx shadcn@latest add <name>` |
 | `apps/web/src/components/shell/` | The app frame: sidebar, top bar, goal composer. Applied once in `layout.tsx` |
 | `apps/web/src/components/` | Theme provider and theme toggle |
-| `apps/web/src/features/<ID>/` | Web code of one feature. No feature folder yet |
+| `apps/web/src/features/plan-to-home/` | The 2D to 3D flow: upload, check, 3D view, walk, outside. Hardik's part |
+| `apps/web/src/features/<ID>/` | Web code of one feature |
 | `apps/api/` | API: FastAPI with uv. Runs on port 8000 |
 | `apps/api/app/routers/` | One file for each feature. Include it in `app/main.py` |
 
 ## Features
 | Feature | Screen or page | Endpoint and server file | Data |
 |---|---|---|---|
-| _none yet_ | | | |
+| 2D to 3D (front end) | `/upload`, `/check`, `/view`, `/walk`, `/outside` | None yet. Waiting for Abhishek's contract | `src/features/plan-to-home/sample.ts`, sample only |
 
 The example to copy is the health screen: `apps/web/src/app/health/page.tsx` reads `GET /health` and shows loading, success and error.
 
@@ -55,3 +56,5 @@ _Things that look right and are wrong._
 - `CORS_ORIGINS` must list the web origin. It is `http://localhost:3000` now, not 5173.
 - In `globals.css`, `:root` must come before `.dark`. They have the same specificity, so a `.dark` block placed above `:root` is silently ignored and dark mode does nothing.
 - Do not write a raw colour anywhere. `DESIGN.md` is binding. The live reference is `/design`.
+- A `Button` that renders a `Link` needs `nativeButton={false}`, or Base UI drops the button semantics.
+- Nothing in `plan-to-home` calls the API yet. It draws `sample.ts`, and every screen says so on the page.

@@ -25,11 +25,17 @@ Things to know before you continue:
 | 6 | 2026-12-25 | Dark is the design, light is kept as a correct counterpart | Flow is dark only, but a demo may land on an unknown screen | Hardik |
 | 7 | 2026-12-25 | Monochrome plus one teal accent | Matches Flow and still gives the app an identity | Hardik |
 | 8 | 2026-12-25 | All 63 shadcn components installed up front | Nobody needs to stop and add one mid feature, and nobody hand rolls a dialog | Hardik |
+| 10 | 2026-12-25 | The first UI is the real TwinNest flow, not a placeholder grid | A placeholder shows an app nobody is building and gets thrown away | Hardik |
+| 11 | 2026-12-25 | The plan and the 3D view are drawn as SVG from one sample home | It shows real geometry before the 3D renderer exists, and both views stay in step | Hardik |
+| 12 | 2026-12-25 | No screen calls an invented endpoint | The API contract is not agreed. Sample data now, wired when Abhishek's contract lands | Hardik |
+| 13 | 2026-12-25 | Motion rules added to `DESIGN.md`: duration and ease tokens, transform and opacity only, reduced motion never overridden | Nine people animating by feel gives nine different apps, and motion harms some people | Hardik |
 | 9 | 2026-12-25 | `DESIGN.md` copied into both repos, kept identical by `npm run check:design` | An agent finds it wherever it works; the check stops the two copies drifting | Hardik |
 
 ## Tried and dropped
 - In `globals.css`, do not put the `.dark` block above `:root`. They have the same specificity,
   so the later rule wins and dark mode silently does nothing. `:root` first, `.dark` second.
+- `<Button render={<Link/>}>` needs `nativeButton={false}`. Without it Base UI warns and the
+  element loses native button semantics, which breaks forms and screen readers.
 - Do not test the dev server on `127.0.0.1` without `allowedDevOrigins` in `next.config.ts`.
   Next 16 blocks the cross origin dev request, HMR fails, the page never hydrates and client
   effects never run. The screen then sits on its loading state forever and looks like a bug.
@@ -42,6 +48,7 @@ Things to know before you continue:
 ## Change log
 _Newest first. One line for each change: date, who, what._
 
+- 2026-12-25, Hardik, TwinNest flow built: my homes, upload, check, 3D view, walk, outside. Motion rules added to DESIGN.md. App renamed to TwinNest.
 - 2026-12-25, Hardik, Design system added: Flow style tokens, 63 shadcn components, app shell, `/design` page, `DESIGN.md` in both repos.
 - 2026-12-25, Hardik, Next.js 16.5.3 + Tailwind 4.3.3 + shadcn/ui in place. `npm run check` and `npm run build` pass. Home, health and theme checked in a browser.
 - 2026-12-25, Hardik, Task folder created. Design agreed: Next.js replaces Vite.

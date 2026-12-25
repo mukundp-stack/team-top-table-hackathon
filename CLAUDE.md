@@ -24,7 +24,9 @@ The stack and the commands are in `kb/05-tech-stack.md`. These rules apply in th
 - **Design:** every screen, component and style follows @DESIGN.md. It is binding, not advice.
   Read it before you write UI. Never write a raw colour, radius or shadow; use the tokens in
   `apps/web/src/app/globals.css`. Reuse the 63 shadcn components in `apps/web/src/components/ui/`
-  instead of building your own. Run `npm run dev` and open `/design` to see the whole system.
+  instead of building your own. Use a duration and ease token for every animation, move only
+  `transform` and `opacity`, and never override the reduced motion block.
+  Run `npm run dev` and open `/design` to see the whole system.
 - **Environment:** one `.env` at the root of the code repo, for both apps. Add each new name to `.env.example`. The browser sees only names that start with `NEXT_PUBLIC_`, so never give a secret such a name.
 - **Web features:** put each feature in its own folder, `apps/web/src/features/<ID>/`, so that two pairs do not change the same file.
 - **API settings:** read them through `apps/api/app/config.py`.

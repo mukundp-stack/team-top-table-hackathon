@@ -123,7 +123,14 @@ table, tabs, textarea, toast, toggle, tooltip.
 
 - **Add one:** `npx shadcn@latest add <name>` inside `apps/web`. Tell the team.
 - **This build uses Base UI, not Radix.** A button that wraps a link is
-  `<Button render={<Link href="…" />}>Text</Button>`, **never** `asChild`.
+
+  ```tsx
+  <Button render={<Link href="/upload" />} nativeButton={false}>Upload a plan</Button>
+  ```
+
+  **never** `asChild`. `nativeButton={false}` is required whenever the rendered element is
+  not a real `<button>`: without it Base UI warns and the element loses native button
+  semantics, which breaks forms and screen readers.
 - **Changing a file in `ui/` is a shared change.** Ask before you do it. Restyle with
   `className` at the call site instead.
 - **The shell** (`src/components/shell/`) is `AppShell`, `SidebarNav`, `TopBar`, `GoalComposer`.
@@ -170,7 +177,91 @@ Mark sample or fake data in the product, visibly. `CLAUDE.md` rule 8.
 
 ---
 
-## 9. Before you say a screen is done
+## 9. Motion
+
+Motion in Flow is quick and it settles. Nothing bounces, nothing drifts, nothing loops
+except a loading indicator. Movement tells a person what just happened and where a thing
+came from. If it does neither, do not animate it.
+
+### Never invent a number
+
+Use the tokens. They are in `globals.css`.
+
+| Token | Value | Use it for |
+|---|---|---|
+| `--duration-instant` | 90ms | The press of a button |
+| `--duration-fast` | 140ms | Hover, colour, small state changes |
+| `--duration-base` | 220ms | Fades, dropdowns, tabs, toasts |
+| `--duration-slow` | 320ms | Content entering, a panel opening |
+| `--duration-slower` | 480ms | A full screen or sheet, and nothing smaller |
+| `--ease-standard` | — | Almost everything |
+| `--ease-emphasized` | — | Something entering or growing |
+| `--ease-exit` | — | Something leaving |
+
+Anything slower than `--duration-slower` feels broken. Anything under 90ms is not seen.
+
+### Animate transform and opacity. Nothing else.
+
+`transform` and `opacity` run on the compositor. `width`, `height`, `top`, `left`, `margin`
+and `padding` force the browser to lay the page out again on every frame, which drops frames
+on the mid-range phone a judge will hold.
+
+```tsx
+// Wrong: janky, and it moves the rest of the page.
+className="transition-all hover:h-64 hover:mt-2"
+
+// Right.
+className="interactive"                       // the hover lift, already tokenised
+className="animate-[var(--animate-rise)]"     // the standard entrance
+```
+
+Never use `transition-all`. Name the properties.
+
+### What is already built
+
+| Thing | How |
+|---|---|
+| Hover lift and press on a card or tile | `className="interactive"` |
+| Content entering | `animate-[var(--animate-rise)]` |
+| A fade | `animate-[var(--animate-fade-in)]` |
+| Something appearing in place | `animate-[var(--animate-pop)]` |
+| A list entering one after another | `.stagger` on the list, `--stagger-index` on each child |
+| A loading sweep | `className="shimmer"` |
+| Dialogs, popovers, dropdowns, sheets | Already animated by the component. Do not add more |
+
+### The rules
+
+1. **Use a duration token and an ease token.** Never a raw `duration-300` or a bare
+   `ease-in-out`, and never an arbitrary `duration-[270ms]`.
+2. **Transform and opacity only.** Never animate a layout property. Never `transition-all`.
+3. **A stagger is six items at most**, 45ms apart. Beyond that the last item arrives late
+   and the screen feels slow.
+4. **Nothing loops** except a loading indicator. No floating cards, no pulsing buttons, no
+   attention-seeking idle motion.
+5. **Nothing animates on every render.** An entrance plays once, when the thing appears.
+6. **Never animate a thing a person is reading or typing into.** No moving text, no
+   shifting inputs.
+7. **Never move the page on hover.** The lift in `.interactive` is 2px and it does not
+   reflow anything around it.
+8. **Respect `prefers-reduced-motion`.** `globals.css` turns all of it off for anyone who
+   asks their system for less motion. **Never override that block**, and never add an
+   animation that still moves when it is on. This is a health matter: motion causes nausea
+   and migraine for real people.
+9. **A loading state appears instantly.** Never fade a spinner in; a person is already
+   waiting.
+10. **Motion is never the only signal.** If something changed, say so in words as well.
+
+### Smoothness, which is not the same as animation
+
+- Reserve the space before content arrives. Use `Skeleton` at the size of the real thing,
+  so nothing jumps when it loads.
+- A list that reorders needs a stable `key`, or React rebuilds rows and the animation
+  restarts.
+- Give an image or a viewport a fixed aspect ratio, so the page does not jump.
+- Keep an interactive element at least 40px (`size-control`) so a thumb hits it first time.
+- `scroll-behavior: smooth` only where a person asked to move; never hijack a scroll.
+
+## 10. Before you say a screen is done
 
 Run through this. All of it.
 
@@ -182,6 +273,8 @@ Run through this. All of it.
 - [ ] Loading, empty and error states all exist
 - [ ] Every icon button has `aria-label`, every input has a label
 - [ ] Reused a component from `ui/` rather than building one
+- [ ] Every duration and ease is a token. No `transition-all`, no animated layout property
+- [ ] Checked it with reduced motion on, and nothing moves
 - [ ] `npm run check` passes and `npm run build` passes
 - [ ] Opened it in a browser and actually looked at it
 
@@ -190,14 +283,14 @@ missing and the build still passes while the page renders with no styles at all.
 
 ---
 
-## 10. If a rule blocks you
+## 11. If a rule blocks you
 
 Do not quietly break it. Say so, build the nearest thing that follows the rules, and raise it:
 the tokens and this file belong to Abhishek, who owns the stack in `kb/05-tech-stack.md`.
 
 ---
 
-## 11. For agents
+## 12. For agents
 
 This file is linked from `CLAUDE.md` and from `apps/web/AGENTS.md`. Read it **before** writing
 any component, page or style. It outranks your defaults and your training habits: shadcn's own
