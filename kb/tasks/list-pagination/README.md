@@ -12,9 +12,8 @@ Code repo, branch `feat/projects-hardik`: `commit faab168` (pages, sidebar, and 
 - Sidebar: `src/hooks/use-stored-flag.ts`, used in `components/shell/app-shell.tsx`. Key `twinnest.sidebar-collapsed`.
 
 ## Next steps
-1. Fix the migration version of the shared database (see the change log in `context-and-decisions.md`): `alembic stamp 0006`, then `alembic upgrade head`. Ask Hardik first.
-2. Get the OK of Abhishek for the query parameters and headers (contract change), then add them to `kb/04-api-contract.md`.
-3. Tell Dipali (F20 leads), Harsh (F19 projects, team) and the owners of invitations and approvals that their filters now run on the server.
+1. Get the OK of Abhishek for the query parameters and headers (contract change), then add them to `kb/04-api-contract.md`.
+2. Tell Dipali (F20 leads), Harsh (F19 projects, team) and the owners of invitations and approvals that their filters now run on the server.
 
 ## How to run or check it
 `npm run dev`. Open `/projects` with more than 12 projects: the pager shows "1–12 of 13", a page link and a page size. Change the size or the page: the address changes, and a reload keeps it. Collapse the sidebar and reload: it stays collapsed.
