@@ -9,9 +9,9 @@
 Code repo, branch `frontend-nextjs`. Files: `apps/web/` (rewritten), root `package.json`, `docker-compose.yml`, `.env.example`.
 
 ## Next steps
-1. Abhishek confirms the stack change in `kb/05-tech-stack.md`.
-2. Mukund fixes the `VITE_` line in `CLAUDE.md`, which now reads wrong.
-3. Merge `frontend-nextjs` into `main` of the code repo and push.
+1. Abhishek confirms the stack change and the design system in `kb/05-tech-stack.md`.
+2. Tell the team the web app is on port 3000 now, not 5173.
+3. Build the first feature screen using `DESIGN.md` and `/design`.
 
 ## How to run or check it
 In the code repo (`core/hackathon-2026-team-top-table/`):
