@@ -30,6 +30,8 @@ Read these when you need them:
 - `kb/06-log.md`: decisions and assumptions.
 - `kb/08-integrations.md`: outside services, their cost and their limits. Read it before you add a new service.
 - `kb/flows.md`: flow diagrams, if the file exists.
+- `kb/code-map.md`: where things are in the code repo. Read it before you search the code.
+- `kb/tasks/<name>/`: notes of a task that has no feature card. The format is in `kb/tasks/README.md`.
 
 **This repo is public.** The requirement text, the BRD, the analysis and the pitch exist only on Mukund's machine (see `.gitignore`). If a command names a file that is not here, continue without it. Never add an ignored file with `git add -f`.
 
@@ -50,6 +52,24 @@ The root repo shows who does what. Update it when the code changes, so the team 
 - **Proof** is a commit of the code repo or a link to the hosted page. Write a commit as `commit <hash>`, and push it before you write it down.
 - To see recent work, read the git history of both repos.
 
+## Keep the memory current
+Do this by yourself during the work. Do not wait for a command or a request. Update at each moment in the table, and check the list again before you end your turn.
+
+| When | Update |
+|---|---|
+| You start work that has no feature card and needs more than one step | Find its folder in `kb/tasks/`, or make one from `_TEMPLATE/` |
+| You make a decision, find a root cause or drop an approach | `context-and-decisions.md` of the task |
+| A question has no answer, or gets one | `open-questions.md` of the task |
+| A step is done, or the work stops | Status, date and next steps in the `README.md` of the task, and one line in its change log |
+| You add, move or delete a folder, screen, endpoint, data model or shared part in the code | `kb/code-map.md` |
+| The state of a feature changes | `kb/walkthrough/<ID>.md` (see "Finished work") |
+
+- A quick question or a very small fix needs no task folder.
+- For feature work, do not make a task folder. Use the feature files.
+- Write only what you saw or ran. Mark a guess as a guess.
+- Edit these files without asking. To commit and push them, follow "Share the work".
+- At the end of your turn, say which of these files you changed.
+
 ## Share the work
 Other people see a file only after it is pushed to `main` of its repo.
 
@@ -67,7 +87,7 @@ The workflow has steps, not fixed times. If the plan changes, help the person to
 1. Build only what the feature card asks for. If the card is not clear, ask the person. Do not guess.
 2. The demo path comes first. A simple solution that works is better than a complete one that does not.
 3. Follow the API contract exactly. If it must change, stop and tell the person to ask Abhishek.
-4. Do not edit files `kb/00` to `kb/11` during a feature. Edit only `kb/walkthrough/<ID>.md` for your own feature, and `kb/tests/<ID>.md` for a feature that you test or fix. The `/hk-` commands of Mukund and Abhishek can change them.
+4. Do not edit files `kb/00` to `kb/11` during a feature. Edit only `kb/walkthrough/<ID>.md` for your own feature, and `kb/tests/<ID>.md` for a feature that you test or fix. You can always update `kb/tasks/` and `kb/code-map.md` (see "Keep the memory current"). The `/hk-` commands of Mukund and Abhishek can change them.
 5. Never write a key, a token or a password in the code or in `kb`. Use `.env`, and add the name only to `.env.example`. The app has its own `.env` and `.env.example` in the code repo.
 6. Do not push to `main` with force. Do not delete the work of another person.
 7. Before you say that something works, run it. Say what you did not check.

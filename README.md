@@ -20,6 +20,8 @@ This is the single source of truth for finished work. **Do not edit this part.**
 | How a feature works | `kb/walkthrough/F1.md`, one file for each feature | The pair that built it, with `/hk-finish F1` |
 | Test cases and bugs | `kb/tests/F1.md`, one file for each feature | The pair that tested it, with `/hk-test F1`. The builders set "Fixed", the testers set "Closed" |
 | Hosting and setup | `kb/05-tech-stack.md` | Abhishek and Mangesh |
+| Notes of work with no feature card | `kb/tasks/<name>/` (see [rules](kb/tasks/README.md)) | The pair that owns the task. Claude updates it during the work |
+| Where things are in the code | [`kb/code-map.md`](kb/code-map.md) | Claude, when the code changes. Each pair only its own rows |
 
 **Use the format in [UPDATE-FORMAT.md](kb/UPDATE-FORMAT.md).** It lists each detail that the tracker, the tests and the presentation need.
 
