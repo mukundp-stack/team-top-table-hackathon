@@ -16,7 +16,7 @@ Every feature that shows a home reads this JSON. The code is `apps/api/app/home_
 
 - **All lengths are in metres.** x goes right and y goes down, from the top left of the plan.
 - `unit` (`m`, `cm`, `mm`, `ft`, `in`) tells how the plan prints its sizes. A screen converts metres to it. It never changes the data.
-- A room is a list of corners, so an L shape is possible. Rooms that share a wall share its line. Walls have no thickness.
+- A room is a list of corners, so an L shape is possible. Rooms that share a wall share its line. This line has no thickness: see `wallBlocks`.
 - `x` and `y` of a door or a window are its centre. The server always puts it on a wall.
 - `walls` are calculated from the rooms. They come with the answer, and nobody saves them.
 
@@ -27,13 +27,19 @@ Every feature that shows a home reads this JSON. The code is `apps/api/app/home_
   "floors": 8, "unitFloor": 3,
   "rooms": [{ "id": "room-1", "name": "Bedroom", "type": "bedroom", "corners": [[0, 0], [3.6, 0], [3.6, 4], [0, 4]],
               "printedSize": "11'-10\" x 13'-1\"", "note": null }],
-  "openings": [{ "id": "door-1", "kind": "door", "x": 3.6, "y": 1.4, "width": 0.9, "main": false, "note": null }]
+  "openings": [{ "id": "door-1", "kind": "door", "x": 3.6, "y": 1.4, "width": 0.9, "main": false, "note": null }],
+  "wallBlocks": [{ "x1": 3.5, "y1": 0, "x2": 3.7, "y2": 0.95 }],
+  "furniture": [{ "id": "bed-1", "kind": "doubleBed", "x": 1.8, "y": 1.1, "width": 1.6, "depth": 2, "turn": 0 }]
 }
 ```
 
 - `northDeg`: compass direction of the top of the plan (0 is north, 90 is east). `null`: ask the user.
 - `sizesKnown: false`: the plan shows no sizes. The sizes are a guess until the user gives one wall.
 - `note`: why a person must look at this value. `null`: nothing looks wrong.
+- `wallBlocks`: the walls as the plan draws them, with their thickness. Each block is a rectangle: left `x1`, top `y1`, right `x2`, bottom `y2`. At most 600.
+- `furniture`: the furniture that the plan draws. `x` and `y` are the centre, and `width` goes along the back. `turn` is where the back is on the plan: 0 up, 90 right, 180 down, 270 left. At most 200.
+- Furniture kinds: doubleBed, wardrobe, sofa, diningTable, coffeeTable, tvUnit, kitchenCounter, toilet, basin.
+- `wallBlocks` and `furniture` are optional. An empty list means that we could not find them: use the rooms only. `PUT /plans/{id}/home` saves the full home, so send both lists back.
 - Room types: living, kitchen, dining, mainBedroom, bedroom, toilet, prayer, store, stairs, hall, balcony, other.
 
 | | Hardik's sample (`plan-to-home/sample.ts`) | Dev's homes (`F4-F8/home.ts`) |
