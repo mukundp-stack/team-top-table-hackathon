@@ -44,8 +44,8 @@ _Code that more than one feature uses. Ask before you change it._
 | Tailwind and the design tokens | `apps/web/src/app/globals.css` | The whole web app. Rules in `DESIGN.md` |
 | The app frame. Below `md` the side menu is a drawer | `apps/web/src/components/shell/app-shell.tsx` | Every screen |
 | View switcher, stands in for sign-in | `apps/web/src/components/shell/view-switcher.tsx` | Both top bars |
-| Account menu on the avatar (settings, help, look, sign in or out) and the help dialog. Not committed yet | `apps/web/src/components/shell/account-menu.tsx`, `help-dialog.tsx` | Both top bars; `help-dialog.tsx` also the Architect settings page |
-| One frame for every view (DESIGN.md section 16). The side menu lists differ per view. Not committed yet | `apps/web/src/components/shell/sidebar-nav.tsx`, `top-bar.tsx`, `app-shell.tsx` | Every screen |
+| Account menu on the avatar (settings, help, look, sign in or out) and the help dialog. Committed, not pushed | `apps/web/src/components/shell/account-menu.tsx`, `help-dialog.tsx` | Both top bars; `help-dialog.tsx` also the Architect settings page |
+| One frame for every view (DESIGN.md section 16). The side menu lists differ per view. Committed, not pushed | `apps/web/src/components/shell/sidebar-nav.tsx`, `top-bar.tsx`, `app-shell.tsx` | Every screen |
 | The TwinNest logo, and the logo with the name (links home) | `apps/web/src/components/shell/logo.tsx`, `brand.tsx` | Top bar, phone drawer |
 | `cn()`, the class name helper | `apps/web/src/lib/utils.ts` | Every shadcn component |
 | Root `.env` loading, Tailwind loader | `apps/web/next.config.ts` | The whole web app |
