@@ -16,6 +16,18 @@ We build a working demo in a hackathon. Nine people share this repo, and each pe
 - `kb/`, cards, walkthrough files and test files are always in the root repo.
 - Run git for the code repo with `git -C core/hackathon-2026-team-top-table ...`. Check which repo you are in before you commit.
 
+## Code rules
+The stack and the commands are in `kb/05-tech-stack.md`. These rules apply in the code repo.
+
+- **API:** one file for each feature in `apps/api/app/routers/`. Include its router in `apps/api/app/main.py`. `health.py` is the example.
+- **Web:** put every call to the API in `apps/web/src/api.ts`. A component never calls `fetch`.
+- **Environment:** one `.env` at the root of the code repo, for both apps. Add each new name to `.env.example`. The browser sees only names that start with `VITE_`, so never give a secret such a name.
+- **Web features:** put each feature in its own folder, `apps/web/src/features/<ID>/`, so that two pairs do not change the same file.
+- **API settings:** read them through `apps/api/app/config.py`.
+- **Packages:** web with `npm install <name> -w @toptable/web`, API with `uv add <name>` in `apps/api`. Commit the lock file. Tell the team.
+- **Before a merge into `main`:** `npm run check` passes and `npm run dev` starts both apps.
+- Read `README.md` of the code repo if a rule here is not clear.
+
 ## Read this first
 - Scope and demo story: @kb/01-scope.md
 - Requirements and feature list: @kb/03-frd.md

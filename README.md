@@ -38,6 +38,8 @@ Each pair changes only the files of its own feature. Then nobody has to wait, an
 5. Run `git config pull.rebase false` one time. Then `git pull` also works when two people changed something.
 6. Type `/hk` to see the team commands.
 
+To run the app, go to the code repo, install [uv](https://docs.astral.sh/uv/), then run `cp .env.example .env`, `npm run setup` and `npm run dev`. All commands are in [05-tech-stack.md](kb/05-tech-stack.md).
+
 This repo is the shared knowledge base. The code is in its own repo in `core/`. This repo ignores `core/`, so commit and push code inside that folder.
 
 > **This repo is public.** Never commit a key, a password, client data or a private document.

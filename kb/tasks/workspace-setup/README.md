@@ -6,12 +6,12 @@
 - **Updated:** 2026-12-25
 
 ## Where the code is
-No product code yet. The setup tool is `tools/setup.mjs` in the root repo. The code repo has no commit.
+The setup tool is `tools/setup.mjs` in the root repo. The code repo now has its first commit, `8525782` on `main`. See `kb/tasks/monorepo-scaffold/`.
 
 ## Next steps
 1. Push the root repo, so that the team gets the setup.
 2. A second person runs `npm run setup` on their machine.
-3. Make the first commit in the code repo on `main`, with `/hk-stack`.
+3. Done: the first commit is in the code repo on `main`. See `kb/tasks/monorepo-scaffold/`. `kb/05-tech-stack.md` describes the stack.
 
 ## How to run or check it
 `npm run setup`. The code repo appears in `core/`, and `git status` in the root does not show it.

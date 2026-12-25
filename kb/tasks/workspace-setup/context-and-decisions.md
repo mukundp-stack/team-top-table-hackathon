@@ -16,3 +16,4 @@
 
 ## Change log
 - 2026-12-25, hardikd-zignuts: added `npm run setup`, the two-repo rules, task notes and the code map.
+- 2026-12-25, hardikd-zignuts: first commit in the code repo, the monorepo scaffold. Notes in `kb/tasks/monorepo-scaffold/`.
