@@ -34,3 +34,26 @@
 - Found: `apps/web/.env` has `API_PROXY_TARGET=https://api.twinnest.homes`, and that server has no `/plans` (404). For F1 work the proxy must point to the local API.
 
 - 2026-12-25: ran migration 0006 (the `plans` table) on the hosted database at the request of hardikd-zignuts. It was on 0005. The table is empty. The hosted API (develop) does not use it yet. The hosted database now answers on port 5432 from outside; Abhishek should know.
+
+## 2026-12-25: project CRUD, plan delete, plan in a project
+Asked by hardikd-zignuts. **Changes the API contract: waits for the OK of Abhishek.** `kb/04-api-contract.md` is not changed (rule 4). Copy this block there when it is agreed.
+
+| Endpoint | Request | What it does | Who |
+|---|---|---|---|
+| `POST /projects` | `{ "name": "text, 1-100", "address": "text, 0-200" }` | 201 with the project (same shape as `GET /projects`). Belongs to the business of the person, or to the individual | Roles with `edit_plan` |
+| `GET /projects/{id}` | | The project with `plans`: the plan summaries in it | Anyone who can open the project |
+| `PUT /projects/{id}` | `{ "name", "address" }` | Changes the name and the address | `edit_plan` |
+| `DELETE /projects/{id}` | | 204. Its plans stay, with `projectId: null`. Its people, emails and share links are deleted | `edit_plan` |
+| `POST /plans` | Form: `name`, `file`, `projectId` (optional) | As before; the plan goes into that project | As before |
+| `PATCH /plans/{id}` | `{ "name"?: "text", "projectId"?: "id or null" }` | Rename the plan, or move it into or out of a project | The person who added it |
+| `DELETE /plans/{id}` | | 204. Deletes the row, the original file and the pages | The person who added it |
+
+- Plan summaries now have `projectId`.
+- Errors as usual: 400 wrong input, 403 role, 404 missing or not yours, body `{ "message" }`.
+- Decision: no new role action. Creating, changing and deleting a project uses `edit_plan`, the same roles that add plans (owner, admin, architect, executive, individual). An agent cannot. If the team wants a separate right, add an action to `permissions.py` and `kb/15`.
+- Decision: deleting a project keeps its plans, so nobody loses a read plan by accident.
+- Decision: "Add a plan" asks for the project (a list with "A new project"). A new project is created with the typed name and an empty address, before the upload.
+- Migration `0007_plan_project` adds `plans.project_id` (nullable, index, foreign key). Applied to the hosted database on 2026-12-25 at the request of hardikd-zignuts; it was on 0006. Other branches ignore the column.
+- Files: `apps/api/app/routers/projects.py` (new), `routers/plans.py`, `models.py`, `plan_files.py` (`delete_folder`), `tests/test_project_crud.py`. Web: `src/features/projects/` (new), `app/projects/[id]/`, `F19/projects-screen.tsx` (New project, card menu), `architect-panel/add-plan-screen.tsx`, `queue-screen.tsx`, `api.ts`, `i18n/en.ts`.
+- `F19/projects-screen.tsx` is the file of Harsh (F19). The change adds "New project" and a menu on each card; tell him.
+
