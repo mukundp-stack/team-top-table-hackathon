@@ -8,7 +8,8 @@
 ## Where the code is
 Code repo, branch `feat/projects-hardik`. **Not committed yet.**
 - `apps/web/src/features/architect-panel/`
-- `apps/web/src/app/architect/` (`/architect`, `/architect/projects`, `/architect/add`)
+- `apps/web/src/app/architect/` (`/architect`, `/architect/projects`, `/architect/add`, `/architect/check`, `/architect/finish`)
+- `apps/web/src/features/plan-to-home/plan-check.tsx` and `parts/screen.tsx` (optional props, so the check screen works inside the panel)
 - `apps/web/src/components/shell/sidebar-nav.tsx` and `top-bar.tsx` (menu per role)
 
 ## Next steps
@@ -16,7 +17,7 @@ Code repo, branch `feat/projects-hardik`. **Not committed yet.**
 2. Replace the sample data with the API when the contract is agreed.
 
 ## How to run or check it
-`npm run dev`, then open `/architect`. Add a plan and use the sample plan. The new row shows "We read the plan" and, after 4 seconds, "Ready to check".
+`npm run dev`, then open `/architect`. Add a plan and use the sample plan. The new row shows "We read the plan" and, after 4 seconds, "Ready to check". Then check the plan, create the 3D view, finish the project, and see it under Projects.
 
 ## Files
 | File | What it holds |

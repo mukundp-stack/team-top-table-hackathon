@@ -2,7 +2,8 @@
 
 ## Context
 - All data is sample data in memory. A reload brings back the starting list. No API call.
-- "Check the plan" opens the existing `/check` screen. That screen keeps the default menu and does not change the state of the row.
+- "Check the plan" opens `/architect/check`, which reuses the check screen of `plan-to-home`. The store remembers the open job.
+- The price, the costs and the executives on "Finish the project" are not stored yet.
 - There is no sign-in. The person in the sidebar is a sample.
 
 ## Decisions
@@ -12,8 +13,9 @@
 | 2 | 2026-12-25 | Menu per role: the address `/architect` selects the Architect menu | Other screens stay as they are | Hardik |
 
 ## Tried and dropped
-_Nothing yet._
+- Dynamic routes (`/architect/check/[job]`): `npm run build` fails, because the shell reads the address outside `<Suspense>`. The panel uses fixed routes.
 
 ## Change log
+- 2026-12-25, hardikd-zignuts: completed the Add a plan flow: check, finish the project, list under Projects. Build passes.
 - 2026-12-25, hardikd-zignuts: added a "View as" switcher to the top bar, because there is no sign-in yet.
 - 2026-12-25, hardikd-zignuts: built the three screens. Check and build pass.
