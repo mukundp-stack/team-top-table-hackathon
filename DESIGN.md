@@ -421,10 +421,11 @@ role) uses it. A view that draws its own frame is wrong.**
 
 1. **One `TopBar`, one `SidebarNav`, one `AppShell`.** Never make a second bar, menu or frame
    for a view. A view changes only the list of links in `SidebarNav`.
-2. **The top bar holds three things:** the brand, the view switcher and the account menu. **No page name, no breadcrumb path, no page action, no extra icon.**
+2. **The top bar holds three things:** the brand, the theme switch and the account menu. **No page name, no breadcrumb path, no page action, no extra icon.**
 3. **The page name is the `h1` of the page**, and appears only there.
 4. **The main action of a page sits in the page header**, right of the `h1`.
-5. **Account things** (settings, help, look, sign in or out) are in the account menu only.
+5. **Account things** (settings, help, look, sign in or out) are in the account menu. The
+   theme switch also sits in the top bar, beside the account menu.
 6. **The side menu** collapses on a wide screen. **Below `md` the app bar at the bottom replaces
    it** (`app-bar.tsx`): five places at most. When a role has more pages, the last place is
    "More" and opens a sheet with the rest. The labels of the tabs are `text-xs`, the one
