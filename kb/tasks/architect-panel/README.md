@@ -6,14 +6,14 @@
 - **Updated:** 2026-12-25
 
 ## Where the code is
-Code repo, branch `feat/projects-hardik`. `commit 8a5dd80`, pushed. The top bar across the full width is commit 40ac8a8. The merge of develop into feat/projects-hardik is resolved, not committed.
+Code repo, branch `feat/projects-hardik`. `commit 8a5dd80`, pushed. The top bar across the full width is commit 40ac8a8. The merge of develop is commit f0b0cb5, pushed. The project page, settings, menu footer and phone bottom bar are not committed yet.
 - `apps/web/src/features/architect-panel/`
-- `apps/web/src/app/architect/` (`/architect`, `/architect/projects`, `/architect/add`, `/architect/check`, `/architect/finish`)
+- `apps/web/src/app/architect/` (`/architect`, `/architect/projects`, `/architect/add`, `/architect/check`, `/architect/finish`, `/architect/project`, `/architect/settings`)
 - `apps/web/src/features/plan-to-home/plan-check.tsx` and `parts/screen.tsx` (optional props, so the check screen works inside the panel)
-- `apps/web/src/components/shell/sidebar-nav.tsx` and `top-bar.tsx` (menu per role)
+- `apps/web/src/components/shell/sidebar-nav.tsx`, `top-bar.tsx`, `bottom-bar.tsx` (phone) and `account-actions.tsx` (menu per role)
 
 ## Next steps
-1. Commit and push the merge of develop.
+1. Commit and push the new screens.
 2. Replace the sample data with the API when the contract is agreed.
 
 ## How to run or check it

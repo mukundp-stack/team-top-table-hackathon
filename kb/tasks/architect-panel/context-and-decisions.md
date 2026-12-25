@@ -16,6 +16,7 @@
 - Dynamic routes (`/architect/check/[job]`): `npm run build` fails, because the shell reads the address outside `<Suspense>`. The panel uses fixed routes.
 
 ## Change log
+- 2026-12-25, hardikd-zignuts: added the project page, settings, the menu footer, one queue row per plan, a failed state for a file that is not a real PDF or image, and the chosen file on Check the plan. Decided: the data stays sample data, and the Architect view uses a bottom bar on a phone (other views keep the drawer). The prototype is also in `Proto/TwinNest-prototype-v3/prototype-v3/` on the machine of hardikd-zignuts.
 - 2026-12-25, hardikd-zignuts: merged develop. On a phone the menu drawer stays, and the bottom icon bar from commit 0bfe57e (devdZignuts) is removed, because both did the same job.
 - 2026-12-25, hardikd-zignuts: committed the panel and the mobile fixes, commit 8a5dd80.
 - 2026-12-25, hardikd-zignuts: the app frame fits a phone (side menu as a drawer). Checked the screens at 360px and 375px. The placeholder icons of the home top bar show from `lg` up only.
