@@ -40,6 +40,7 @@ _Code that more than one feature uses. Ask before you change it._
 | The shell: header, nav, theme | `apps/web/src/app/layout.tsx` | Every screen |
 | Tailwind and the design tokens | `apps/web/src/app/globals.css` | The whole web app. Rules in `DESIGN.md` |
 | The app frame | `apps/web/src/components/shell/app-shell.tsx` | Every screen |
+| The TwinNest logo (in colour, links home) | `apps/web/src/components/shell/logo.tsx` | Top bar |
 | `cn()`, the class name helper | `apps/web/src/lib/utils.ts` | Every shadcn component |
 | Root `.env` loading, Tailwind loader | `apps/web/next.config.ts` | The whole web app |
 | App and CORS setup, router list | `apps/api/app/main.py` | The whole API |
