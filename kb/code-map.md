@@ -21,7 +21,7 @@ The commands are in `kb/05-tech-stack.md`.
 | `apps/web/src/components/load-error/` | `LoadError`: the error state of a failed read, with a Lottie house (`lottie-react`). Used by the F19 screens and `Waiting`. Not committed yet |
 | `apps/web/src/features/plan-to-home/` | The 2D to 3D flow: upload, check, 3D view, walk, outside. Hardik's part |
 | `apps/web/src/features/plan-to-home/parts/three/` | The 3D renderer: geometry from the rooms, the scenes, token colours |
-| `apps/web/src/features/architect-panel/` | The plan screens: the plan list at `/` (Plans to check), add a plan at `/add`, settings at `/settings` (all roles). No sample data any more |
+| `apps/web/src/features/architect-panel/` | The plan screens: the plan list at `/` (Plans to check), add a plan at `/add`, settings at `/settings` (all roles; the choices are on the account through `GET/PUT /settings` in `apps/api/app/routers/settings.py`, columns on `users`, not committed). No sample data any more |
 | `apps/web/src/features/<ID>/` | Web code of one feature |
 | `apps/api/` | API: FastAPI with uv. Runs on port 8000 |
 | `apps/api/app/routers/` | One file for each feature. Include it in `app/main.py` |
@@ -74,7 +74,7 @@ _Code that more than one feature uses. Ask before you change it._
 ## Traps
 _Things that look right and are wrong._
 
-- Two migrations with the same number stop `npm run db:migrate`, and then the API of the server does not start. Look for the last migration of `develop` just before you merge: `uv run alembic heads` in `apps/api`. Since Fri 9:14 PM it is `f22_rates` (credits, Het), after `0009`, `f22_payments` and `f22_prices`. A new migration follows that one.
+- Two migrations with the same number stop `npm run db:migrate`, and then the API of the server does not start. Look for the last migration of `develop` just before you merge: `uv run alembic heads` in `apps/api`. Since Fri 9:14 PM it is `f22_rates` (credits, Het), after `0009`, `f22_payments` and `f22_prices`. A new migration follows that one. Not committed yet: `settings` (account settings, Hardik) follows `f22_rates`.
 - A database that already has a different migration with the same number skips the new one **without an error**. This happened with `0007` on the shared database; Hardik repaired it. Do not run a migration on the shared database before it is in `main`: the server runs `alembic upgrade head` at each start, and it stops with "Can't locate revision" when the database is newer than its code.
 - A branch with its own migrations has a second "last" migration after the merge with `develop`, and then the API of the server does not start. Merge `develop` into your branch, run `uv run alembic merge heads -m "join <feature>"` in `apps/api`, and commit the new file. Do not change the numbers by hand when a database already ran your files: that database then skips the files of the others without an error. Tested with `payments-het`: its first migration starts after `0008`, the same as `0009`.
 - The API packages do not install on Python 3.14, because the version of `onnxruntime` in our lock file has no build for it. Run `uv sync --python 3.12` one time in `apps/api`. The server uses 3.12 too. Then `npm run dev` works as before.
