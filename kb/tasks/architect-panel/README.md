@@ -13,7 +13,7 @@ Code repo, branch `feat/projects-hardik`. `commit 8a5dd80`, pushed. The top bar 
 - `apps/web/src/components/shell/sidebar-nav.tsx`, `top-bar.tsx`, `app-shell.tsx` and `account-menu.tsx` (one frame for every view)
 
 ## Next steps
-1. Commit and push the new screens.
+1. Commit and push the new start page of the architect (`create-home.tsx` and its parts, not committed yet). Ask Hardik first.
 2. Replace the sample data with the API when the contract is agreed. Done for the flow "Add a plan" to "Check" to "3D view": real data only, no sample button, no sample queue or sample projects on `/architect`. `/architect/projects`, `/architect/check`, `/architect/finish` and `/architect/project` still use `store.ts`.
 3. Commit the code repo changes (ask Hardik first).
 4. Get the OK of Abhishek for the project CRUD and plan delete API, and copy it into `kb/04-api-contract.md`.
