@@ -10,7 +10,7 @@ Code repo, branch `feat/projects-hardik`. `commit 8a5dd80`, pushed. The top bar 
 - `apps/web/src/features/architect-panel/`
 - `apps/web/src/app/architect/` (`/architect`, `/architect/projects`, `/architect/add`, `/architect/check`, `/architect/finish`, `/architect/project`, `/architect/settings`)
 - `apps/web/src/features/plan-to-home/plan-check.tsx` and `parts/screen.tsx` (optional props, so the check screen works inside the panel)
-- `apps/web/src/components/shell/sidebar-nav.tsx`, `top-bar.tsx`, `bottom-bar.tsx` (phone) and `account-actions.tsx` (menu per role)
+- `apps/web/src/components/shell/sidebar-nav.tsx`, `top-bar.tsx`, `app-shell.tsx` and `account-menu.tsx` (one frame for every view)
 
 ## Next steps
 1. Commit and push the new screens.
@@ -24,3 +24,4 @@ Code repo, branch `feat/projects-hardik`. `commit 8a5dd80`, pushed. The top bar 
 |---|---|
 | `context-and-decisions.md` | Findings, decisions, change log |
 | `open-questions.md` | Questions and answers |
+- 2026-12-25, hardikd-zignuts: moved the Architect view to the Home view frame. `npm run check` passes. Not committed in the code repo.
