@@ -33,3 +33,4 @@
 - `/` (My homes) now lists the real plans from `GET /plans` in `features/plan-to-home/my-homes.tsx`. The three sample cards are gone; a link opens the sample home.
 - Found: `apps/web/.env` has `API_PROXY_TARGET=https://api.twinnest.homes`, and that server has no `/plans` (404). For F1 work the proxy must point to the local API.
 
+- 2026-12-25: ran migration 0006 (the `plans` table) on the hosted database at the request of hardikd-zignuts. It was on 0005. The table is empty. The hosted API (develop) does not use it yet. The hosted database now answers on port 5432 from outside; Abhishek should know.

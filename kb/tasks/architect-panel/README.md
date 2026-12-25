@@ -27,3 +27,4 @@ Code repo, branch `feat/projects-hardik`. `commit 8a5dd80`, pushed. The top bar 
 | `open-questions.md` | Questions and answers |
 - 2026-12-25, hardikd-zignuts: moved the Architect view to the Home view frame. `npm run check` passes. Committed in the code repo on `feat/projects-hardik`, not pushed.
 - 2026-12-25, hardikd-zignuts: "Add a plan" calls `POST /plans` (up to 50 MB, PDF or image), and "My homes" (`/`) lists `GET /plans`. `npm run check` passes. Not checked in a browser: the screens need a sign-in. Not committed.
+- 2026-12-25, hardikd-zignuts: migration 0006 applied to the hosted database, so a local API with that database can save plans.
