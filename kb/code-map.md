@@ -20,6 +20,7 @@ The commands are in `kb/05-tech-stack.md`.
 | `apps/web/src/components/` | Theme provider and theme toggle |
 | `apps/web/src/features/plan-to-home/` | The 2D to 3D flow: upload, check, 3D view, walk, outside. Hardik's part |
 | `apps/web/src/features/plan-to-home/parts/three/` | The 3D renderer: geometry from the rooms, the scenes, token colours |
+| `apps/web/src/features/architect-panel/` | Architect panel: plans to check, projects, add a plan. Sample data in `store.ts` |
 | `apps/web/src/features/<ID>/` | Web code of one feature |
 | `apps/api/` | API: FastAPI with uv. Runs on port 8000 |
 | `apps/api/app/routers/` | One file for each feature. Include it in `app/main.py` |
@@ -28,6 +29,7 @@ The commands are in `kb/05-tech-stack.md`.
 | Feature | Screen or page | Endpoint and server file | Data |
 |---|---|---|---|
 | 2D to 3D (front end) | `/upload`, `/check`, `/view`, `/walk`, `/outside` | None yet. Waiting for Abhishek's contract | `src/features/plan-to-home/sample.ts`, sample only. `parts/three/geometry.ts` turns it into walls |
+| Architect panel (front end, not committed yet) | `/architect`, `/architect/projects`, `/architect/add` | None yet | `src/features/architect-panel/store.ts`, sample, in memory |
 
 The example to copy is the health screen: `apps/web/src/app/health/page.tsx` reads `GET /health` and shows loading, success and error.
 
@@ -40,6 +42,7 @@ _Code that more than one feature uses. Ask before you change it._
 | The shell: header, nav, theme | `apps/web/src/app/layout.tsx` | Every screen |
 | Tailwind and the design tokens | `apps/web/src/app/globals.css` | The whole web app. Rules in `DESIGN.md` |
 | The app frame | `apps/web/src/components/shell/app-shell.tsx` | Every screen |
+| Menu and top bar per role (`/architect`) | `apps/web/src/components/shell/sidebar-nav.tsx`, `top-bar.tsx` | Every screen |
 | The TwinNest logo (in colour, links home) | `apps/web/src/components/shell/logo.tsx` | Top bar |
 | `cn()`, the class name helper | `apps/web/src/lib/utils.ts` | Every shadcn component |
 | Root `.env` loading, Tailwind loader | `apps/web/next.config.ts` | The whole web app |
