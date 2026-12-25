@@ -12,9 +12,8 @@ Branch `develop` of the code repo, not committed.
 - Web: `getAccountSettings` and `saveAccountSettings` in `src/api.ts`; the store in `src/features/architect-panel/settings.ts`; the screen in `settings-screen.tsx`; F12 `compare-units.tsx` takes its currency list from the store (`useCurrencies`).
 
 ## Next steps
-1. Decide about the database in `.env`: the migration `settings` already ran on it (see the change log).
-2. Commit, merge into `main` with the migration, and tell the team.
-3. Abhishek adds `/settings` to `kb/04-api-contract.md`.
+1. Commit, merge soon: the migration `settings` already ran on the database in `.env`. Merge into `main` with the migration, and tell the team.
+2. Abhishek adds `/settings` to `kb/04-api-contract.md`.
 
 ## How to run or check it
 `uv run pytest tests/test_settings.py` in `apps/api`. Open `/settings`, change "Sizes in", clear `twinnest-settings` in local storage, reload: the choice stays.
