@@ -78,6 +78,7 @@ What the web hides now:
 - "Invite people" on Team: only roles that can invite somebody.
 - The status "Booked" on a lead: only roles that can create a booking. An agent does not see it.
 - Pages of another role show "This page is not for your role".
+- The top bar has no "View as" switcher. The menu shows only the tabs of section 1; the "Sample home" links show only to a visitor.
 
 Not done yet:
 - The API still lets an agent set a lead to "Booked" (`routers/leads.py`). The F20 pair must add the check.

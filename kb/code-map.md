@@ -16,7 +16,7 @@ The commands are in `kb/05-tech-stack.md`.
 | `apps/web/` | Web app: Next.js (App Router) + Tailwind CSS + shadcn/ui + TypeScript. Runs on port 3000 |
 | `apps/web/src/app/` | Routes: `/` my homes (real plans from `GET /plans`, `features/plan-to-home/my-homes.tsx`), `/upload`, `/check`, `/view`, `/walk`, `/outside`, `/design` (reference only, no menu link), `/roles` (roles and permissions from the code, no menu link), `/health` |
 | `apps/web/src/components/ui/` | 63 shadcn components. Generated. Add with `npx shadcn@latest add <name>` |
-| `apps/web/src/components/shell/` | The app frame: sidebar, top bar, goal composer. Applied once in `layout.tsx` |
+| `apps/web/src/components/shell/` | The app frame: sidebar, top bar, goal composer. Applied once in `layout.tsx`. No view switcher: the menu of the role picks the pages, and the brand opens the first tab of the role. A signed-in person gets no "Sample home" links in the menu (not committed yet) |
 | `apps/web/src/components/` | Theme provider, theme toggle and the ripple on theme change (`theme-ripple.ts`) |
 | `apps/web/src/features/plan-to-home/` | The 2D to 3D flow: upload, check, 3D view, walk, outside. Hardik's part |
 | `apps/web/src/features/plan-to-home/parts/three/` | The 3D renderer: geometry from the rooms, the scenes, token colours |
@@ -47,7 +47,6 @@ _Code that more than one feature uses. Ask before you change it._
 | The shell: header, nav, theme | `apps/web/src/app/layout.tsx` | Every screen |
 | Tailwind and the design tokens | `apps/web/src/app/globals.css` | The whole web app. Rules in `DESIGN.md` |
 | The app frame. Below `md` the side menu is a drawer | `apps/web/src/components/shell/app-shell.tsx` | Every screen |
-| View switcher. It shows only to a person whose role can open both views | `apps/web/src/components/shell/view-switcher.tsx` | Both top bars |
 | Account menu on the avatar (settings, help, look, sign in or out) and the help dialog. Committed, not pushed | `apps/web/src/features/auth/account-menu.tsx`, `apps/web/src/components/shell/help-dialog.tsx` | Both top bars; `help-dialog.tsx` also the Architect settings page |
 | One frame for every view (DESIGN.md section 16). The side menu shows the links of the role, from `role-menu.ts` | `apps/web/src/components/shell/sidebar-nav.tsx`, `top-bar.tsx`, `app-shell.tsx` | Every screen |
 | The TwinNest logo, and the logo with the name (links home) | `apps/web/src/components/shell/logo.tsx`, `brand.tsx` | Top bar, phone drawer |
