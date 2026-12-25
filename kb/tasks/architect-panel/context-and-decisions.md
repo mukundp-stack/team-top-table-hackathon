@@ -24,3 +24,4 @@
 - 2026-12-25, hardikd-zignuts: completed the Add a plan flow: check, finish the project, list under Projects. Build passes.
 - 2026-12-25, hardikd-zignuts: added a "View as" switcher to the top bar, because there is no sign-in yet.
 - 2026-12-25, hardikd-zignuts: built the three screens. Check and build pass.
+- 2026-12-25, hardikd-zignuts: the Architect view now uses the Home view frame (DESIGN.md section 16). This replaces the page name and Add a plan in the top bar, the phone bottom bar and the menu footer. Add a plan is now in the page header. Account things are in the menu on the avatar. These screens no longer match the prototype frame, on purpose.

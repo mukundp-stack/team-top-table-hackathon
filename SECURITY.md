@@ -24,7 +24,7 @@ again in a router. If the file is not there, pull `main` of the code repo.
    or a query in that text.
 
 ### Uploads
-5. Accept only PDF, PNG and JPG, up to 20 MB.
+5. Accept only PDF, PNG, JPG, WebP and HEIC, up to 50 MB. `app/plan_files.py` has the check.
 6. Check the real content of the file. The file name and the content type can lie.
 7. Give the file a random name. Never use the name from the user in a path.
 8. Store files outside every public folder.

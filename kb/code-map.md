@@ -14,7 +14,7 @@ The commands are in `kb/05-tech-stack.md`.
 | Folder | What is in it |
 |---|---|
 | `apps/web/` | Web app: Next.js (App Router) + Tailwind CSS + shadcn/ui + TypeScript. Runs on port 3000 |
-| `apps/web/src/app/` | Routes: `/` my homes, `/upload`, `/check`, `/view`, `/walk`, `/outside`, `/design`, `/health` |
+| `apps/web/src/app/` | Routes: `/` my homes, `/upload`, `/check`, `/view`, `/walk`, `/outside`, `/design` (reference only, no menu link), `/health` |
 | `apps/web/src/components/ui/` | 63 shadcn components. Generated. Add with `npx shadcn@latest add <name>` |
 | `apps/web/src/components/shell/` | The app frame: sidebar, top bar, goal composer. Applied once in `layout.tsx` |
 | `apps/web/src/components/` | Theme provider, theme toggle and the ripple on theme change (`theme-ripple.ts`) |
@@ -30,6 +30,7 @@ The commands are in `kb/05-tech-stack.md`.
 |---|---|---|---|
 | F19 roles and link access (commit 0697620) | `/projects`, `/projects/<id>/people`, `/team`, `/team/invite`, `/s/<key>` in `src/features/F19/` | `/projects`, `/projects/<id>/people`, `/executives`, `/agents`, `/access`, `/share-links`, `/organizations/<id>/members`, `/shared/<key>` in `routers/access.py` and `routers/share.py` | `app/project_models.py`. Sample people: `npm run db:sample` |
 | 2D to 3D (front end) | `/upload`, `/check`, `/view`, `/walk`, `/outside` | None yet. Waiting for Abhishek's contract | `src/features/plan-to-home/sample.ts`, sample only. `parts/three/geometry.ts` turns it into walls |
+| Plan reading (F1, API, not committed yet) | `/upload` and `/check` do not use it yet | `/plans` in `apps/api/app/routers/plans.py`. The workflow is `app/plan_workflow.py`, the reader is `app/plan_rules.py` (no AI) with `app/plan_ocr.py` for photos, the sizes are `app/plan_geometry.py` | Table `plans`. Files in S3 through `app/plan_files.py`. Format in `app/home_format.py` |
 | Architect panel (front end, commit 8a5dd80) | `/architect`, `/architect/projects`, `/architect/add`, `/architect/check`, `/architect/finish`, `/architect/project`, `/architect/settings` | None yet | `src/features/architect-panel/store.ts`, sample, in memory |
 
 The example to copy is the health screen: `apps/web/src/app/health/page.tsx` reads `GET /health` and shows loading, success and error.
@@ -44,7 +45,8 @@ _Code that more than one feature uses. Ask before you change it._
 | Tailwind and the design tokens | `apps/web/src/app/globals.css` | The whole web app. Rules in `DESIGN.md` |
 | The app frame. Below `md` the side menu is a drawer | `apps/web/src/components/shell/app-shell.tsx` | Every screen |
 | View switcher, stands in for sign-in | `apps/web/src/components/shell/view-switcher.tsx` | Both top bars |
-| Menu and top bar per role (`/architect`) | `apps/web/src/components/shell/sidebar-nav.tsx`, `top-bar.tsx`, `bottom-bar.tsx`, `account-actions.tsx` | Every screen |
+| Account menu on the avatar (settings, help, look, sign in or out) and the help dialog. Committed, not pushed | `apps/web/src/features/auth/account-menu.tsx`, `apps/web/src/components/shell/help-dialog.tsx` | Both top bars; `help-dialog.tsx` also the Architect settings page |
+| One frame for every view (DESIGN.md section 16). The side menu lists differ per view. Committed, not pushed | `apps/web/src/components/shell/sidebar-nav.tsx`, `top-bar.tsx`, `app-shell.tsx` | Every screen |
 | The TwinNest logo, and the logo with the name (links home) | `apps/web/src/components/shell/logo.tsx`, `brand.tsx` | Top bar, phone drawer |
 | `cn()`, the class name helper | `apps/web/src/lib/utils.ts` | Every shadcn component |
 | Root `.env` loading, Tailwind loader | `apps/web/next.config.ts` | The whole web app |
@@ -86,3 +88,5 @@ _Things that look right and are wrong._
   included router, so it limits nothing and gives no error. `security.py` has its own middleware.
 - `npm run check` fails on a fresh clone with "Cannot find name 'LayoutProps'". Next.js makes that
   type. Run `npm run dev` once, then run the check again.
+- Next.js cuts a request to `/api` at 10 MB, and then an upload hangs with no error. `proxyClientMaxBodySize` in `apps/web/next.config.ts` raises it to 25 MB. Keep it equal to `MAX_BODY_MB`.
+- `DATABASE_URL` with the host `db` works only inside Docker. On a laptop the host is `localhost:55432`.

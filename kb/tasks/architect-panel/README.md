@@ -6,11 +6,11 @@
 - **Updated:** 2026-12-25
 
 ## Where the code is
-Code repo, branch `feat/projects-hardik`. `commit 8a5dd80`, pushed. The top bar across the full width is commit 40ac8a8. The merge of develop is commit f0b0cb5, pushed. The project page, settings, menu footer and phone bottom bar are not committed yet.
+Code repo, branch `feat/projects-hardik`. `commit 8a5dd80`, pushed. The top bar across the full width is commit 40ac8a8. The merge of develop is commit f0b0cb5, pushed. The project page, settings, the one frame for every view and the account menu are committed, not pushed.
 - `apps/web/src/features/architect-panel/`
 - `apps/web/src/app/architect/` (`/architect`, `/architect/projects`, `/architect/add`, `/architect/check`, `/architect/finish`, `/architect/project`, `/architect/settings`)
 - `apps/web/src/features/plan-to-home/plan-check.tsx` and `parts/screen.tsx` (optional props, so the check screen works inside the panel)
-- `apps/web/src/components/shell/sidebar-nav.tsx`, `top-bar.tsx`, `bottom-bar.tsx` (phone) and `account-actions.tsx` (menu per role)
+- `apps/web/src/components/shell/sidebar-nav.tsx`, `top-bar.tsx`, `app-shell.tsx` and `account-menu.tsx` (one frame for every view)
 
 ## Next steps
 1. Commit and push the new screens.
@@ -24,3 +24,4 @@ Code repo, branch `feat/projects-hardik`. `commit 8a5dd80`, pushed. The top bar 
 |---|---|
 | `context-and-decisions.md` | Findings, decisions, change log |
 | `open-questions.md` | Questions and answers |
+- 2026-12-25, hardikd-zignuts: moved the Architect view to the Home view frame. `npm run check` passes. Committed in the code repo on `feat/projects-hardik`, not pushed.
