@@ -21,7 +21,11 @@ The stack and the commands are in `kb/05-tech-stack.md`. These rules apply in th
 
 - **API:** one file for each feature in `apps/api/app/routers/`. Include its router in `apps/api/app/main.py`. `health.py` is the example.
 - **Web:** put every call to the API in `apps/web/src/api.ts`. A component never calls `fetch`.
-- **Environment:** one `.env` at the root of the code repo, for both apps. Add each new name to `.env.example`. The browser sees only names that start with `VITE_`, so never give a secret such a name.
+- **Design:** every screen, component and style follows @DESIGN.md. It is binding, not advice.
+  Read it before you write UI. Never write a raw colour, radius or shadow; use the tokens in
+  `apps/web/src/app/globals.css`. Reuse the 63 shadcn components in `apps/web/src/components/ui/`
+  instead of building your own. Run `npm run dev` and open `/design` to see the whole system.
+- **Environment:** one `.env` at the root of the code repo, for both apps. Add each new name to `.env.example`. The browser sees only names that start with `NEXT_PUBLIC_`, so never give a secret such a name.
 - **Web features:** put each feature in its own folder, `apps/web/src/features/<ID>/`, so that two pairs do not change the same file.
 - **API settings:** read them through `apps/api/app/config.py`.
 - **Packages:** web with `npm install <name> -w @toptable/web`, API with `uv add <name>` in `apps/api`. Commit the lock file. Tell the team.
@@ -29,6 +33,7 @@ The stack and the commands are in `kb/05-tech-stack.md`. These rules apply in th
 - Read `README.md` of the code repo if a rule here is not clear.
 
 ## Read this first
+- **Design rules for all UI (binding): @DESIGN.md**
 - Scope and demo story: @kb/01-scope.md
 - Requirements and feature list: @kb/03-frd.md
 - API contract: @kb/04-api-contract.md
@@ -85,12 +90,14 @@ Do this by yourself during the work. Do not wait for a command or a request. Upd
 ## Share the work
 Other people see a file only after it is pushed to `main` of its repo.
 
-**Ask first.** Never run `git commit`, `git switch -c` (a new branch) or `git push` on your own. Show what you changed, say what you want to run, and wait for the person to say yes. One yes is for one action, not for the rest of the session. You can always edit files without asking.
+**Root repo: no need to ask.** In the root repo you may run `git commit`, `git pull --no-rebase` and `git push` on `main` by yourself, in that order. Say afterwards what you committed and pushed.
+
+**Code repo: ask first.** In the code repo, never run `git commit`, `git switch -c` (a new branch) or `git push` on your own. Show what you changed, say what you want to run, and wait for the person to say yes. One yes is for one action, not for the rest of the session. You can always edit files without asking.
 
 **Before you start**, in each repo that you will change: `git switch main`, then `git pull --no-rebase`. If there are changes that are not committed, stop and ask.
 
-- **Root repo (`kb/`, docs):** always in this order: **commit, then pull, then push.** Show the changed files, and after the person says yes: commit them on `main`, run `git pull --no-rebase`, then `git push`. Never push without the pull in between. The pull brings in the work of the other eight people, so everybody stays in sync.
-- **Do not leave work only on your machine.** When a piece of work is done, ask the person to commit, pull and push it, so the team sees it.
+- **Root repo (`kb/`, docs):** always in this order: **commit, then pull, then push.** You do this without asking: commit the changed files on `main`, run `git pull --no-rebase`, then `git push`. Never push without the pull in between. The pull brings in the work of the other eight people, so everybody stays in sync. Write a commit message that says what changed, never "auto sync" or similar. On a merge conflict, stop and tell the person.
+- **Do not leave work only on your machine.** When a piece of work in the root repo is done, commit, pull and push it, so the team sees it. In the code repo, ask the person to do it.
 - **Code repo:** work on the branch of the feature. Merge into `main` in small pieces, only when the app starts and the check passes. Then push.
 - **Code repo with no commit yet:** run `git switch -c main` before the first commit. The first commit has a `.gitignore` that ignores `.env`.
 - **The push is refused:** pull with `--no-rebase` and push again. GitHub also changes the README of the root repo, so this is normal there.
@@ -105,7 +112,7 @@ The workflow has steps, not fixed times. If the plan changes, help the person to
 4. Do not edit files `kb/00` to `kb/11` during a feature. Edit only `kb/walkthrough/<ID>.md` for your own feature, and `kb/tests/<ID>.md` for a feature that you test or fix. You can always update `kb/tasks/` and `kb/code-map.md` (see "Keep the memory current"). The `/hk-` commands of Mukund and Abhishek can change them.
 5. Never write a key, a token or a password in the code or in `kb`. Use `.env`, and add the name only to `.env.example`. The app has its own `.env` and `.env.example` in the code repo.
 6. Do not push to `main` with force. Do not delete the work of another person.
-7. Do not commit, do not make a branch and do not push without the permission of the person (see "Share the work").
+7. In the **code repo**, do not commit, do not make a branch and do not push without the permission of the person. In the **root repo** you commit, pull and push by yourself (see "Share the work").
 8. Before you say that something works, run it. Say what you did not check.
 9. Put a clear label on sample data in the product.
 10. Write simple English: short sentences, active voice.

@@ -2,7 +2,7 @@
 
 Where things are in the code repo (`core/hackathon-2026-team-top-table/`). Read it before you search the code. All paths start at the root of the code repo.
 
-- **Last checked:** 2026-12-25, code repo commit `fb1e412`
+- **Last checked:** 2026-12-25, code repo commit `fb1e412`, design system added after
 - Keep one short line for each entry. Write the path, not the code.
 - If an entry is wrong, the code is right. Correct the map.
 - Each pair changes only the rows of its own feature.
@@ -14,9 +14,10 @@ The commands are in `kb/05-tech-stack.md`.
 | Folder | What is in it |
 |---|---|
 | `apps/web/` | Web app: Next.js (App Router) + Tailwind CSS + shadcn/ui + TypeScript. Runs on port 3000 |
-| `apps/web/src/app/` | Routes. `layout.tsx` is the shell, `page.tsx` is the home screen |
-| `apps/web/src/components/ui/` | shadcn components. Generated. Add with `npx shadcn@latest add <name>` |
-| `apps/web/src/components/` | Shared parts of the shell: header, theme provider, theme toggle |
+| `apps/web/src/app/` | Routes. `layout.tsx` is the shell, `page.tsx` is the home screen, `design/` is the design system |
+| `apps/web/src/components/ui/` | 63 shadcn components. Generated. Add with `npx shadcn@latest add <name>` |
+| `apps/web/src/components/shell/` | The app frame: sidebar, top bar, goal composer. Applied once in `layout.tsx` |
+| `apps/web/src/components/` | Theme provider and theme toggle |
 | `apps/web/src/features/<ID>/` | Web code of one feature. No feature folder yet |
 | `apps/api/` | API: FastAPI with uv. Runs on port 8000 |
 | `apps/api/app/routers/` | One file for each feature. Include it in `app/main.py` |
@@ -35,7 +36,8 @@ _Code that more than one feature uses. Ask before you change it._
 |---|---|---|
 | Every call to the API | `apps/web/src/api.ts` | The whole web app. Do not call `fetch` in a component |
 | The shell: header, nav, theme | `apps/web/src/app/layout.tsx` | Every screen |
-| Tailwind and the design tokens | `apps/web/src/app/globals.css` | The whole web app |
+| Tailwind and the design tokens | `apps/web/src/app/globals.css` | The whole web app. Rules in `DESIGN.md` |
+| The app frame | `apps/web/src/components/shell/app-shell.tsx` | Every screen |
 | `cn()`, the class name helper | `apps/web/src/lib/utils.ts` | Every shadcn component |
 | Root `.env` loading, Tailwind loader | `apps/web/next.config.ts` | The whole web app |
 | App and CORS setup, router list | `apps/api/app/main.py` | The whole API |
@@ -51,3 +53,5 @@ _Things that look right and are wrong._
 - Do not rewrite `apps/web/next.config.ts` without the `turbopack.rules` block. It holds the Tailwind v4 loader. Without it the app still builds and runs, but no style is applied.
 - This shadcn build uses Base UI, not Radix. A button that wraps a link takes `render={<Link href="..." />}`, not `asChild`.
 - `CORS_ORIGINS` must list the web origin. It is `http://localhost:3000` now, not 5173.
+- In `globals.css`, `:root` must come before `.dark`. They have the same specificity, so a `.dark` block placed above `:root` is silently ignored and dark mode does nothing.
+- Do not write a raw colour anywhere. `DESIGN.md` is binding. The live reference is `/design`.

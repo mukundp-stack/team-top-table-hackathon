@@ -4,7 +4,7 @@
 
 | Part | Choice | Version | Notes |
 |---|---|---|---|
-| Front end | Next.js (App Router) + Tailwind CSS + shadcn/ui + TypeScript, in `apps/web` | Next.js 16.5.3, React 19.3.1, Tailwind 4.3.3, TypeScript 5 | Port 3000 |
+| Front end | Next.js (App Router) + Tailwind CSS + shadcn/ui + TypeScript, in `apps/web` | Next.js 16.5.3, React 19.3.1, Tailwind 4.3.3, TypeScript 5 | Port 3000. Design rules in `DESIGN.md` |
 | Back end | FastAPI (Python), in `apps/api` | FastAPI 0.115 or newer, Python 3.10 or newer | Port 8000, packages with uv |
 | Database | None yet | | Add one when a feature needs stored data |
 | AI | Not chosen | | |
@@ -30,6 +30,13 @@ You need Node 20 or newer and [uv](https://docs.astral.sh/uv/). Run these in the
 `npm run setup` in the **root repo** is a different command. It clones the code repo.
 
 ## Web app rules
+- **The design rules are in `DESIGN.md` at the root of this repo. They are binding for every
+  screen and every agent.** Run `npm run dev` and open `/design` to see the whole system.
+- Colour, radius, shadow and spacing are tokens in `apps/web/src/app/globals.css`. Never write
+  a raw colour or a Tailwind palette class such as `bg-zinc-800`.
+- All 63 shadcn components are installed in `apps/web/src/components/ui/`. Reuse them.
+- The shell (sidebar, top bar, composer) is in `apps/web/src/components/shell/` and is applied
+  once in `src/app/layout.tsx`. A screen renders its content only.
 - Every call to the API lives in `apps/web/src/api.ts`. A component never calls `fetch`.
 - Each feature gets `apps/web/src/features/<ID>/`. The route file under `src/app/` stays thin
   and imports the screen from there, so two pairs never change the same file.

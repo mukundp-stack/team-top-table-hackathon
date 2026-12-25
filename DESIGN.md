@@ -1,0 +1,212 @@
+# Design rules
+
+**These rules are binding for every person and every agent that writes UI in this project.**
+They are not advice. A screen that breaks a rule here is wrong, even if it works.
+
+- **Reference:** Google Flow (`https://flow.google.com`). Black canvas, soft raised grey
+  surfaces, pill shaped controls, one white primary action, one teal accent.
+- **Where the tokens live:** `apps/web/src/app/globals.css` in the code repo. That file is the
+  single source of truth for colour, radius, shadow and spacing.
+- **Where the components live:** `apps/web/src/components/ui/` (shadcn/ui, 63 components,
+  already installed). The shell is in `apps/web/src/components/shell/`.
+- **See it running:** `npm run dev`, then open `/design`. Every token and every pattern in this
+  file is on that page.
+
+---
+
+## 1. The ten rules
+
+1. **Never write a raw colour.** No hex, no `rgb()`, no `oklch()`, no Tailwind palette class
+   (`bg-zinc-800`, `text-gray-400`). Only token classes: `bg-surface-2`, `text-muted-foreground`.
+2. **Never write a raw radius or shadow.** Use `rounded-lg`/`rounded-2xl`/`rounded-full` and
+   `shadow-raised`/`shadow-overlay`/`shadow-float`. No `rounded-[14px]`.
+3. **Check `src/components/ui/` before you build anything.** All 63 shadcn components are
+   installed. Building your own dropdown, dialog or table is a rule break.
+4. **One primary action per screen.** `<Button>` with no variant is the white pill. Everything
+   else is `secondary`, `outline` or `ghost`.
+5. **Controls are pills.** Buttons, chips, inputs in bars, nav items and icon buttons are
+   `rounded-full`. Panels and cards are `rounded-2xl`. Nothing is square.
+6. **Dark is the design.** Build and judge every screen in dark first. Light must work, but it
+   is the counterpart, not the reference.
+7. **Every action gives feedback.** Loading, success and error states are required, not extra.
+   Copy the pattern in `src/app/health/page.tsx`.
+8. **Colour carries meaning, never decoration.** `accent` for links, focus and active.
+   `destructive`, `success`, `warning` for status. Nothing else is coloured.
+9. **A component never calls the API.** Every call lives in `apps/web/src/api.ts`. This is also
+   a rule in `CLAUDE.md`.
+10. **Label every control and keep the focus ring.** Never remove `outline-none` without adding
+    `focus-visible:ring-2 focus-visible:ring-ring`.
+
+---
+
+## 2. Colour
+
+### Surfaces — the elevation ladder
+
+| Token | Class | Use it for |
+|---|---|---|
+| `background` | `bg-background` | The canvas. Pure black in dark. Nothing else is this colour |
+| `surface-1` | `bg-surface-1` | Cards, panels, the composer, the toolbar pill container |
+| `surface-2` | `bg-surface-2` | Chips, inputs, quiet fills, the layer above a card |
+| `surface-3` | `bg-surface-3` | Selected and highest state only |
+| `surface-hover` | `hover:bg-surface-hover` | The hover wash on an icon button or nav row |
+
+Go **up** the ladder as an element comes closer to the reader. Never skip from `background` to
+`surface-3`. Never put `surface-1` on `surface-1`.
+
+### Roles
+
+| Token | Class | Meaning |
+|---|---|---|
+| `primary` | `bg-primary text-primary-foreground` | The single main action. White pill, black text |
+| `accent` | `text-accent`, `bg-accent` | Links, focus rings, active state, the avatar |
+| `accent-muted` | `bg-accent-muted` | A tint behind accent content. Selection highlight |
+| `muted-foreground` | `text-muted-foreground` | Secondary text. Most text on a screen |
+| `destructive` | `bg-destructive` | Delete, failure, error |
+| `success` | `bg-success` | Passed, healthy, finished |
+| `warning` | `bg-warning` | Needs attention, but nothing failed |
+| `border` / `border-strong` | `border-border` | Hairlines. `border-strong` on hover only |
+
+**Do not add a new colour token.** If a feature seems to need one, it does not. Use a role above.
+If you are certain, that is a change to this file and needs Abhishek.
+
+---
+
+## 3. Radius, shadow, spacing
+
+| Thing | Class | Value |
+|---|---|---|
+| Buttons, chips, nav rows, icon buttons, toolbars | `rounded-full` | pill |
+| Inputs and small controls | `rounded-lg` | 16px |
+| Cards and panels | `rounded-2xl` | 24px |
+| The floating composer, large overlays | `rounded-3xl` | 32px |
+| A raised card | `shadow-raised` | — |
+| A menu, popover or dialog | `shadow-overlay` | — |
+| Something floating over content | `shadow-float` | — |
+
+Shell sizes are tokens, so screens line up: `w-sidebar`, `w-sidebar-collapsed`, `h-topbar`,
+`size-control` (the 40px icon button), `max-w-content`.
+
+Page content is always:
+
+```tsx
+<div className="mx-auto w-full max-w-content px-6 pt-2 pb-10">…</div>
+```
+
+---
+
+## 4. Type
+
+- **DM Sans** for everything (`font-sans`). It is the closest open face to Flow's Google Sans.
+- **Geist Mono** (`font-mono`) for code, paths, commands and raw values.
+- Headings are `font-medium tracking-tight`, set automatically on `h1`–`h3`. **Never bold a
+  heading.** Flow's headings are medium weight, not bold.
+
+| Role | Class |
+|---|---|
+| Display | `text-3xl` |
+| Heading | `text-xl` |
+| Body | `text-base` |
+| Secondary | `text-sm text-muted-foreground` |
+| Meta, captions | `text-xs text-muted-foreground` |
+
+---
+
+## 5. Components
+
+All 63 shadcn components are installed in `apps/web/src/components/ui/`. Among them:
+accordion, alert, alert-dialog, avatar, badge, breadcrumb, button, calendar, card, carousel,
+chart, checkbox, command, context-menu, dialog, drawer, dropdown-menu, empty, field, hover-card,
+input, input-otp, kbd, menubar, navigation-menu, pagination, popover, progress, radio-group,
+resizable, scroll-area, select, separator, sheet, sidebar, skeleton, slider, spinner, switch,
+table, tabs, textarea, toast, toggle, tooltip.
+
+- **Add one:** `npx shadcn@latest add <name>` inside `apps/web`. Tell the team.
+- **This build uses Base UI, not Radix.** A button that wraps a link is
+  `<Button render={<Link href="…" />}>Text</Button>`, **never** `asChild`.
+- **Changing a file in `ui/` is a shared change.** Ask before you do it. Restyle with
+  `className` at the call site instead.
+- **The shell** (`src/components/shell/`) is `AppShell`, `SidebarNav`, `TopBar`, `GoalComposer`.
+  It is applied once in `src/app/layout.tsx`. **A screen never renders its own header, sidebar or
+  page frame.** A screen renders its content only.
+
+---
+
+## 6. Where a feature's UI goes
+
+```
+src/features/<ID>/          your screens and the parts only you use
+src/app/<route>/page.tsx    a thin route that imports the screen
+src/api.ts                  every call to the API, for every feature
+```
+
+This keeps two pairs off the same file. It is also the rule in `CLAUDE.md`.
+
+---
+
+## 7. Required states
+
+Every screen that loads or sends data shows all three. The working example is
+`src/app/health/page.tsx`.
+
+| State | What to show |
+|---|---|
+| Loading | `Skeleton` for content, `Spinner` for an action. Never a blank screen |
+| Empty | The `Empty` component. Say what the thing is and give the action that creates one |
+| Error | `Alert variant="destructive"` with what failed and what to do about it |
+| Success | The content, or a `toast` for a background action |
+
+Mark sample or fake data in the product, visibly. `CLAUDE.md` rule 8.
+
+---
+
+## 8. Accessibility
+
+- Every icon-only button has `aria-label`.
+- Every input has a `<Label htmlFor>`.
+- Never remove a focus ring. `focus-visible:ring-2 focus-visible:ring-ring`.
+- Do not use colour alone to carry meaning. Pair it with a word or an icon.
+- Interactive text stays at `text-sm` or larger.
+
+---
+
+## 9. Before you say a screen is done
+
+Run through this. All of it.
+
+- [ ] No hex, `rgb()`, `oklch()` or Tailwind palette class anywhere in the diff
+- [ ] No arbitrary radius or shadow (`rounded-[…]`, `shadow-[…]`)
+- [ ] Controls are pills, cards are `rounded-2xl`
+- [ ] Exactly one primary button on the screen
+- [ ] Looked at it in **dark**, then checked light does not break
+- [ ] Loading, empty and error states all exist
+- [ ] Every icon button has `aria-label`, every input has a label
+- [ ] Reused a component from `ui/` rather than building one
+- [ ] `npm run check` passes and `npm run build` passes
+- [ ] Opened it in a browser and actually looked at it
+
+**You may not claim a screen is finished on a passing typecheck.** The Tailwind loader can be
+missing and the build still passes while the page renders with no styles at all. Look at it.
+
+---
+
+## 10. If a rule blocks you
+
+Do not quietly break it. Say so, build the nearest thing that follows the rules, and raise it:
+the tokens and this file belong to Abhishek, who owns the stack in `kb/05-tech-stack.md`.
+
+---
+
+## 11. For agents
+
+This file is linked from `CLAUDE.md` and from `apps/web/AGENTS.md`. Read it **before** writing
+any component, page or style. It outranks your defaults and your training habits: shadcn's own
+docs, Tailwind palette classes and generic "modern dashboard" styling are all wrong here.
+
+An identical copy lives in both repos:
+
+- `DESIGN.md` at the root repo root (next to `CLAUDE.md`)
+- `DESIGN.md` at the code repo root (next to `apps/`)
+
+They must stay identical. `node tools/check-design-sync.mjs` in the root repo compares them and
+fails if they differ. Edit the root repo copy, then copy it across.
