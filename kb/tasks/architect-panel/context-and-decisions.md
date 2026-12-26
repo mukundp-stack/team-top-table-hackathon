@@ -72,7 +72,7 @@ Asked by hardikd-zignuts. **Changes the API contract: waits for the OK of Abhish
 - The bar is part of the frame, not fixed over it, so it does not cover a page. Toasts move above it.
 - Checked in the browser at 360px and 375px, and the sidebar at 768px and 1280px. The other roles were a fake answer of `/auth/me` in the browser. Not checked on a real phone.
 
-### One flow to add a plan (2026-12-26, hardikd-zignuts, commit 242e5ac on `feat/projects-hardik`, not pushed)
+### One flow to add a plan (2026-12-26, hardikd-zignuts, commit 242e5ac on `feat/projects-hardik`)
 - Decision (Hardik): the upload bar of the start page is the only way to add a plan. First the file, then the questions on `/check`. Deleted `add-plan-screen.tsx`, `app/add/` and `plan-to-home/start-facts.ts`.
 - Decision (Hardik): "Add a plan" opens a dialog on the same page. On a project page the plan goes into that project. On the other pages the project is an optional choice, "No project" first.
 - Decision (Hardik): the check page asks the questions that make the units (property type, units on each floor, unit number), only for a plan in a project that has no units from this plan. "No units now" skips it. The units are made after "Create 3D view" succeeds.
@@ -81,7 +81,7 @@ Asked by hardikd-zignuts. **Changes the API contract: waits for the OK of Abhish
 - Trap: in a hidden browser pane the change to `/check` waits about 30 seconds, because the page animation does not run there. In a visible pane it took 1.6 seconds.
 - Checked in the browser as an executive: upload from a project page, scope Building, the empty answers, 6 units made, Back, and `/add` at 375px. Not checked in the browser: the other roles, the scopes Unit and Floor with units, and a failed save of the units. Types and 217 web tests pass. The API tests and `npm run build` were not run: the API did not change.
 
-### Merge of develop (a91ffe1) into `feat/projects-hardik` (2026-12-26, hardikd-zignuts, commit ffa1aab, not pushed)
+### Merge of develop (a91ffe1) into `feat/projects-hardik` (2026-12-26, hardikd-zignuts, commit ffa1aab)
 - `add-plan-screen.tsx` stays deleted. Its credit note is not lost: the check page shows it before the person selects unit, floor or building, and only then the credits are taken.
 - "Add a plan" on Today opens the same dialog as on the other pages.
 - Every dropdown uses `components/choice.tsx` from develop. Nothing uses `ui/native-select.tsx` any more.
