@@ -13,7 +13,7 @@ This is the single source of truth for finished work. **Do not edit this part.**
 | [F10: Video clips](kb/walkthrough/F10.md) | Should | Ready to test | Hardik | nobody yet | none | 0 | nothing |
 | [F11: Export and share](kb/walkthrough/F11.md) | Must | Ready to test | Harsh Pathak | nobody yet | none | 0 | nothing |
 | [F12: Unit comparison](kb/walkthrough/F12.md) | Should | Ready to test | Harsh Pathak. Abhishek: more buildings, the 3D comparison and the page "Compare" | nobody yet | none | 0 | nothing |
-| [F16: Languages](kb/walkthrough/F16.md) | Should | Building | Harsh Pathak | nobody yet | none | 0 | the texts and the layout in screens of other features need the OK of their owners |
+| [F16: Languages](kb/walkthrough/F16.md) | Should | Building | Harsh Pathak | nobody yet | none | 0 | nothing |
 | [F19: Roles and link access](kb/walkthrough/F19.md) | Must | Ready to test | Harsh Pathak | nobody yet | none | 0 | nothing |
 | [F22: Subscriptions and payment](kb/walkthrough/F22.md) | Should | Building | Het | nobody yet | none | 0 | The approval of the plans by Mukund, and international cards in the Razorpay account |
 | [F23: Privacy policy and consent](kb/walkthrough/F23.md) | Should | Ready to test | Harsh Pathak | nobody yet | none | 0 | nothing |
