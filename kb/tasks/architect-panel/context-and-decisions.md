@@ -87,3 +87,4 @@ Asked by hardikd-zignuts. **Changes the API contract: waits for the OK of Abhish
 - Every dropdown uses `components/choice.tsx` from develop. Nothing uses `ui/native-select.tsx` any more.
 - Decision: full screen of the 3D view asks the browser for the whole page, not for the viewer only. A dropdown, a dialog and a toast open outside the viewer, so nobody would see them.
 - Types and 227 web tests pass. Seen in the browser as an executive: Today with the dialog, and the 3D view. Not checked: real full screen in a normal browser, and the API tests.
+- Decision (2026-12-26, Hardik): the page `/upload` is gone. The first page and the dialog "Add a plan" do the same. `/upload` and `/add` redirect to `/`, and the step "Upload" on the check page has no link. Not committed yet.
