@@ -12,7 +12,7 @@ This is the single source of truth for finished work. **Do not edit this part.**
 | [F1: 2D to 3D](kb/walkthrough/F1.md) | Must | Building | Abhishek (plan reading, API), Hardik (screens) | nobody yet | none | 0 | Hardik verifies the 3D screens |
 | [F10: Video clips](kb/walkthrough/F10.md) | Should | Ready to test | Hardik | nobody yet | none | 0 | nothing |
 | [F11: Export and share](kb/walkthrough/F11.md) | Must | Ready to test | Harsh Pathak | nobody yet | none | 0 | nothing |
-| [F12: Unit comparison](kb/walkthrough/F12.md) | Should | Ready to test | Harsh Pathak | nobody yet | none | 0 | nothing. Only the price of a unit is missing: no plan has one yet (F17) |
+| [F12: Unit comparison](kb/walkthrough/F12.md) | Should | Ready to test | Harsh Pathak. Abhishek: more buildings, the 3D comparison and the page "Compare" | nobody yet | none | 0 | nothing |
 | [F19: Roles and link access](kb/walkthrough/F19.md) | Must | Ready to test | Harsh Pathak | nobody yet | none | 0 | nothing |
 | [F22: Subscriptions and payment](kb/walkthrough/F22.md) | Should | Building | Het | nobody yet | none | 0 | Razorpay test keys, and the approval of the plans by Mukund |
 | [F23: Privacy policy and consent](kb/walkthrough/F23.md) | Should | Ready to test | Harsh Pathak | nobody yet | none | 0 | nothing |
