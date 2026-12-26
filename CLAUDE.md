@@ -40,6 +40,8 @@ The stack and the commands are in `kb/05-tech-stack.md`. These rules apply in th
 - **Web features:** put each feature in its own folder, `apps/web/src/features/<ID>/`, so that two pairs do not change the same file.
 - **Forms:** never show the browser's own error bubble. Every `<form>` follows "Forms" below.
 - **Loading files:** every page has a `loading.tsx`. See "Loading files" below.
+- **Languages:** the app is in English, Spanish and Arabic. Each new text gets all three in the same
+  change. See "Languages" below.
 - **API settings:** read them through `apps/api/app/config.py`.
 - **API security:** every endpoint follows @SECURITY.md. It is binding. Read it before you write API code.
 - **Packages:** web with `npm install <name> -w @toptable/web`, API with `uv add <name>` in `apps/api`. Commit the lock file. Tell the team.
@@ -69,6 +71,33 @@ These apply to every form in the app: pages, panels, dialogs and drawers.
   add one to `PageSkeleton`.
 - The frame stays on the screen. A `loading.tsx` draws the content only, never a header or a menu.
 - Data that loads inside a screen shows a `Skeleton` in its place (DESIGN.md section 7).
+
+## Languages
+The app is in English (`en`), Spanish (`es`) and Arabic (`ar`), and Arabic goes from right to left.
+These apply to every new or changed text, also when the person does not ask for a translation. You
+write the Spanish and the Arabic text yourself. All paths are in `apps/web/src/`.
+
+| Where the English text is | Where Spanish and Arabic go |
+|---|---|
+| `i18n/en.ts` | The same key in `i18n/es.ts` and `i18n/ar.ts` |
+| `messages/en.json` | The same key in `messages/es.json` and `messages/ar.json` |
+| A message of the API, or a text that is still directly in a screen | The English text is the key, in `texts` of `messages/screens.es.json` and `messages/screens.ar.json` |
+
+- Put a new text in `i18n/en.ts` or `messages/en.json`, not directly in a component. No test finds a
+  text that is directly in a component.
+- When you change or remove an English text, change or remove it in Spanish and Arabic too.
+- Keep the values: the same `{name}` in a JSON text, the same arguments in a function.
+- Use the classes for start and end, not for left and right: `ms-` `me-` `ps-` `pe-` `start-` `end-`
+  `text-start` `text-end`. Arabic then changes the side by itself. If that is not possible, add a rule
+  to `i18n/rtl.css`.
+- Never compare a text of the page in code. It is different in each language. Compare an id or a code.
+- Never write a text or a tab title back again and again, for example with a `MutationObserver`. The
+  translation changes it too, and the page freezes.
+- **Before you say it is done:** `npm run check` shows no line with "texts show in English". Then open
+  the screen in Spanish and in Arabic (Settings, Language), and look at it once.
+
+How it works: `kb/walkthrough/F16.md`. Not translated: emails, the text of the privacy policy, and
+the names that people write.
 
 ## Read this first
 - **Design rules for all UI (binding): @DESIGN.md**
