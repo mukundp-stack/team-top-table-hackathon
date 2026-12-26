@@ -407,7 +407,7 @@ fails if they differ. Edit the root repo copy, then copy it across.
 5. **A grid starts with one column.** A row of controls has `flex-wrap`, or stacks.
 6. **Nothing is lost on a small screen.** You can move a thing into a menu, a `Sheet` or a
    `Drawer`. You cannot only hide it.
-7. **Below `md` the side menu is not a column.** It opens as a drawer (section 16).
+7. **Below `md` there is no side menu.** The app bar at the bottom replaces it (section 16).
 8. **A touch target is 40px at least** (`size-control`, `h-10`).
 9. **No action depends on hover.** A phone has none.
 10. **Long text wraps or truncates.** A flex child that holds text has `min-w-0`.
@@ -421,11 +421,14 @@ role) uses it. A view that draws its own frame is wrong.**
 
 1. **One `TopBar`, one `SidebarNav`, one `AppShell`.** Never make a second bar, menu or frame
    for a view. A view changes only the list of links in `SidebarNav`.
-2. **The top bar holds four things:** the menu button (phone), the brand, the view switcher
-   and the account menu. **No page name, no breadcrumb path, no page action, no extra icon.**
+2. **The top bar holds three things:** the brand, the theme switch and the account menu. **No page name, no breadcrumb path, no page action, no extra icon.**
 3. **The page name is the `h1` of the page**, and appears only there.
 4. **The main action of a page sits in the page header**, right of the `h1`.
-5. **Account things** (settings, help, look, sign in or out) are in the account menu only.
-6. **The side menu** collapses on a wide screen and is a drawer below `md`. No bottom bar.
+5. **Account things** (settings, help, look, sign in or out) are in the account menu. The
+   theme switch also sits in the top bar, beside the account menu.
+6. **The side menu** collapses on a wide screen. **Below `md` the app bar at the bottom replaces
+   it** (`app-bar.tsx`): five places at most. When a role has more pages, the last place is
+   "More" and opens a sheet with the rest. The labels of the tabs are `text-xs`, the one
+   exception to section 8. A screen never draws a bottom menu of its own.
 7. **One exception:** a full window tool, such as `/architect/check`, hides the frame and
    shows its own back button.
