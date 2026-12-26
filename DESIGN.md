@@ -4,7 +4,7 @@
 They are not advice. A screen that breaks a rule here is wrong, even if it works.
 
 - **Reference:** Google Flow (`https://flow.google.com`). Black canvas, soft raised grey
-  surfaces, pill shaped controls, one white primary action, one teal accent.
+  surfaces, pill shaped controls, one white primary action, one olive accent (the olive of the logo).
 - **Where the tokens live:** `apps/web/src/app/globals.css` in the code repo. That file is the
   single source of truth for colour, radius, shadow and spacing.
 - **Where the components live:** `apps/web/src/components/ui/` (shadcn/ui, 63 components,
@@ -14,7 +14,7 @@ They are not advice. A screen that breaks a rule here is wrong, even if it works
 
 ---
 
-## 1. The ten rules
+## 1. The twelve rules
 
 1. **Never write a raw colour.** No hex, no `rgb()`, no `oklch()`, no Tailwind palette class
    (`bg-zinc-800`, `text-gray-400`). Only token classes: `bg-surface-2`, `text-muted-foreground`.
@@ -38,6 +38,10 @@ They are not advice. A screen that breaks a rule here is wrong, even if it works
    a rule in `CLAUDE.md`.
 10. **Label every control and keep the focus ring.** Never remove `outline-none` without adding
     `focus-visible:ring-2 focus-visible:ring-ring`.
+11. **Everything clickable shows the pointer cursor.** Buttons, cards, rows, chips and
+    anything with an `onClick`. Section 14.
+12. **Every screen works on a phone, a tablet and a laptop.** A screen that works only on a
+    wide window is not done. Section 15.
 
 ---
 
@@ -71,11 +75,25 @@ Go **up** the ladder as an element comes closer to the reader. Never skip from `
 | `warning` | `bg-warning` | Needs attention, but nothing failed |
 | `border` / `border-strong` | `border-border` | Hairlines. `border-strong` on hover only |
 
+### The brand olive
+
+The accent is the olive of the TwinNest logo. It replaced teal on 2026-12-26. **Do not use teal
+or another green as the accent.** The values are here only to recognise them. In code, use the class.
+
+| Token | Class | Dark | Light |
+|---|---|---|---|
+| `accent`, and `ring` for the focus | `text-accent`, `bg-accent` | `#939f6a` | `#606844` |
+| `sidebar`, the left menu | `bg-sidebar` | `#10110b` | `#eff1e8` |
+
+- The olive in the logo itself is `#747c5b`. It is too dark for small text on a dark card, so the
+  accent is a lighter step of it in dark and a darker step in light.
+- `success` stays green. "Booked" and "3D ready" are a status, not the brand.
+
 ### The accent family, and when you may use it
 
 Three accents, and they are a **set of categories**, not a set of decorations.
 
-- `accent` teal, `accent-2` violet, `accent-3` blue.
+- `accent` olive, `accent-2` violet, `accent-3` blue.
 - They sit next to the status roles and never replace them. A thing that passed is
   `success`, a thing that needs attention is `warning`, a thing that failed is
   `destructive`. Never say "finished" in violet.
@@ -166,6 +184,15 @@ table, tabs, textarea, toast, toggle, tooltip.
   **never** `asChild`. `nativeButton={false}` is required whenever the rendered element is
   not a real `<button>`: without it Base UI warns and the element loses native button
   semantics, which breaks forms and screen readers.
+- **Use the shared parts of this project** in `src/components/`:
+
+  | Need | Part |
+  |---|---|
+  | A dropdown | `Choice`, or `SearchChoice` for a long list (`choice.tsx`). Never a native `<select>` |
+  | A short message after an action | `notify.success`, `.error`, `.warning`, `.info` (`notify.tsx`) |
+  | The star of a required field | `className={REQUIRED}` on the label (`required.ts`) |
+  | The header of a page | `IconHeading` (`icon-heading.tsx`), with the filters of `header-filters.tsx` |
+
 - **Changing a file in `ui/` is a shared change.** Ask before you do it. Restyle with
   `className` at the call site instead.
 - **The shell** (`src/components/shell/`) is `AppShell`, `SidebarNav`, `TopBar`, `GoalComposer`.
@@ -340,6 +367,8 @@ Run through this. All of it.
 - [ ] Every accent colour stands for a category, and the word is next to it
 - [ ] Looked at it in **dark**, then checked light does not break
 - [ ] Loading, empty and error states all exist
+- [ ] Every clickable thing shows the pointer cursor, and a disabled one does not
+- [ ] Looked at it at **375px** and on a laptop: no sideways scroll, nothing cut off or hidden
 - [ ] Every icon button has `aria-label`, every input has a label
 - [ ] Reused a component from `ui/` rather than building one
 - [ ] Every duration and ease is a token. No `transition-all`, no animated layout property
@@ -374,3 +403,55 @@ An identical copy lives in both repos:
 
 They must stay identical. `node tools/check-design-sync.mjs` in the root repo compares them and
 fails if they differ. Edit the root repo copy, then copy it across.
+
+---
+
+## 14. Pointer and clickable things
+
+- `globals.css` already gives the pointer to `button`, `select`, `summary`, checkboxes,
+  radios, switches and tabs. A link has it by nature. Do not undo this.
+- A `div`, `li`, `tr`, SVG shape or card with an `onClick` does not get it. **Use a
+  `<button>` or a link.** If you cannot, add `cursor-pointer`, a `role`, `tabIndex={0}` and
+  a key handler.
+- The whole of a clickable card is clickable, and it answers the pointer: `interactive`.
+- A disabled control keeps the arrow. A thing that does nothing never shows the pointer.
+
+---
+
+## 15. Every screen size
+
+**These are strict. They apply to every screen, component and dialog that you add or change.**
+
+1. **Write for the phone first.** The classes with no prefix are the phone layout. Add `sm:`,
+   `md:`, `lg:` and `xl:` to use more room.
+2. **It works from 360px wide to a large monitor.** Check at 375px and at a laptop width.
+3. **The page never scrolls sideways.** A wide table or plan scrolls inside its own box.
+4. **No fixed width or height that a phone cannot hold.** Use `w-full` with `max-w-*`.
+5. **A grid starts with one column.** A row of controls has `flex-wrap`, or stacks.
+6. **Nothing is lost on a small screen.** You can move a thing into a menu, a `Sheet` or a
+   `Drawer`. You cannot only hide it.
+7. **Below `md` there is no side menu.** The app bar at the bottom replaces it (section 16).
+8. **A touch target is 40px at least** (`size-control`, `h-10`).
+9. **No action depends on hover.** A phone has none.
+10. **Long text wraps or truncates.** A flex child that holds text has `min-w-0`.
+
+---
+
+## 16. One frame for every view
+
+**Strict. The Home view is the reference layout. Every view (Home, Architect and any new
+role) uses it. A view that draws its own frame is wrong.**
+
+1. **One `TopBar`, one `SidebarNav`, one `AppShell`.** Never make a second bar, menu or frame
+   for a view. A view changes only the list of links in `SidebarNav`.
+2. **The top bar holds three things:** the brand, the theme switch and the account menu. **No page name, no breadcrumb path, no page action, no extra icon.**
+3. **The page name is the `h1` of the page**, and appears only there.
+4. **The main action of a page sits in the page header**, right of the `h1`.
+5. **Account things** (settings, help, look, sign in or out) are in the account menu. The
+   theme switch also sits in the top bar, beside the account menu.
+6. **The side menu** collapses on a wide screen. **Below `md` the app bar at the bottom replaces
+   it** (`app-bar.tsx`): five places at most. When a role has more pages, the last place is
+   "More" and opens a sheet with the rest. The labels of the tabs are `text-xs`, the one
+   exception to section 8. A screen never draws a bottom menu of its own.
+7. **One exception:** a full window tool, such as `/architect/check`, hides the frame and
+   shows its own back button.
