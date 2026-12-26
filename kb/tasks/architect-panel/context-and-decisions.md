@@ -80,3 +80,10 @@ Asked by hardikd-zignuts. **Changes the API contract: waits for the OK of Abhish
 - A plan in a project now needs its floors, and the floor of a unit or a floor, before "Create 3D view", except with "No units now".
 - Trap: in a hidden browser pane the change to `/check` waits about 30 seconds, because the page animation does not run there. In a visible pane it took 1.6 seconds.
 - Checked in the browser as an executive: upload from a project page, scope Building, the empty answers, 6 units made, Back, and `/add` at 375px. Not checked in the browser: the other roles, the scopes Unit and Floor with units, and a failed save of the units. Types and 217 web tests pass. The API tests and `npm run build` were not run: the API did not change.
+
+### Merge of develop (a91ffe1) into `feat/projects-hardik` (2026-12-26, hardikd-zignuts, merge not committed yet)
+- `add-plan-screen.tsx` stays deleted. Its credit note is not lost: the check page shows it before the person selects unit, floor or building, and only then the credits are taken.
+- "Add a plan" on Today opens the same dialog as on the other pages.
+- Every dropdown uses `components/choice.tsx` from develop. Nothing uses `ui/native-select.tsx` any more.
+- Decision: full screen of the 3D view asks the browser for the whole page, not for the viewer only. A dropdown, a dialog and a toast open outside the viewer, so nobody would see them.
+- Types and 227 web tests pass. Seen in the browser as an executive: Today with the dialog, and the 3D view. Not checked: real full screen in a normal browser, and the API tests.
