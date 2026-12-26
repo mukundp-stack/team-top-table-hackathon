@@ -4,7 +4,7 @@
 They are not advice. A screen that breaks a rule here is wrong, even if it works.
 
 - **Reference:** Google Flow (`https://flow.google.com`). Black canvas, soft raised grey
-  surfaces, pill shaped controls, one white primary action, one teal accent.
+  surfaces, pill shaped controls, one white primary action, one olive accent (the olive of the logo).
 - **Where the tokens live:** `apps/web/src/app/globals.css` in the code repo. That file is the
   single source of truth for colour, radius, shadow and spacing.
 - **Where the components live:** `apps/web/src/components/ui/` (shadcn/ui, 63 components,
@@ -75,11 +75,25 @@ Go **up** the ladder as an element comes closer to the reader. Never skip from `
 | `warning` | `bg-warning` | Needs attention, but nothing failed |
 | `border` / `border-strong` | `border-border` | Hairlines. `border-strong` on hover only |
 
+### The brand olive
+
+The accent is the olive of the TwinNest logo. It replaced teal on 2026-12-26. **Do not use teal
+or another green as the accent.** The values are here only to recognise them. In code, use the class.
+
+| Token | Class | Dark | Light |
+|---|---|---|---|
+| `accent`, and `ring` for the focus | `text-accent`, `bg-accent` | `#939f6a` | `#606844` |
+| `sidebar`, the left menu | `bg-sidebar` | `#10110b` | `#eff1e8` |
+
+- The olive in the logo itself is `#747c5b`. It is too dark for small text on a dark card, so the
+  accent is a lighter step of it in dark and a darker step in light.
+- `success` stays green. "Booked" and "3D ready" are a status, not the brand.
+
 ### The accent family, and when you may use it
 
 Three accents, and they are a **set of categories**, not a set of decorations.
 
-- `accent` teal, `accent-2` violet, `accent-3` blue.
+- `accent` olive, `accent-2` violet, `accent-3` blue.
 - They sit next to the status roles and never replace them. A thing that passed is
   `success`, a thing that needs attention is `warning`, a thing that failed is
   `destructive`. Never say "finished" in violet.
@@ -170,6 +184,15 @@ table, tabs, textarea, toast, toggle, tooltip.
   **never** `asChild`. `nativeButton={false}` is required whenever the rendered element is
   not a real `<button>`: without it Base UI warns and the element loses native button
   semantics, which breaks forms and screen readers.
+- **Use the shared parts of this project** in `src/components/`:
+
+  | Need | Part |
+  |---|---|
+  | A dropdown | `Choice`, or `SearchChoice` for a long list (`choice.tsx`). Never a native `<select>` |
+  | A short message after an action | `notify.success`, `.error`, `.warning`, `.info` (`notify.tsx`) |
+  | The star of a required field | `className={REQUIRED}` on the label (`required.ts`) |
+  | The header of a page | `IconHeading` (`icon-heading.tsx`), with the filters of `header-filters.tsx` |
+
 - **Changing a file in `ui/` is a shared change.** Ask before you do it. Restyle with
   `className` at the call site instead.
 - **The shell** (`src/components/shell/`) is `AppShell`, `SidebarNav`, `TopBar`, `GoalComposer`.
