@@ -16,24 +16,59 @@ We build a working demo in a hackathon. Nine people share this repo, and each pe
 - `kb/`, cards, walkthrough files and test files are always in the root repo.
 - Run git for the code repo with `git -C core/hackathon-2026-team-top-table ...`. Check which repo you are in before you commit.
 
+## Prototype folder: read only
+`Proto/` in the root folder holds the UI prototype. It is for reading and UI reference only.
+
+- **Never change it.** Do not edit, add, move, rename, delete or format a file in `Proto/`. Do not write code there, and do not run a command that writes into it.
+- **You can read it and copy from it.** Take the layout, the text, the styles or the code that you need. Write the result in the code repo, never in `Proto/`.
+- **Adapt what you copy.** The prototype does not replace the rules. Copied code follows @DESIGN.md, @SECURITY.md and the code rules below. For example, replace raw colours with tokens and use the shadcn components.
+- A fix or a new idea goes into the app, not into the prototype.
+
 ## Code rules
 The stack and the commands are in `kb/05-tech-stack.md`. These rules apply in the code repo.
 
 - **API:** one file for each feature in `apps/api/app/routers/`. Include its router in `apps/api/app/main.py`. `health.py` is the example.
 - **Web:** put every call to the API in `apps/web/src/api.ts`. A component never calls `fetch`.
 - **Design:** every screen, component and style follows @DESIGN.md. It is binding, not advice.
-  Read it before you write UI. Never write a raw colour, radius or shadow; use the tokens in
+  Read it before you write UI. Every screen works on a phone, a tablet and a laptop (check it at
+  375px), and everything clickable shows the pointer cursor. Never write a raw colour, radius or shadow; use the tokens in
   `apps/web/src/app/globals.css`. Reuse the 63 shadcn components in `apps/web/src/components/ui/`
   instead of building your own. Use a duration and ease token for every animation, move only
   `transform` and `opacity`, and never override the reduced motion block.
   Run `npm run dev` and open `/design` to see the whole system.
 - **Environment:** one `.env` at the root of the code repo, for both apps. Add each new name to `.env.example`. The browser sees only names that start with `NEXT_PUBLIC_`, so never give a secret such a name.
 - **Web features:** put each feature in its own folder, `apps/web/src/features/<ID>/`, so that two pairs do not change the same file.
+- **Forms:** never show the browser's own error bubble. Every `<form>` follows "Forms" below.
+- **Loading files:** every page has a `loading.tsx`. See "Loading files" below.
 - **API settings:** read them through `apps/api/app/config.py`.
 - **API security:** every endpoint follows @SECURITY.md. It is binding. Read it before you write API code.
 - **Packages:** web with `npm install <name> -w @toptable/web`, API with `uv add <name>` in `apps/api`. Commit the lock file. Tell the team.
 - **Before a merge into `main`:** `npm run check` passes and `npm run dev` starts both apps.
 - Read `README.md` of the code repo if a rule here is not clear.
+
+## Forms
+These apply to every form in the app: pages, panels, dialogs and drawers.
+
+- Put `noValidate` on the `<form>`. Keep the normal rules on the inputs (`required`, `type`, `min`,
+  `max`, `minLength`).
+- Use `useFormErrors` from `apps/web/src/hooks/use-form-errors.ts`: call `check(form)` first on
+  submit, give the form `onInput={clear}`, and show `errors[name or id]` under the field with
+  `FieldError`. Set `aria-invalid` on that input. Every input needs a `name` or an `id` and a label.
+- The sign-in forms use `Form` and `Field` from `features/auth/parts.tsx`, which do all of this.
+- A field error goes under its field. An error of the whole form, such as a refused request, goes
+  in `Alert variant="destructive"` above the submit button.
+- Message text is in `apps/web/src/i18n/en.ts`. It says what to do, for example "Email is required."
+
+## Loading files
+- Every folder in `apps/web/src/app/` with a `page.tsx` also has a `loading.tsx`. Make both in the
+  same change.
+- It shows the shape of that page: `<PageSkeleton layout="..." />` from
+  `apps/web/src/components/page-skeleton.tsx` (`list`, `cards`, `detail`, `form`, `viewer`, `auth`).
+  A feature with its own skeleton exports that one.
+- When the layout of a page changes, change its `loading.tsx` in the same change. If no layout fits,
+  add one to `PageSkeleton`.
+- The frame stays on the screen. A `loading.tsx` draws the content only, never a header or a menu.
+- Data that loads inside a screen shows a `Skeleton` in its place (DESIGN.md section 7).
 
 ## Read this first
 - **Design rules for all UI (binding): @DESIGN.md**
