@@ -39,8 +39,10 @@ A buyer can also open a shared link with no account.
 | Invite an agent | Yes | Yes | No | Yes | No | No |
 | Invite an executive or an architect | Yes | Yes | No | No | No | No |
 | Invite an admin | Yes | No | No | No | No | No |
+| Change the role of an architect, an executive or an agent, or remove them | Yes | Yes | No | No | No | No |
+| Change the role of an admin, or remove an admin | Yes | No | No | No | No | No |
 
-The owner and the admin have one difference: only the owner can invite an admin. Nobody can invite an owner.
+The owner and the admin have one difference: only the owner can invite, change or remove an admin. Nobody can invite, change or remove an owner.
 
 ## 3. What data each role sees
 
